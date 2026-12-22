@@ -5,5 +5,5 @@
 
 ## 2. Delivery
 - [x] 2.1 Deploy and build-check workflows
-- [ ] 2.2 Create the GitHub repo, set Pages source to GitHub Actions, push
-- [ ] 2.3 Open a profile link on the live site
+- [x] 2.2 Create the GitHub repo, set Pages source to GitHub Actions, push
+- [x] 2.3 Open a profile link on the live site
