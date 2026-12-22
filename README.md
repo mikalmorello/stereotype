@@ -22,8 +22,11 @@ Add an entry to `src/data/profiles.json`:
   "blurb": "Optional, up to 100 characters.",
   "colors": ["#f2b134", "#8a5236"],
   "likes": ["odette"],
+  "pattern": "waves",
   "published": true
 }
 ```
+
+`pattern` is optional and picks the background shown while music plays; the choices are in `src/lib/patterns.js`.
 
 `photo` is a Cloudinary key; set the `VITE_CLOUDINARY_CLOUD_NAME` variable in the repo (and `.env` locally). Get the person's permission before publishing. The build fails if an entry is invalid.

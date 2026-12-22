@@ -151,6 +151,29 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 }
 .playing .ambient { opacity: 0.4; }
 
+// Repeating pattern behind the person and the player, only while music plays.
+.pattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s;
+
+  span {
+    position: absolute;
+    background: var(--glow-a);
+    transition: background-color 1.5s;
+    animation: travel var(--loop) linear infinite paused;
+  }
+}
+.info > .pattern { z-index: -1; }
+.playing .pattern span { animation-play-state: running; }
+.playing .portrait .pattern { opacity: 0.35; }
+.playing .info > .pattern { opacity: 0.14; }
+
+@keyframes travel { to { transform: translate(var(--drift-x), var(--drift-y)); } }
+
 @keyframes drift {
   to { transform: translate(-22%, 18%) scale(1.25); }
 }
@@ -228,7 +251,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 ::view-transition-new(root) { animation: fade-in 0.4s 0.15s ease both; }
 
 // The details arrive one after another, just behind the face.
-.info > :not(nav, .ambient) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+.info > :not(nav, .ambient, .pattern) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
 .info > .save { animation-delay: 0.27s; }
 .info > .save ~ div { animation-delay: 0.34s; }
 .info > .likes { animation-delay: 0.42s; }
