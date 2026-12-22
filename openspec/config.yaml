@@ -15,3 +15,6 @@ context: |
   Later (do not spec yet): submissions with approval, Supabase database and
   email/Google login, photo automation, link previews, favorite "daisy chain",
   Spotify login. Beat-synced visuals are not planned (Spotify policy).
+  Recurring idea (2026-12-22): see whom a listed person liked and keep diving
+  from person to person. Could start before accounts as a curated `likes` list
+  of slugs on each profile.
