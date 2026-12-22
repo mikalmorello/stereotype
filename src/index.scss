@@ -84,6 +84,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   overflow: hidden;
   position: relative;
   background: var(--tile);
+  view-transition-name: face;
 
   // Saving floods the backdrop from behind the person. The face itself is never altered.
   &::before {
@@ -96,7 +97,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   }
   &.saved::before { clip-path: circle(150% at 50% 100%); }
 
-  img { position: relative; display: block; width: 100%; max-height: 88vh; object-fit: cover; object-position: bottom; view-transition-name: face; }
+  img { position: relative; display: block; width: 100%; max-height: 88vh; object-fit: cover; object-position: bottom; }
 }
 
 .info {
@@ -205,6 +206,36 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   .portrait img { height: 46vh; }
   .player ol { max-height: none; }
 }
+
+
+// Page change: the tile grows into the portrait while the rest hands over softly.
+::view-transition-group(face) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+  z-index: 1;
+}
+// Both pictures of the face are fitted to the box width and pinned to its bottom,
+// which is how each page frames it, so they overlap exactly instead of ghosting.
+::view-transition-group(face) { overflow: hidden; }
+::view-transition-old(face),
+::view-transition-new(face) {
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+::view-transition-old(root) { animation: fade-out 0.25s ease both; }
+::view-transition-new(root) { animation: fade-in 0.4s 0.15s ease both; }
+
+// The details arrive one after another, just behind the face.
+.info > :not(nav, .ambient) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+.info > .save { animation-delay: 0.27s; }
+.info > .save ~ div { animation-delay: 0.34s; }
+.info > .likes { animation-delay: 0.42s; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before { transition: none !important; animation: none !important; }
