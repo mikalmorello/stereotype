@@ -13,7 +13,7 @@
     "likes": [
       "imani",
       "mei",
-      "kofi"
+      "noor"
     ],
     "sample": {
       "title": "Flour on the Speakers",
@@ -75,7 +75,7 @@
     "likes": [
       "bram",
       "ansel",
-      "dez"
+      "adaeze"
     ],
     "sample": {
       "title": "Route 71, After Dark",
@@ -137,7 +137,7 @@
     "likes": [
       "bram",
       "dez",
-      "kofi"
+      "freya"
     ],
     "sample": {
       "title": "Objection, Banjo",
@@ -199,7 +199,7 @@
     "likes": [
       "junie",
       "rafa",
-      "ansel"
+      "ines"
     ],
     "sample": {
       "title": "Soft Hands",
@@ -261,7 +261,7 @@
     "likes": [
       "sunniva",
       "imani",
-      "odette"
+      "priya"
     ],
     "sample": {
       "title": "Balance de Perreo",
@@ -323,7 +323,7 @@
     "likes": [
       "mei",
       "walt",
-      "rafa"
+      "zola"
     ],
     "sample": {
       "title": "Safety Pins and Sopranos",
@@ -385,7 +385,7 @@
     "likes": [
       "sunniva",
       "pilar",
-      "odette"
+      "rosa"
     ],
     "sample": {
       "title": "Off Shift",
@@ -447,7 +447,7 @@
     "likes": [
       "walt",
       "junie",
-      "dez"
+      "amara"
     ],
     "sample": {
       "title": "Wool and Feedback",
@@ -509,7 +509,7 @@
     "likes": [
       "imani",
       "pilar",
-      "walt"
+      "sade"
     ],
     "sample": {
       "title": "Knit One, Bass Two",
@@ -571,7 +571,7 @@
     "likes": [
       "junie",
       "odette",
-      "walt"
+      "greta"
     ],
     "sample": {
       "title": "Tie Loosened, Sails Up",
@@ -633,7 +633,7 @@
     "likes": [
       "ansel",
       "odette",
-      "rafa"
+      "june"
     ],
     "sample": {
       "title": "Encre et Sucre",
@@ -695,7 +695,7 @@
     "likes": [
       "dez",
       "mei",
-      "junie"
+      "hana"
     ],
     "sample": {
       "title": "Clean Sheet, Wet Eyes",
@@ -739,6 +739,1742 @@
         {
           "song": "Home Again",
           "artist": "Clara Wynn"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "noor",
+    "name": "Noor",
+    "photo": "samples/noor.svg",
+    "alt": "Person with long hair and glasses, in a teal top",
+    "blurb": "Vet. Disco between patients.",
+    "colors": [
+      "#2a9d9a",
+      "#d99a70"
+    ],
+    "published": true,
+    "likes": [
+      "hugo",
+      "otto",
+      "milo"
+    ],
+    "sample": {
+      "title": "Sit, Stay, Dance",
+      "tracks": [
+        {
+          "song": "Slow Signal",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Paper Harbour",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Low Window",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Golden Kettle",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Second Motor",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Quiet Garden",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Neon Ticket",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Loose Weather",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Early Ladder",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Blue Parade",
+          "artist": "Tin Lantern"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hugo",
+    "name": "Hugo",
+    "photo": "samples/hugo.svg",
+    "alt": "Person with curly hair, in a navy top",
+    "blurb": "Ferry captain. Ambient only before noon.",
+    "colors": [
+      "#22304f",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "likes": [
+      "adaeze",
+      "priya",
+      "greta"
+    ],
+    "sample": {
+      "title": "Slack Water",
+      "tracks": [
+        {
+          "song": "Paper Kettle",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Low Motor",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Golden Garden",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Second Ticket",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Quiet Weather",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Neon Ladder",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Loose Parade",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Early Letter",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Blue Signal",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Spare Harbour",
+          "artist": "Ivy Castellan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "adaeze",
+    "name": "Adaeze",
+    "photo": "samples/adaeze.svg",
+    "alt": "Person with a high bun and hoop earrings, in an orange top",
+    "blurb": "Civil engineer. Highlife on every commute.",
+    "colors": [
+      "#f26b21",
+      "#5a3322"
+    ],
+    "published": true,
+    "likes": [
+      "teo",
+      "lars",
+      "omar"
+    ],
+    "sample": {
+      "title": "Load Bearing",
+      "tracks": [
+        {
+          "song": "Low Ticket",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Golden Weather",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Second Ladder",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Quiet Parade",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Neon Letter",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Loose Signal",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Early Harbour",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Blue Window",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Spare Kettle",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Open Motor",
+          "artist": "North Platform"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "teo",
+    "name": "Teo",
+    "photo": "samples/teo.svg",
+    "alt": "Person with short hair and a beard, in a white top",
+    "blurb": "Barber with a jazz habit.",
+    "colors": [
+      "#e8e2da",
+      "#b9764e"
+    ],
+    "published": true,
+    "likes": [
+      "freya",
+      "zola",
+      "june"
+    ],
+    "sample": {
+      "title": "Number Two Guard",
+      "tracks": [
+        {
+          "song": "Golden Parade",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Second Letter",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Quiet Signal",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Neon Harbour",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Loose Window",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Early Kettle",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Blue Motor",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Spare Garden",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Open Ticket",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Slow Weather",
+          "artist": "Dune Choir"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "freya",
+    "name": "Freya",
+    "photo": "samples/freya.svg",
+    "alt": "Person with a bob and stud earrings, in a black top",
+    "blurb": "Librarian. Industrial, at full volume.",
+    "colors": [
+      "#17131a",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "likes": [
+      "marcus",
+      "kenji",
+      "dario"
+    ],
+    "sample": {
+      "title": "Quiet Please",
+      "tracks": [
+        {
+          "song": "Second Harbour",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Quiet Window",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Neon Kettle",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Loose Motor",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Early Garden",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Blue Ticket",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Spare Weather",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Open Ladder",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Slow Parade",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Paper Letter",
+          "artist": "Sam Oriel"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "marcus",
+    "name": "Marcus",
+    "photo": "samples/marcus.svg",
+    "alt": "Person with a bald head, glasses and a beard, in an olive top",
+    "blurb": "Teaches maths. Collects dub.",
+    "colors": [
+      "#59713a",
+      "#8a5236"
+    ],
+    "published": true,
+    "likes": [
+      "ines",
+      "rosa",
+      "hana"
+    ],
+    "sample": {
+      "title": "Carry the Echo",
+      "tracks": [
+        {
+          "song": "Quiet Motor",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Neon Garden",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Loose Ticket",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Early Weather",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Blue Ladder",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Spare Parade",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Open Letter",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Slow Signal",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Paper Harbour",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Low Window",
+          "artist": "The Side Doors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ines",
+    "name": "Ines",
+    "photo": "samples/ines.svg",
+    "alt": "Person with curly hair and hoop earrings, in a pink top",
+    "blurb": "Dentist who only trusts bossa nova.",
+    "colors": [
+      "#c2185b",
+      "#d99a70"
+    ],
+    "published": true,
+    "likes": [
+      "otto",
+      "eli",
+      "bea"
+    ],
+    "sample": {
+      "title": "Open Wide",
+      "tracks": [
+        {
+          "song": "Neon Weather",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Loose Ladder",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Early Parade",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Blue Letter",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Spare Signal",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Open Harbour",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Slow Window",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Paper Kettle",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Low Motor",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Golden Garden",
+          "artist": "Mara Vell"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "otto",
+    "name": "Otto",
+    "photo": "samples/otto.svg",
+    "alt": "Person with a bald head and glasses, in a navy suit and red tie",
+    "blurb": "Retired judge. Surf rock.",
+    "colors": [
+      "#22304f",
+      "#eab793"
+    ],
+    "published": true,
+    "likes": [
+      "priya",
+      "amara",
+      "silas"
+    ],
+    "sample": {
+      "title": "Order in the Reef",
+      "tracks": [
+        {
+          "song": "Loose Letter",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Early Signal",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Blue Harbour",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Spare Window",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Open Kettle",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Slow Motor",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Paper Garden",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Low Ticket",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Golden Weather",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Second Ladder",
+          "artist": "Cold Orchard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "priya",
+    "name": "Priya",
+    "photo": "samples/priya.svg",
+    "alt": "Person with long braids and glasses, in a yellow top",
+    "blurb": "Data nerd, devoted to new wave.",
+    "colors": [
+      "#f2b134",
+      "#b9764e"
+    ],
+    "published": true,
+    "likes": [
+      "lars",
+      "viktor",
+      "nia"
+    ],
+    "sample": {
+      "title": "Outliers",
+      "tracks": [
+        {
+          "song": "Early Window",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Blue Kettle",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Spare Motor",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Open Garden",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Slow Ticket",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Paper Weather",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Low Ladder",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Golden Parade",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Second Letter",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Quiet Signal",
+          "artist": "Tin Lantern"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lars",
+    "name": "Lars",
+    "photo": "samples/lars.svg",
+    "alt": "Person with a cap and a beard, in a blue top",
+    "blurb": "Fisher. Synth pop on the night boat.",
+    "colors": [
+      "#3f5d7d",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "likes": [
+      "zola",
+      "sade",
+      "pax"
+    ],
+    "sample": {
+      "title": "Net Loss",
+      "tracks": [
+        {
+          "song": "Blue Garden",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Spare Ticket",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Open Weather",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Slow Ladder",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Paper Parade",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Low Letter",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Golden Signal",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Second Harbour",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Quiet Window",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Neon Kettle",
+          "artist": "Ivy Castellan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zola",
+    "name": "Zola",
+    "photo": "samples/zola.svg",
+    "alt": "Person with a round afro and stud earrings, in a purple top",
+    "blurb": "Florist. Neo soul all day.",
+    "colors": [
+      "#7b2cbf",
+      "#5a3322"
+    ],
+    "published": true,
+    "likes": [
+      "kenji",
+      "milo",
+      "lou"
+    ],
+    "sample": {
+      "title": "Cut Stems",
+      "tracks": [
+        {
+          "song": "Spare Ladder",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Open Parade",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Slow Letter",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Paper Signal",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Low Harbour",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Golden Window",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Second Kettle",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Quiet Motor",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Neon Garden",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Loose Ticket",
+          "artist": "North Platform"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kenji",
+    "name": "Kenji",
+    "photo": "samples/kenji.svg",
+    "alt": "Person with a mohawk, in a white top",
+    "blurb": "Accountant by day, ska by night.",
+    "colors": [
+      "#e8e2da",
+      "#eab793"
+    ],
+    "published": true,
+    "likes": [
+      "rosa",
+      "greta",
+      "odette"
+    ],
+    "sample": {
+      "title": "Upstrokes",
+      "tracks": [
+        {
+          "song": "Open Signal",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Slow Harbour",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Paper Window",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Low Kettle",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Golden Motor",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Second Garden",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Quiet Ticket",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Neon Weather",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Loose Ladder",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Early Parade",
+          "artist": "Dune Choir"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "rosa",
+    "name": "Rosa",
+    "photo": "samples/rosa.svg",
+    "alt": "Person with hair in a bun, glasses and hoop earrings, in a green top",
+    "blurb": "Grandmother of five. Cumbia forever.",
+    "colors": [
+      "#1f6f5c",
+      "#d99a70"
+    ],
+    "published": true,
+    "likes": [
+      "eli",
+      "omar",
+      "walt"
+    ],
+    "sample": {
+      "title": "Sunday Stove",
+      "tracks": [
+        {
+          "song": "Slow Kettle",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Paper Motor",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Low Garden",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Golden Ticket",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Second Weather",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Quiet Ladder",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Neon Parade",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Loose Letter",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Early Signal",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Blue Harbour",
+          "artist": "Sam Oriel"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "eli",
+    "name": "Eli",
+    "photo": "samples/eli.svg",
+    "alt": "Person with long hair and a beard, in an olive top",
+    "blurb": "Carpenter. Folk and sawdust.",
+    "colors": [
+      "#59713a",
+      "#eab793"
+    ],
+    "published": true,
+    "likes": [
+      "amara",
+      "june",
+      "junie"
+    ],
+    "sample": {
+      "title": "Against the Grain",
+      "tracks": [
+        {
+          "song": "Paper Ticket",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Low Weather",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Golden Ladder",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Second Parade",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Quiet Letter",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Neon Signal",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Loose Harbour",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Early Window",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Blue Kettle",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Spare Motor",
+          "artist": "The Side Doors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "amara",
+    "name": "Amara",
+    "photo": "samples/amara.svg",
+    "alt": "Person with a bob and hoop earrings, in a teal top",
+    "blurb": "Pilot. Drum and bass at cruising height.",
+    "colors": [
+      "#2a9d9a",
+      "#8a5236"
+    ],
+    "published": true,
+    "likes": [
+      "viktor",
+      "dario",
+      "dez"
+    ],
+    "sample": {
+      "title": "Tailwind",
+      "tracks": [
+        {
+          "song": "Low Parade",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Golden Letter",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Second Signal",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Quiet Harbour",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Neon Window",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Loose Kettle",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Early Motor",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Blue Garden",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Spare Ticket",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Open Weather",
+          "artist": "Mara Vell"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "viktor",
+    "name": "Viktor",
+    "photo": "samples/viktor.svg",
+    "alt": "Person with short hair, in a black top",
+    "blurb": "Chess coach. Darkwave.",
+    "colors": [
+      "#17131a",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "likes": [
+      "sade",
+      "hana",
+      "pilar"
+    ],
+    "sample": {
+      "title": "Long Endgame",
+      "tracks": [
+        {
+          "song": "Golden Harbour",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Second Window",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Quiet Kettle",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Neon Motor",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Loose Garden",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Early Ticket",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Blue Weather",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Spare Ladder",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Open Parade",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Slow Letter",
+          "artist": "Cold Orchard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sade",
+    "name": "Sade",
+    "photo": "samples/sade.svg",
+    "alt": "Person with short hair and glasses, in a pink top",
+    "blurb": "Potter. Gospel while the kiln is on.",
+    "colors": [
+      "#c2185b",
+      "#5a3322"
+    ],
+    "published": true,
+    "likes": [
+      "milo",
+      "bea",
+      "ansel"
+    ],
+    "sample": {
+      "title": "Glaze Fire",
+      "tracks": [
+        {
+          "song": "Second Motor",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Quiet Garden",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Neon Ticket",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Loose Weather",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Early Ladder",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Blue Parade",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Spare Letter",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Open Signal",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Slow Harbour",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Paper Window",
+          "artist": "Tin Lantern"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "milo",
+    "name": "Milo",
+    "photo": "samples/milo.svg",
+    "alt": "Person with curly hair and stud earrings, in a black top",
+    "blurb": "Art student. Hyperpop, no apologies.",
+    "colors": [
+      "#17131a",
+      "#d99a70"
+    ],
+    "published": true,
+    "likes": [
+      "greta",
+      "silas",
+      "imani"
+    ],
+    "sample": {
+      "title": "Sugar Crash",
+      "tracks": [
+        {
+          "song": "Quiet Weather",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Neon Ladder",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Loose Parade",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Early Letter",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Blue Signal",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Spare Harbour",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Open Window",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Slow Kettle",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Paper Motor",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Low Garden",
+          "artist": "Ivy Castellan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "greta",
+    "name": "Greta",
+    "photo": "samples/greta.svg",
+    "alt": "Person with long braids, in a green top",
+    "blurb": "Beekeeper with a krautrock streak.",
+    "colors": [
+      "#1f6f5c",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "likes": [
+      "omar",
+      "nia",
+      "bram"
+    ],
+    "sample": {
+      "title": "Hive Motor",
+      "tracks": [
+        {
+          "song": "Neon Letter",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Loose Signal",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Early Harbour",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Blue Window",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Spare Kettle",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Open Motor",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Slow Garden",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Paper Ticket",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Low Weather",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Golden Ladder",
+          "artist": "North Platform"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "omar",
+    "name": "Omar",
+    "photo": "samples/omar.svg",
+    "alt": "Person with a cap and a beard, in an orange top",
+    "blurb": "Delivery rider. Afrobeats between drops.",
+    "colors": [
+      "#f26b21",
+      "#b9764e"
+    ],
+    "published": true,
+    "likes": [
+      "june",
+      "pax",
+      "sunniva"
+    ],
+    "sample": {
+      "title": "Green Lights",
+      "tracks": [
+        {
+          "song": "Loose Window",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Early Kettle",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Blue Motor",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Spare Garden",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Open Ticket",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Slow Weather",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Paper Ladder",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Low Parade",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Golden Letter",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Second Signal",
+          "artist": "Dune Choir"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "june",
+    "name": "June",
+    "photo": "samples/june.svg",
+    "alt": "Person with long hair and hoop earrings, in a white top",
+    "blurb": "Wedding planner. Secretly into shoegaze.",
+    "colors": [
+      "#e8e2da",
+      "#eab793"
+    ],
+    "published": true,
+    "likes": [
+      "dario",
+      "lou",
+      "kofi"
+    ],
+    "sample": {
+      "title": "Table Nine",
+      "tracks": [
+        {
+          "song": "Early Garden",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Blue Ticket",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Spare Weather",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Open Ladder",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Slow Parade",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Paper Letter",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Low Signal",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Golden Harbour",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Second Window",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Quiet Kettle",
+          "artist": "Sam Oriel"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dario",
+    "name": "Dario",
+    "photo": "samples/dario.svg",
+    "alt": "Person with hair in a bun, in a navy top",
+    "blurb": "Chef. Italo disco during prep.",
+    "colors": [
+      "#22304f",
+      "#b9764e"
+    ],
+    "published": true,
+    "likes": [
+      "hana",
+      "odette",
+      "mei"
+    ],
+    "sample": {
+      "title": "Mise en Place",
+      "tracks": [
+        {
+          "song": "Blue Ladder",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Spare Parade",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Open Letter",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Slow Signal",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Paper Harbour",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Low Window",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Golden Kettle",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Second Motor",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Quiet Garden",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Neon Ticket",
+          "artist": "The Side Doors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hana",
+    "name": "Hana",
+    "photo": "samples/hana.svg",
+    "alt": "Person with a high bun, in a blue top",
+    "blurb": "Nurse in training. City pop.",
+    "colors": [
+      "#3f5d7d",
+      "#eab793"
+    ],
+    "published": true,
+    "likes": [
+      "bea",
+      "walt",
+      "rafa"
+    ],
+    "sample": {
+      "title": "Night Shift Neon",
+      "tracks": [
+        {
+          "song": "Spare Signal",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Open Harbour",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Slow Window",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Paper Kettle",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Low Motor",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Golden Garden",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Second Ticket",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Quiet Weather",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Neon Ladder",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Loose Parade",
+          "artist": "Mara Vell"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bea",
+    "name": "Bea",
+    "photo": "samples/bea.svg",
+    "alt": "Person with a round afro, glasses and hoop earrings, in a yellow top",
+    "blurb": "Skater. Garage punk.",
+    "colors": [
+      "#f2b134",
+      "#8a5236"
+    ],
+    "published": true,
+    "likes": [
+      "silas",
+      "junie",
+      "noor"
+    ],
+    "sample": {
+      "title": "Curb Songs",
+      "tracks": [
+        {
+          "song": "Open Kettle",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Slow Motor",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Paper Garden",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Low Ticket",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Golden Weather",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Second Ladder",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Quiet Parade",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Neon Letter",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Loose Signal",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Early Harbour",
+          "artist": "Cold Orchard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "silas",
+    "name": "Silas",
+    "photo": "samples/silas.svg",
+    "alt": "Person with long hair and a beard, in an olive top",
+    "blurb": "Park ranger. Banjo drones.",
+    "colors": [
+      "#59713a",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "likes": [
+      "nia",
+      "dez",
+      "hugo"
+    ],
+    "sample": {
+      "title": "Old Growth",
+      "tracks": [
+        {
+          "song": "Slow Ticket",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Paper Weather",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Low Ladder",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Golden Parade",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Second Letter",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Quiet Signal",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Neon Harbour",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Loose Window",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Early Kettle",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Blue Motor",
+          "artist": "Tin Lantern"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "nia",
+    "name": "Nia",
+    "photo": "samples/nia.svg",
+    "alt": "Person with curly hair, in a white top",
+    "blurb": "Lawyer. Jungle after court.",
+    "colors": [
+      "#e8e2da",
+      "#5a3322"
+    ],
+    "published": true,
+    "likes": [
+      "pax",
+      "pilar",
+      "adaeze"
+    ],
+    "sample": {
+      "title": "Recess Breaks",
+      "tracks": [
+        {
+          "song": "Paper Parade",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Low Letter",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Golden Signal",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Second Harbour",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Quiet Window",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Neon Kettle",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Loose Motor",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Early Garden",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Blue Ticket",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Spare Weather",
+          "artist": "Ivy Castellan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pax",
+    "name": "Pax",
+    "photo": "samples/pax.svg",
+    "alt": "Person with a mohawk and stud earrings, in a purple top",
+    "blurb": "Plumber. Baroque on the job.",
+    "colors": [
+      "#7b2cbf",
+      "#d99a70"
+    ],
+    "published": true,
+    "likes": [
+      "lou",
+      "ansel",
+      "teo"
+    ],
+    "sample": {
+      "title": "Pipe Organ",
+      "tracks": [
+        {
+          "song": "Low Harbour",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Golden Window",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Second Kettle",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Quiet Motor",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Neon Garden",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Loose Ticket",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Early Weather",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Blue Ladder",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Spare Parade",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Open Letter",
+          "artist": "North Platform"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lou",
+    "name": "Lou",
+    "photo": "samples/lou.svg",
+    "alt": "Person with a bob and glasses, in an orange top",
+    "blurb": "Postie. Yacht rock, proudly.",
+    "colors": [
+      "#f26b21",
+      "#eab793"
+    ],
+    "published": true,
+    "likes": [
+      "odette",
+      "imani",
+      "freya"
+    ],
+    "sample": {
+      "title": "Second Delivery",
+      "tracks": [
+        {
+          "song": "Golden Motor",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Second Garden",
+          "artist": "Dune Choir"
+        },
+        {
+          "song": "Quiet Ticket",
+          "artist": "Mara Vell"
+        },
+        {
+          "song": "Neon Weather",
+          "artist": "Ivy Castellan"
+        },
+        {
+          "song": "Loose Ladder",
+          "artist": "Sam Oriel"
+        },
+        {
+          "song": "Early Parade",
+          "artist": "Cold Orchard"
+        },
+        {
+          "song": "Blue Letter",
+          "artist": "North Platform"
+        },
+        {
+          "song": "Spare Signal",
+          "artist": "The Side Doors"
+        },
+        {
+          "song": "Open Harbour",
+          "artist": "Tin Lantern"
+        },
+        {
+          "song": "Slow Window",
+          "artist": "Dune Choir"
         }
       ]
     }

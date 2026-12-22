@@ -46,7 +46,7 @@ export default function Wall({ savedOnly = false }) {
     <main>
       <header className="band masthead">
         <h1>Stereotype</h1>
-        <p>{savedOnly ? 'The faces you saved on this device.' : 'Pick a face. Hear what they really listen to.'}</p>
+        <p>{savedOnly ? 'The faces you saved on this device.' : 'Discover music through people.'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
           : <Link className="pill" to="/favorites">Saved ({saved.length})</Link>}
@@ -63,7 +63,6 @@ export default function Wall({ savedOnly = false }) {
           />
         ))}
       </ul>
-      <footer className="band">Preview. The people, songs and artists are made-up samples.</footer>
     </main>
   )
 }
