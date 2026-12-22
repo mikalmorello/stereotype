@@ -1,8 +1,11 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { Link, useLocation, useViewTransitionState } from 'react-router-dom'
 import { listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { imageSrcSet, imageUrl } from '../lib/images/index.js'
+
+// Where each list was scrolled to, so going back lands where you were.
+const scrolled = {}
 
 function Tile({ profile: p, eager, saved, list }) {
   // Only the face being opened or closed is carried across the page change.
@@ -16,6 +19,8 @@ function Tile({ profile: p, eager, saved, list }) {
         state={{ list }}
         className={saved ? 'saved' : undefined}
         viewTransition
+        onClick={() => { scrolled[list] = window.scrollY }}
+        style={moving ? { viewTransitionName: 'face' } : undefined}
       >
         <img
           src={imageUrl(p.photo, { width: 600 })}
@@ -23,7 +28,6 @@ function Tile({ profile: p, eager, saved, list }) {
           sizes="(max-width: 560px) 50vw, (max-width: 999px) 25vw, 17vw"
           loading={eager ? 'eager' : 'lazy'}
           alt={saved ? `${p.alt} (saved)` : p.alt}
-          style={moving ? { viewTransitionName: 'face' } : undefined}
         />
       </Link>
     </li>
@@ -37,10 +41,15 @@ export default function Wall({ savedOnly = false }) {
   const saved = all.filter((p) => favorites.includes(p.slug))
   const shown = savedOnly ? saved : all
 
-  // Coming back from a profile, land on the face you left.
-  useEffect(() => {
-    if (from) document.getElementById(`tile-${from}`)?.focus()
-  }, [from])
+  // Runs before the transition takes its picture, so the face has somewhere to land.
+  useLayoutEffect(() => {
+    window.scrollTo(0, (from && scrolled[savedOnly ? '/favorites' : '/']) || 0)
+    const tile = from && document.getElementById(`tile-${from}`)
+    if (!tile) return
+    const { top, bottom } = tile.getBoundingClientRect()
+    if (top < 0 || bottom > window.innerHeight) tile.scrollIntoView({ block: 'center' })
+    tile.focus({ preventScroll: true })
+  }, [from, savedOnly])
 
   return (
     <main>

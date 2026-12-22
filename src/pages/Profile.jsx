@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { imageUrl } from '../lib/images/index.js'
@@ -19,8 +19,11 @@ export default function Profile() {
   const onPlayback = useCallback((playing, track) => setPlayback({ slug, playing, track }), [slug])
   const playing = playback.slug === slug && playback.playing
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0)
+  }, [slug])
+
+  useEffect(() => {
     if (!profile) return
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return
@@ -56,13 +59,15 @@ export default function Profile() {
           <Link to={`/p/${getNeighbor(slug, 1).slug}`} state={{ list }} viewTransition aria-label="Next person">→</Link>
         </nav>
         {/* Names are for admin use only and never shown. */}
-        <h1 className={profile.blurb ? 'blurb' : 'sr-only'}>{profile.blurb ?? 'Profile'}</h1>
-        <button className="pill save" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
+        <h1 key={`h-${slug}`} className={profile.blurb ? 'blurb' : 'sr-only'}>{profile.blurb ?? 'Profile'}</h1>
+        <button key={`s-${slug}`} className="pill save" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
           {saved ? 'Saved' : 'Save'}
         </button>
-        <Player key={slug} profile={profile} cover={photo} onPlayback={onPlayback} />
+        <div key={`p-${slug}`}>
+          <Player profile={profile} cover={photo} onPlayback={onPlayback} />
+        </div>
         {likes.length > 0 && (
-          <section className="likes">
+          <section key={`l-${slug}`} className="likes">
             <h2>They like</h2>
             <ul>
               {likes.map((p) => (
