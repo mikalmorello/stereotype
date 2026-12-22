@@ -16,51 +16,7 @@
       "mei",
       "noor"
     ],
-    "sample": {
-      "title": "Flour on the Speakers",
-      "tracks": [
-        {
-          "song": "Four A.M. Funk",
-          "artist": "Butter Union"
-        },
-        {
-          "song": "Knead It",
-          "artist": "Marlo Vane"
-        },
-        {
-          "song": "Hot Tray",
-          "artist": "The Proofers"
-        },
-        {
-          "song": "Sugar Static",
-          "artist": "Lady Quill"
-        },
-        {
-          "song": "Second Rise",
-          "artist": "Oven Choir"
-        },
-        {
-          "song": "Brass Whisk",
-          "artist": "Tito Lark"
-        },
-        {
-          "song": "Crumbs",
-          "artist": "Nina Osei Trio"
-        },
-        {
-          "song": "Glaze",
-          "artist": "Velvet Pantry"
-        },
-        {
-          "song": "Closed Mondays",
-          "artist": "Dot Hale"
-        },
-        {
-          "song": "Last Batch",
-          "artist": "Butter Union"
-        }
-      ]
-    }
+    "playlist": "https://open.spotify.com/playlist/1JWeKy9CPWIc402R6NrDJJ"
   },
   {
     "slug": "walt",
