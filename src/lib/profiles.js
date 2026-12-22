@@ -14,6 +14,9 @@ export const listProfiles = () => shuffled
 
 export const getProfile = (slug) => shuffled.find((p) => p.slug === slug)
 
+// Whom this person likes. Curated by hand until accounts exist.
+export const getLikes = (slug) => (getProfile(slug)?.likes ?? []).map(getProfile).filter(Boolean)
+
 export function getNeighbor(slug, step) {
   const i = shuffled.findIndex((p) => p.slug === slug)
   return shuffled[(i + step + shuffled.length) % shuffled.length]

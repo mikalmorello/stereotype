@@ -68,7 +68,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .masthead .pill { margin-left: auto; align-self: center; }
 .save { margin-bottom: 16px; }
 .save[aria-pressed='true'] { border-color: var(--red); background: var(--red); color: var(--bg); }
-.portrait.saved { background: var(--red); }
 .empty { padding-block: 24px; }
 
 footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
@@ -83,12 +82,27 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   display: flex;
   align-items: flex-end;
   overflow: hidden;
+  position: relative;
   background: var(--tile);
 
-  img { display: block; width: 100%; max-height: 88vh; object-fit: cover; object-position: bottom; }
+  // Saving floods the backdrop from behind the person. The face itself is never altered.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    clip-path: circle(0% at 50% 100%);
+    transition: clip-path 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  &.saved::before { clip-path: circle(150% at 50% 100%); }
+
+  img { position: relative; display: block; width: 100%; max-height: 88vh; object-fit: cover; object-position: bottom; view-transition-name: face; }
 }
 
 .info {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: clamp(20px, 3vw, 44px);
 
   nav { display: flex; gap: 8px; margin-bottom: 24px; }
@@ -107,7 +121,49 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 
 .blurb { max-width: 22ch; margin-bottom: 22px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
 
-.embed { width: 100%; height: 480px; border: 0; border-radius: 14px; }
+.embed { min-height: 480px; }
+.embed iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
+
+// Slow color drift from the person's photo. Brighter while music plays.
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.16;
+  transition: opacity 1.2s;
+
+  span {
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--glow-a);
+    filter: blur(70px);
+    top: -10%;
+    right: -15%;
+    animation: drift 22s ease-in-out infinite alternate;
+    transition: background-color 1.5s;
+  }
+  span + span { top: auto; right: auto; bottom: -5%; left: -15%; background: var(--glow-b); animation-duration: 31s; animation-direction: alternate-reverse; }
+}
+.playing .ambient { opacity: 0.4; }
+
+@keyframes drift {
+  to { transform: translate(-22%, 18%) scale(1.25); }
+}
+
+.likes {
+  margin-top: 28px;
+
+  h2 { margin: 0 0 10px; font-size: 20px; }
+  ul { display: flex; gap: 8px; }
+  li { flex: 0 1 110px; }
+  a { display: block; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 10px; background: var(--tile); }
+  a:hover { background: var(--red); }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+}
 
 .player {
   overflow: hidden;
@@ -139,6 +195,11 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 .play { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #ffe9ee; color: #2a0d1a; }
 .note { margin-top: 12px; color: var(--soft); font-size: 14px; }
 
+// Keep the face in view while the info column scrolls.
+@media (min-width: 641px) {
+  .portrait { position: sticky; top: 0; align-self: start; height: 100vh; }
+}
+
 @media (max-width: 640px) {
   .profile { display: block; }
   .portrait img { height: 46vh; }
@@ -146,5 +207,6 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, *::before { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
