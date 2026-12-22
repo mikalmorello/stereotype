@@ -7,6 +7,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Wall />} />
+      <Route path="/favorites" element={<Wall key="saved" savedOnly />} />
       <Route path="/p/:slug" element={<Profile />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
