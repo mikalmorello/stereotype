@@ -217,7 +217,6 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 
 .cover { width: 76px; height: 76px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: #f9c9d3; }
 .play { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #ffe9ee; color: #2a0d1a; }
-.note { margin-top: 12px; color: var(--soft); font-size: 14px; }
 
 // Keep the face in view while the info column scrolls.
 @media (min-width: 641px) {
