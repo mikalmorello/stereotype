@@ -1,0 +1,686 @@
+[
+  {
+    "slug": "odette",
+    "name": "Odette",
+    "photo": "samples/odette.svg",
+    "alt": "Person with a round afro, gold hoop earrings and a yellow top, smiling",
+    "blurb": "Pastry chef. Up at four, loud by five.",
+    "colors": [
+      "#f2b134",
+      "#8a5236"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Flour on the Speakers",
+      "tracks": [
+        {
+          "song": "Four A.M. Funk",
+          "artist": "Butter Union"
+        },
+        {
+          "song": "Knead It",
+          "artist": "Marlo Vane"
+        },
+        {
+          "song": "Hot Tray",
+          "artist": "The Proofers"
+        },
+        {
+          "song": "Sugar Static",
+          "artist": "Lady Quill"
+        },
+        {
+          "song": "Second Rise",
+          "artist": "Oven Choir"
+        },
+        {
+          "song": "Brass Whisk",
+          "artist": "Tito Lark"
+        },
+        {
+          "song": "Crumbs",
+          "artist": "Nina Osei Trio"
+        },
+        {
+          "song": "Glaze",
+          "artist": "Velvet Pantry"
+        },
+        {
+          "song": "Closed Mondays",
+          "artist": "Dot Hale"
+        },
+        {
+          "song": "Last Batch",
+          "artist": "Butter Union"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "walt",
+    "name": "Walt",
+    "photo": "samples/walt.svg",
+    "alt": "Bald older person with glasses and a grey beard, in a blue top",
+    "blurb": "Retired bus driver. Mostly doom metal.",
+    "colors": [
+      "#3f5d7d",
+      "#eab793"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Route 71, After Dark",
+      "tracks": [
+        {
+          "song": "Terminal Stop",
+          "artist": "Gravel Saint"
+        },
+        {
+          "song": "Iron Transfer",
+          "artist": "Mournhill"
+        },
+        {
+          "song": "Exact Change",
+          "artist": "Black Tarmac"
+        },
+        {
+          "song": "Night Garage",
+          "artist": "Gravel Saint"
+        },
+        {
+          "song": "No Standing",
+          "artist": "Ox Cathedral"
+        },
+        {
+          "song": "Diesel Hymn",
+          "artist": "Mournhill"
+        },
+        {
+          "song": "Out of Service",
+          "artist": "The Low Beams"
+        },
+        {
+          "song": "Fog Line",
+          "artist": "Ash Ferry"
+        },
+        {
+          "song": "Air Brakes",
+          "artist": "Ox Cathedral"
+        },
+        {
+          "song": "Depot",
+          "artist": "Black Tarmac"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "junie",
+    "name": "Junie",
+    "photo": "samples/junie.svg",
+    "alt": "Person with a dark bob and a green top, smiling",
+    "blurb": "Law student with a weakness for bluegrass.",
+    "colors": [
+      "#1f6f5c",
+      "#f0c39e"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Objection, Banjo",
+      "tracks": [
+        {
+          "song": "Creek Bed Clause",
+          "artist": "Hollis & Fern"
+        },
+        {
+          "song": "Porch Verdict",
+          "artist": "Tin Mule"
+        },
+        {
+          "song": "Sweet Precedent",
+          "artist": "The Larkspurs"
+        },
+        {
+          "song": "Two Dollar Fiddle",
+          "artist": "Tin Mule"
+        },
+        {
+          "song": "Holler Back",
+          "artist": "Ada Crane"
+        },
+        {
+          "song": "Motion to Dance",
+          "artist": "Hollis & Fern"
+        },
+        {
+          "song": "Copper Kettle Road",
+          "artist": "The Larkspurs"
+        },
+        {
+          "song": "Long Recess",
+          "artist": "Pine Notary"
+        },
+        {
+          "song": "Bramble",
+          "artist": "Ada Crane"
+        },
+        {
+          "song": "Case Dismissed",
+          "artist": "Pine Notary"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dez",
+    "name": "Dez",
+    "photo": "samples/dez.svg",
+    "alt": "Person with hair in a bun and a beard, in an off-white top",
+    "blurb": "Climbs walls all day, plays harp music all night.",
+    "colors": [
+      "#e8e2da",
+      "#b9764e"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Soft Hands",
+      "tracks": [
+        {
+          "song": "Chalk",
+          "artist": "Isolde Wren"
+        },
+        {
+          "song": "Slow Crimp",
+          "artist": "Harbor Glass"
+        },
+        {
+          "song": "Quiet Beta",
+          "artist": "Isolde Wren"
+        },
+        {
+          "song": "Rest Day",
+          "artist": "Paper Lanterns"
+        },
+        {
+          "song": "Overhang",
+          "artist": "Mira Sol"
+        },
+        {
+          "song": "Feather Hold",
+          "artist": "Harbor Glass"
+        },
+        {
+          "song": "Down Climb",
+          "artist": "Owl & Reed"
+        },
+        {
+          "song": "Skin",
+          "artist": "Mira Sol"
+        },
+        {
+          "song": "Top Out",
+          "artist": "Paper Lanterns"
+        },
+        {
+          "song": "Rope Song",
+          "artist": "Owl & Reed"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pilar",
+    "name": "Pilar",
+    "photo": "samples/pilar.svg",
+    "alt": "Person with long auburn hair and glasses, in a purple top",
+    "blurb": "Accountant. Reggaeton only. Do not test her.",
+    "colors": [
+      "#7b2cbf",
+      "#d99a70"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Balance de Perreo",
+      "tracks": [
+        {
+          "song": "Factura",
+          "artist": "La Cobra Fina"
+        },
+        {
+          "song": "Sin Recibo",
+          "artist": "Niko Brasa"
+        },
+        {
+          "song": "Doble Entrada",
+          "artist": "La Cobra Fina"
+        },
+        {
+          "song": "Viernes Fiscal",
+          "artist": "Rey Tamarindo"
+        },
+        {
+          "song": "Neto",
+          "artist": "Chica Voltaje"
+        },
+        {
+          "song": "Al Contado",
+          "artist": "Niko Brasa"
+        },
+        {
+          "song": "Deducible",
+          "artist": "Mango Sur"
+        },
+        {
+          "song": "Cierre",
+          "artist": "Chica Voltaje"
+        },
+        {
+          "song": "Saldo",
+          "artist": "Rey Tamarindo"
+        },
+        {
+          "song": "Auditoría",
+          "artist": "Mango Sur"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ansel",
+    "name": "Ansel",
+    "photo": "samples/ansel.svg",
+    "alt": "Person with a red mohawk and studded earrings, in a black top",
+    "blurb": "Mohawk since 1989. Opera since birth.",
+    "colors": [
+      "#17131a",
+      "#f1c5a8"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Safety Pins and Sopranos",
+      "tracks": [
+        {
+          "song": "Aria for a Leather Jacket",
+          "artist": "Teatro Minore"
+        },
+        {
+          "song": "The Drowned Queen",
+          "artist": "Elsbeth Marr"
+        },
+        {
+          "song": "Act Three, Everyone Dies",
+          "artist": "Teatro Minore"
+        },
+        {
+          "song": "Candle Duet",
+          "artist": "Rossi & Vale"
+        },
+        {
+          "song": "Mad Scene",
+          "artist": "Elsbeth Marr"
+        },
+        {
+          "song": "Overture in Rust",
+          "artist": "Lyra Chamber"
+        },
+        {
+          "song": "The Letter",
+          "artist": "Rossi & Vale"
+        },
+        {
+          "song": "Chorus of Moths",
+          "artist": "Lyra Chamber"
+        },
+        {
+          "song": "Farewell, Milano",
+          "artist": "Otto Brandt"
+        },
+        {
+          "song": "Curtain",
+          "artist": "Otto Brandt"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "imani",
+    "name": "Imani",
+    "photo": "samples/imani.svg",
+    "alt": "Person with long black braids and hoop earrings, in a teal top",
+    "blurb": "Nurse on nights. House music gets her home.",
+    "colors": [
+      "#2a9d9a",
+      "#6b3d28"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Off Shift",
+      "tracks": [
+        {
+          "song": "Clock Out",
+          "artist": "Sable Room"
+        },
+        {
+          "song": "Blue Scrubs",
+          "artist": "DJ Marrow"
+        },
+        {
+          "song": "Sunrise Kick",
+          "artist": "Tessa Volt"
+        },
+        {
+          "song": "Pulse Check",
+          "artist": "Sable Room"
+        },
+        {
+          "song": "Empty Tram",
+          "artist": "Kito Lane"
+        },
+        {
+          "song": "Steady Hands",
+          "artist": "DJ Marrow"
+        },
+        {
+          "song": "Bed by Nine",
+          "artist": "Tessa Volt"
+        },
+        {
+          "song": "Warm Floor",
+          "artist": "Lune Avenue"
+        },
+        {
+          "song": "Exhale",
+          "artist": "Kito Lane"
+        },
+        {
+          "song": "Curtains Drawn",
+          "artist": "Lune Avenue"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bram",
+    "name": "Bram",
+    "photo": "samples/bram.svg",
+    "alt": "Person in a yellow cap with a ginger beard and a green top",
+    "blurb": "Sheep farmer, shoegaze lifer.",
+    "colors": [
+      "#59713a",
+      "#efbd9b"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Wool and Feedback",
+      "tracks": [
+        {
+          "song": "Wet Field",
+          "artist": "Pale Tractor"
+        },
+        {
+          "song": "Fence Line Blur",
+          "artist": "Hush Meadow"
+        },
+        {
+          "song": "Drone for a Ewe",
+          "artist": "Pale Tractor"
+        },
+        {
+          "song": "Mud Halo",
+          "artist": "Saint Lichen"
+        },
+        {
+          "song": "Gate Left Open",
+          "artist": "Slow Barley"
+        },
+        {
+          "song": "Reverb Valley",
+          "artist": "Hush Meadow"
+        },
+        {
+          "song": "Lambing",
+          "artist": "Saint Lichen"
+        },
+        {
+          "song": "Grey on Grey",
+          "artist": "Cloud Trough"
+        },
+        {
+          "song": "Hum",
+          "artist": "Slow Barley"
+        },
+        {
+          "song": "Shearing Day",
+          "artist": "Cloud Trough"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sunniva",
+    "name": "Sunniva",
+    "photo": "samples/sunniva.svg",
+    "alt": "Older person with a white high bun and glasses, in a pink top",
+    "blurb": "Seventy-two. Knits. Mostly to grime.",
+    "colors": [
+      "#c2185b",
+      "#f3cdb6"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Knit One, Bass Two",
+      "tracks": [
+        {
+          "song": "Purl",
+          "artist": "Kid Ledger"
+        },
+        {
+          "song": "Drop Stitch",
+          "artist": "Manor Unit"
+        },
+        {
+          "song": "Needles",
+          "artist": "Kid Ledger"
+        },
+        {
+          "song": "Big Yarn",
+          "artist": "Tempa Joules"
+        },
+        {
+          "song": "Cable Knit",
+          "artist": "Rudi Ends"
+        },
+        {
+          "song": "Tension",
+          "artist": "Manor Unit"
+        },
+        {
+          "song": "Moth Proof",
+          "artist": "Miss Barline"
+        },
+        {
+          "song": "Row Counter",
+          "artist": "Tempa Joules"
+        },
+        {
+          "song": "Cast Off",
+          "artist": "Miss Barline"
+        },
+        {
+          "song": "Tea After",
+          "artist": "Rudi Ends"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kofi",
+    "name": "Kofi",
+    "photo": "samples/kofi.svg",
+    "alt": "Person with short dark hair in a navy suit and red tie",
+    "blurb": "Suits by day, sea shanties by weekend.",
+    "colors": [
+      "#22304f",
+      "#5a3322"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Tie Loosened, Sails Up",
+      "tracks": [
+        {
+          "song": "Haul Away Monday",
+          "artist": "The Bilge Rats"
+        },
+        {
+          "song": "Quarterly Tide",
+          "artist": "Salt & Ledger"
+        },
+        {
+          "song": "Rum Before Five",
+          "artist": "Captain Moss"
+        },
+        {
+          "song": "Heave",
+          "artist": "The Bilge Rats"
+        },
+        {
+          "song": "The Lost Commuter",
+          "artist": "Brine Street"
+        },
+        {
+          "song": "Northward",
+          "artist": "Salt & Ledger"
+        },
+        {
+          "song": "Anchor Man",
+          "artist": "Captain Moss"
+        },
+        {
+          "song": "Rope and Rain",
+          "artist": "Brine Street"
+        },
+        {
+          "song": "Gulls",
+          "artist": "The Harbour Six"
+        },
+        {
+          "song": "Home Port",
+          "artist": "The Harbour Six"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "mei",
+    "name": "Mei",
+    "photo": "samples/mei.svg",
+    "alt": "Person with a pink bob and studded earrings, in a black top",
+    "blurb": "Tattooer. Sixties French pop on repeat.",
+    "colors": [
+      "#17131a",
+      "#f2cba6"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Encre et Sucre",
+      "tracks": [
+        {
+          "song": "Petite Aiguille",
+          "artist": "Colette Brun"
+        },
+        {
+          "song": "Café Noir",
+          "artist": "Les Mimosas"
+        },
+        {
+          "song": "Dimanche",
+          "artist": "Colette Brun"
+        },
+        {
+          "song": "Mon Scooter",
+          "artist": "Vivi Laurent"
+        },
+        {
+          "song": "Encre Rose",
+          "artist": "Les Mimosas"
+        },
+        {
+          "song": "Ça Pique",
+          "artist": "Vivi Laurent"
+        },
+        {
+          "song": "Rue des Lilas",
+          "artist": "Jean-Paul Miel"
+        },
+        {
+          "song": "Baiser Volé",
+          "artist": "Odile & Max"
+        },
+        {
+          "song": "La Pluie",
+          "artist": "Jean-Paul Miel"
+        },
+        {
+          "song": "Bonsoir",
+          "artist": "Odile & Max"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "rafa",
+    "name": "Rafa",
+    "photo": "samples/rafa.svg",
+    "alt": "Person with curly dark hair and an orange top",
+    "blurb": "Goalkeeper. Cries to piano ballads.",
+    "colors": [
+      "#f26b21",
+      "#c98a60"
+    ],
+    "published": true,
+    "sample": {
+      "title": "Clean Sheet, Wet Eyes",
+      "tracks": [
+        {
+          "song": "Penalty",
+          "artist": "Lena Hart"
+        },
+        {
+          "song": "Stoppage Time",
+          "artist": "Miles Avery"
+        },
+        {
+          "song": "Empty Net",
+          "artist": "Lena Hart"
+        },
+        {
+          "song": "Gloves Off",
+          "artist": "June Calder"
+        },
+        {
+          "song": "Away Game",
+          "artist": "Miles Avery"
+        },
+        {
+          "song": "Rain Delay",
+          "artist": "Theo Lind"
+        },
+        {
+          "song": "One Nil",
+          "artist": "June Calder"
+        },
+        {
+          "song": "The Long Bench",
+          "artist": "Clara Wynn"
+        },
+        {
+          "song": "Whistle",
+          "artist": "Theo Lind"
+        },
+        {
+          "song": "Home Again",
+          "artist": "Clara Wynn"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,20 @@
+// The only place profiles are read, so a database can replace the JSON later.
+import all from '../data/profiles.json'
+
+const published = all.filter((p) => p.published)
+
+// Shuffled once per page load: a new order each visit, stable while browsing.
+const shuffled = [...published]
+for (let i = shuffled.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1))
+  ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+}
+
+export const listProfiles = () => shuffled
+
+export const getProfile = (slug) => shuffled.find((p) => p.slug === slug)
+
+export function getNeighbor(slug, step) {
+  const i = shuffled.findIndex((p) => p.slug === slug)
+  return shuffled[(i + step + shuffled.length) % shuffled.length]
+}
