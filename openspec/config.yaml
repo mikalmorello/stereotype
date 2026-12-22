@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Stereotype: find new music through people. A wall of faces; pick someone by
+  their look and hear the Spotify playlist that represents them.
+  Principles: face first, music second (no music search or filters); no search by
+  looks; curated; a few crafted interactions, never busy; simple stack.
+  Phase one is a static site with no backend: React + Vite (JavaScript), React
+  Router, Sass, GitHub Pages, Cloudinary photos, one JSON file of profiles,
+  favorites in browser storage.
+  All profile reads go through one module; so do favorites. Profiles are
+  identified by slug everywhere. No hard-coded GitHub paths.
+  Phase one changes, in order: add-initial-scaffold, add-profile-data, add-wall,
+  add-profile-view, add-favorites, add-motion. The last four need the design.
+  Later (do not spec yet): submissions with approval, Supabase database and
+  email/Google login, photo automation, link previews, favorite "daisy chain",
+  Spotify login. Beat-synced visuals are not planned (Spotify policy).
