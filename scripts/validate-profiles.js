@@ -1,5 +1,6 @@
 // Fails the build when profile data is broken.
 import { existsSync, readFileSync } from 'node:fs'
+import { patterns } from '../src/lib/patterns.js'
 
 const profiles = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
 const errors = []
@@ -16,6 +17,7 @@ profiles.forEach((p, i) => {
   if (p.blurb !== undefined && (!text(p.blurb) || p.blurb.length > 100)) fail('blurb must be 1 to 100 characters')
   if (!Array.isArray(p.colors) || !p.colors.length || !p.colors.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('colors must be hex values')
   if (typeof p.published !== 'boolean') fail('published must be true or false')
+  if (p.pattern !== undefined && !Object.hasOwn(patterns, p.pattern)) fail(`pattern must be one of: ${Object.keys(patterns).join(', ')}`)
   if (p.likes !== undefined) {
     const ok = Array.isArray(p.likes) && new Set(p.likes).size === p.likes.length &&
       p.likes.every((s) => s !== p.slug && profiles.some((o) => o.slug === s))

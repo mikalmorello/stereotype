@@ -4,6 +4,7 @@ import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { imageUrl } from '../lib/images/index.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
 import Player from '../components/Player.jsx'
+import Pattern from '../components/Pattern.jsx'
 import NotFound from './NotFound.jsx'
 
 export default function Profile() {
@@ -44,15 +45,17 @@ export default function Profile() {
   const swap = playback.slug === slug && playback.track % 2 === 1
 
   return (
-    <main className="profile">
+    <main
+      className={playing ? 'profile playing' : 'profile'}
+      style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
+    >
       <div className={saved ? 'portrait saved' : 'portrait'}>
+        <Pattern name={profile.pattern} />
         <img key={slug} src={photo} alt={profile.alt} />
       </div>
-      <div
-        className={playing ? 'info band playing' : 'info band'}
-        style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
-      >
+      <div className="info band">
         <div className="ambient" aria-hidden="true"><span /><span /></div>
+        <Pattern name={profile.pattern} />
         <nav>
           <Link to={list} state={{ from: slug }} viewTransition>{list === '/' ? 'Back to the wall' : 'Back to saved'}</Link>
           <Link to={`/p/${getNeighbor(slug, -1).slug}`} state={{ list }} viewTransition aria-label="Previous person">←</Link>
