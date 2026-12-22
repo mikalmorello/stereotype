@@ -16,6 +16,11 @@ profiles.forEach((p, i) => {
   if (p.blurb !== undefined && (!text(p.blurb) || p.blurb.length > 100)) fail('blurb must be 1 to 100 characters')
   if (!Array.isArray(p.colors) || !p.colors.length || !p.colors.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('colors must be hex values')
   if (typeof p.published !== 'boolean') fail('published must be true or false')
+  if (p.likes !== undefined) {
+    const ok = Array.isArray(p.likes) && new Set(p.likes).size === p.likes.length &&
+      p.likes.every((s) => s !== p.slug && profiles.some((o) => o.slug === s))
+    if (!ok) fail('likes must be other profiles\' slugs, each listed once')
+  }
   if (p.playlist !== undefined) {
     if (!/^https:\/\/open\.spotify\.com\/playlist\/[A-Za-z0-9]+(\?.*)?$/.test(p.playlist)) fail('playlist must be a Spotify playlist link')
   } else if (!p.sample?.tracks?.length) fail('playlist is required')
