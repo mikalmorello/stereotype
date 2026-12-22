@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-initial-scaffold. Update Purpose after archive.
+Routing, direct links and deployment of the static site.
 
 ## Requirements
 
