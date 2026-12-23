@@ -3,6 +3,7 @@ import { Link, useLocation, useOutletContext, useViewTransitionState } from 'rea
 import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
+import { backdropStyle } from '../lib/backdrops.js'
 import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 
@@ -22,7 +23,7 @@ function Tile({ profile: p, eager, saved, list, playing, beat }) {
         className={[saved && 'saved', playing && 'now'].filter(Boolean).join(' ') || undefined}
         viewTransition
         onClick={() => { scrolled[list] = window.scrollY }}
-        style={moving ? { viewTransitionName: 'face' } : undefined}
+        style={{ ...backdropStyle(p.backdrop), viewTransitionName: moving ? 'face' : undefined }}
       >
         <Face
           profile={p}

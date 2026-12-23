@@ -4,6 +4,8 @@
     "name": "Odette",
     "role": "test",
     "photo": "unsplash/photo-1631346543932-ce110c10dbec",
+    "cutout": "people/nimbus-alpaca.webp",
+    "backdrop": "teal",
     "alt": "Smiling person with a round black afro, gold hoop earrings and a stack of gold necklaces",
     "blurb": "Pastry chef. Up at four, loud by five.",
     "colors": [
@@ -33,6 +35,8 @@
     "name": "Walt",
     "role": "test",
     "photo": "unsplash/photo-1640468279248-34e9d007c726",
+    "cutout": "people/parasol-bluebird.webp",
+    "backdrop": "terracotta",
     "alt": "Older person with short grey hair, a mustache and black glasses, in a checked shirt",
     "blurb": "Retired bus driver. Mostly doom metal.",
     "colors": [
@@ -106,6 +110,8 @@
     "name": "Junie",
     "role": "test",
     "photo": "unsplash/photo-1627007778238-e555392e1661",
+    "cutout": "people/clover-badger.webp",
+    "backdrop": "sand",
     "alt": "Person with a dark bob and short bangs, in a yellow top, against deep blue",
     "blurb": "Law student with a weakness for bluegrass.",
     "colors": [
@@ -179,6 +185,8 @@
     "name": "Dez",
     "role": "test",
     "photo": "unsplash/photo-1607031542107-f6f46b5d54e9",
+    "cutout": "people/drizzle-marmot.webp",
+    "backdrop": "terracotta",
     "alt": "Bearded person in a pink beanie and a black T-shirt, outdoors",
     "blurb": "Climbs walls all day, plays harp music all night.",
     "colors": [
@@ -325,6 +333,8 @@
     "name": "Ansel",
     "role": "test",
     "photo": "unsplash/photo-1646197872648-0094aa4f8bd3",
+    "cutout": "people/kite-turtle.webp",
+    "backdrop": "ochre",
     "alt": "Person with short hair, face and neck tattoos and a black furry coat",
     "blurb": "All fur and tattoos. Opera since birth.",
     "colors": [
@@ -398,6 +408,8 @@
     "name": "Imani",
     "role": "test",
     "photo": "unsplash/photo-1613099084406-4b9140fc780a",
+    "cutout": "people/prairie-otter.webp",
+    "backdrop": "plum",
     "alt": "Person with long black braids and a yellow top, against orange",
     "blurb": "Nurse on nights. House music gets her home.",
     "colors": [
@@ -471,6 +483,8 @@
     "name": "Bram",
     "role": "test",
     "photo": "unsplash/photo-1649058047388-b49c028df9ac",
+    "cutout": "people/balloon-pelican.webp",
+    "backdrop": "sage",
     "alt": "Person with a long dark beard and a navy knit cap, in a tan jacket",
     "blurb": "Sheep farmer, shoegaze lifer.",
     "colors": [
@@ -544,6 +558,8 @@
     "name": "Sunniva",
     "role": "test",
     "photo": "unsplash/photo-1612476929092-26a78fd1ea89",
+    "cutout": "people/teapot-nuthatch.webp",
+    "backdrop": "rose",
     "alt": "Smiling person with long silver hair and black glasses, in black",
     "blurb": "Seventy-two. Knits. Mostly to grime.",
     "colors": [
@@ -617,6 +633,8 @@
     "name": "Kofi",
     "role": "test",
     "photo": "unsplash/photo-1586232902955-df204f34b36e",
+    "cutout": "people/puzzle-albatross.webp",
+    "backdrop": "ochre",
     "alt": "Person with very short dark hair in a black suit and tie, in front of brick buildings",
     "blurb": "Suits by day, sea shanties by weekend.",
     "colors": [
@@ -690,6 +708,8 @@
     "name": "Mei",
     "role": "test",
     "photo": "unsplash/photo-1588401116670-ef741728128b",
+    "cutout": "people/domino-plover.webp",
+    "backdrop": "terracotta",
     "alt": "Person with blue hair and a blue knit hat, in a denim jacket",
     "blurb": "Tattooer. Sixties French pop on repeat.",
     "colors": [
@@ -763,6 +783,8 @@
     "name": "Rafa",
     "role": "test",
     "photo": "unsplash/photo-1523477800337-966dbabe060b",
+    "cutout": "people/harbor-tern.webp",
+    "backdrop": "ochre",
     "alt": "Person with short bright pink hair and a beard, in a dark hooded top",
     "blurb": "Goalkeeper. Cries to piano ballads.",
     "colors": [
@@ -836,6 +858,8 @@
     "name": "Noor",
     "role": "test",
     "photo": "unsplash/photo-1632426654221-c65bd3dabdd3",
+    "cutout": "people/puddle-crane.webp",
+    "backdrop": "sage",
     "alt": "Person with long black hair and glasses, under a cloudy sky",
     "blurb": "Vet. Disco between patients.",
     "colors": [
@@ -909,6 +933,8 @@
     "name": "Hugo",
     "role": "test",
     "photo": "unsplash/photo-1651097681122-152a251f9b81",
+    "cutout": "people/breeze-falcon.webp",
+    "backdrop": "rose",
     "alt": "Older person with a big white beard, round red sunglasses and a straw hat",
     "blurb": "Ferry captain. Ambient only before noon.",
     "colors": [
@@ -982,6 +1008,8 @@
     "name": "Adaeze",
     "role": "test",
     "photo": "unsplash/photo-1645736353780-e70a7d508088",
+    "cutout": "people/marble-gazelle.webp",
+    "backdrop": "slate",
     "alt": "Smiling person with shoulder-length twists, in a coral top",
     "blurb": "Civil engineer. Highlife on every commute.",
     "colors": [
@@ -1055,6 +1083,8 @@
     "name": "Teo",
     "role": "test",
     "photo": "unsplash/photo-1652197468543-8bdff2c1247e",
+    "cutout": "people/aurora-hummingbird.webp",
+    "backdrop": "plum",
     "alt": "Person with short dark hair and a full black beard, in a pale green top",
     "blurb": "Barber with a jazz habit.",
     "colors": [
@@ -1128,6 +1158,8 @@
     "name": "Freya",
     "role": "test",
     "photo": "unsplash/photo-1587506203809-93913996383d",
+    "cutout": "people/bonfire-koala.webp",
+    "backdrop": "ochre",
     "alt": "Person with short dark hair and small face gems, against bright purple",
     "blurb": "Librarian. Industrial, at full volume.",
     "colors": [
@@ -1201,6 +1233,8 @@
     "name": "Marcus",
     "role": "test",
     "photo": "unsplash/photo-1629172015687-c446c28cb858",
+    "cutout": "people/lantern-owl.webp",
+    "backdrop": "sand",
     "alt": "Person with short dark hair and clear glasses, in a tan jacket, looking away",
     "blurb": "Teaches maths. Collects dub.",
     "colors": [
@@ -1274,6 +1308,8 @@
     "name": "Ines",
     "role": "test",
     "photo": "unsplash/photo-1489424731084-a5d8b219a5bb",
+    "cutout": "people/origami-puffin.webp",
+    "backdrop": "slate",
     "alt": "Laughing person with red hair, freckles and red lipstick",
     "blurb": "Dentist who only trusts bossa nova.",
     "colors": [
@@ -1347,6 +1383,8 @@
     "name": "Otto",
     "role": "test",
     "photo": "unsplash/photo-1608649672403-3609a75eae18",
+    "cutout": "people/pocket-flamingo.webp",
+    "backdrop": "rose",
     "alt": "Older person with white hair and a white beard, in a dark sweater, looking down",
     "blurb": "Retired judge. Surf rock.",
     "colors": [
@@ -1420,6 +1458,8 @@
     "name": "Priya",
     "role": "test",
     "photo": "unsplash/photo-1525786210598-d527194d3e9a",
+    "cutout": "people/thimble-chickadee.webp",
+    "backdrop": "teal",
     "alt": "Smiling person with long brown hair and glasses, chin on one hand",
     "blurb": "Data nerd, devoted to new wave.",
     "colors": [
@@ -1493,6 +1533,8 @@
     "name": "Lars",
     "role": "test",
     "photo": "unsplash/photo-1531891437562-4301cf35b7e4",
+    "cutout": "people/meadow-kingfisher.webp",
+    "backdrop": "terracotta",
     "alt": "Bearded person in a black cap and a black T-shirt",
     "blurb": "Fisher. Synth pop on the night boat.",
     "colors": [
@@ -1639,6 +1681,8 @@
     "name": "Kenji",
     "role": "test",
     "photo": "unsplash/photo-1563630423918-b58f07336ac9",
+    "cutout": "people/tulip-warbler.webp",
+    "backdrop": "sage",
     "alt": "Smiling person with swept-up brown hair and round glasses, in a dotted navy shirt",
     "blurb": "Accountant by day, ska by night.",
     "colors": [
@@ -1712,6 +1756,8 @@
     "name": "Rosa",
     "role": "test",
     "photo": "unsplash/photo-1626668011687-8a114cf5a34c",
+    "cutout": "people/pebble-finch.webp",
+    "backdrop": "slate",
     "alt": "Smiling older person with dark hair tied back, in a flowered blouse, among leaves",
     "blurb": "Grandmother of five. Cumbia forever.",
     "colors": [
@@ -1785,6 +1831,8 @@
     "name": "Eli",
     "role": "test",
     "photo": "unsplash/photo-1625125471276-ba204f0d2870",
+    "cutout": "people/cedar-seahorse.webp",
+    "backdrop": "sage",
     "alt": "Person with wavy brown hair and a short beard, in a green T-shirt",
     "blurb": "Carpenter. Folk and sawdust.",
     "colors": [
@@ -1858,6 +1906,8 @@
     "name": "Amara",
     "role": "test",
     "photo": "unsplash/photo-1658497730270-b5f4fef00ae1",
+    "cutout": "people/ticket-dolphin.webp",
+    "backdrop": "sand",
     "alt": "Person with long golden braids, looking over one shoulder",
     "blurb": "Pilot. Drum and bass at cruising height.",
     "colors": [
@@ -1931,6 +1981,8 @@
     "name": "Viktor",
     "role": "test",
     "photo": "unsplash/photo-1576110598658-096ae24cdb97",
+    "cutout": "people/acorn-chipmunk.webp",
+    "backdrop": "rose",
     "alt": "Person with short brown hair and glasses, in a dark sweater, half in shadow",
     "blurb": "Chess coach. Darkwave.",
     "colors": [
@@ -2004,6 +2056,8 @@
     "name": "Sade",
     "role": "test",
     "photo": "unsplash/photo-1531727991582-cfd25ce79613",
+    "cutout": "people/mosaic-sparrow.webp",
+    "backdrop": "sand",
     "alt": "Person with a short dark afro and a grey knit sweater, hand at chin",
     "blurb": "Potter. Gospel while the kiln is on.",
     "colors": [
@@ -2077,6 +2131,8 @@
     "name": "Milo",
     "role": "test",
     "photo": "unsplash/photo-1631016378206-28999fe2fd9d",
+    "cutout": "people/maple-newt.webp",
+    "backdrop": "teal",
     "alt": "Person with thick dark hair, lit in pink and blue",
     "blurb": "Art student. Hyperpop, no apologies.",
     "colors": [
@@ -2150,6 +2206,8 @@
     "name": "Greta",
     "role": "test",
     "photo": "unsplash/photo-1567184202513-98fedceb6232",
+    "cutout": "people/trolley-skylark.webp",
+    "backdrop": "slate",
     "alt": "Person with long wavy red hair and red lipstick, among trees",
     "blurb": "Beekeeper with a krautrock streak.",
     "colors": [
@@ -2223,6 +2281,8 @@
     "name": "Omar",
     "role": "test",
     "photo": "unsplash/photo-1544723795-3fb6469f5b39",
+    "cutout": "people/rocket-gecko.webp",
+    "backdrop": "plum",
     "alt": "Bearded person in a navy cap and a yellow T-shirt, against red",
     "blurb": "Delivery rider. Afrobeats between drops.",
     "colors": [
@@ -2296,6 +2356,8 @@
     "name": "June",
     "role": "test",
     "photo": "unsplash/photo-1618327887512-af4399ccab36",
+    "cutout": "people/velvet-sandpiper.webp",
+    "backdrop": "plum",
     "alt": "Smiling person with a red bob, eyes closed, holding white roses",
     "blurb": "Wedding planner. Secretly into shoegaze.",
     "colors": [
@@ -2369,6 +2431,8 @@
     "name": "Dario",
     "role": "test",
     "photo": "unsplash/photo-1615851947829-3641ababa187",
+    "cutout": "people/quartz-starfish.webp",
+    "backdrop": "terracotta",
     "alt": "Person with dark curly hair and a short beard, in a striped top, against coral",
     "blurb": "Chef. Italo disco during prep.",
     "colors": [
@@ -2442,6 +2506,8 @@
     "name": "Hana",
     "role": "test",
     "photo": "unsplash/photo-1648213037568-2c9c6d267e25",
+    "cutout": "people/canyon-lark.webp",
+    "backdrop": "ochre",
     "alt": "Person with shaggy blue-grey hair and a nose ring, in a white top",
     "blurb": "Nurse in training. City pop.",
     "colors": [
@@ -2515,6 +2581,8 @@
     "name": "Bea",
     "role": "test",
     "photo": "unsplash/photo-1589108447715-19b681f5c4a0",
+    "cutout": "people/compass-goldfinch.webp",
+    "backdrop": "teal",
     "alt": "Person in profile with swept-up pink hair, shaved sides and a denim jacket",
     "blurb": "Skater. Garage punk.",
     "colors": [
@@ -2588,6 +2656,8 @@
     "name": "Silas",
     "role": "test",
     "photo": "unsplash/photo-1635567818469-e28cdf45c1f5",
+    "cutout": "people/quill-ladybug.webp",
+    "backdrop": "sand",
     "alt": "Person with long dark hair and a mustache, in a dark green shirt",
     "blurb": "Park ranger. Banjo drones.",
     "colors": [
@@ -2661,6 +2731,8 @@
     "name": "Nia",
     "role": "test",
     "photo": "unsplash/photo-1632765866070-3fadf25d3d5b",
+    "cutout": "people/comet-swan.webp",
+    "backdrop": "ochre",
     "alt": "Person with a large round afro, hands raised beside the face",
     "blurb": "Lawyer. Jungle after court.",
     "colors": [
@@ -2734,6 +2806,8 @@
     "name": "Pax",
     "role": "test",
     "photo": "unsplash/photo-1588948138600-bc75fd417834",
+    "cutout": "people/cricket-ocelot.webp",
+    "backdrop": "slate",
     "alt": "Person in profile with a tall mohawk, sunglasses and a pale denim jacket",
     "blurb": "Plumber. Baroque on the job.",
     "colors": [
@@ -2807,6 +2881,8 @@
     "name": "Lou",
     "role": "test",
     "photo": "unsplash/photo-1641786768187-81467920a3b8",
+    "cutout": "people/paper-robin.webp",
+    "backdrop": "rose",
     "alt": "Person with a long black beard, a backwards cap and sunglasses, waving",
     "blurb": "Postie. Yacht rock, proudly.",
     "colors": [
