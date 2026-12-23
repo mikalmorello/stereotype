@@ -1,8 +1,8 @@
 ## ADDED Requirements
 
-### Requirement: Whole head in the frame
-A person SHALL be published only if their whole head, including hair and any hat, is inside the picture.
+### Requirement: Top of the head in the frame
+A person SHALL be published only if the top of their head, including hair or a hat, is fully inside the picture. Cropping at the sides is allowed.
 
 #### Scenario: Cropped head
-- **WHEN** the top or back of a head is cut off
+- **WHEN** the top of a head is cut off
 - **THEN** that person is not published

@@ -2601,7 +2601,7 @@
     },
     "credit": "https://unsplash.com/photos/g_2fwjrDj0M",
     "pattern": "dots",
-    "published": false,
+    "published": true,
     "likes": [
       "quill-ladybug",
       "clover-badger",
