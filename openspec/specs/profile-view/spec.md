@@ -41,3 +41,10 @@ The build SHALL fail when a profile that is not a test user has a stock photo.
 #### Scenario: Stock photo on a real user
 - **WHEN** a `user` or `admin` has an `unsplash/` photo
 - **THEN** the build fails and names the profile
+
+### Requirement: Photos stand on the site's backdrop
+Test users' photos SHALL have their background removed and SHALL stand on a color from the site's coordinated set.
+
+#### Scenario: Viewing a face
+- **WHEN** a photo is shown
+- **THEN** only the person is visible, on the site's backdrop

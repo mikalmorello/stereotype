@@ -4,4 +4,4 @@
 - [x] 1.3 Check crops by eye; `sundial-quail` cleaned by hand, `satellite-firefly` unpublished
 - [x] 1.4 Publish the cutouts from `public/people/`
 - [x] 1.5 Backdrops from one set of colors
-- [ ] 1.6 Move to Cloudinary
+- [x] 1.6 Move to Cloudinary

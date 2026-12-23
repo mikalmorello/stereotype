@@ -7,8 +7,6 @@ Ask for one thing at a time, and confirm it is done before the next.
 
 Nothing right now.
 
-Next, from the iMac session:
-1. Cloudinary: move the photos there.
 
 ## Tasks
 | Task | Status | Next step |
@@ -25,8 +23,7 @@ Next, from the iMac session:
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus `compass-goldfinch` (cropped head). Nine other cropped photos were replaced and cut out on the iMac |
 | Polish interactions | Proposed | `openspec/changes/polish-interactions` |
 | Custom domain | Later | Ideas in `docs/domains.md` |
-| Confirm Cloudinary has no card on file | Not checked | On its billing page |
-| Host photos on Cloudinary | Waiting on owner | Cutouts are served from the repo until then |
+| Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
