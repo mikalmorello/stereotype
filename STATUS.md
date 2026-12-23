@@ -3,8 +3,14 @@
 Updated 2026-12-23. This carries context between sessions: read it first, update it when things change.
 
 ## Waiting on the owner
-1. Log in to Cloudinary in Chrome, so the photos can move there.
-2. On the iMac: `gcloud auth application-default login`, one Google sign-in, so the profiles can load into Firebase.
+Ask for one thing at a time, and confirm it is done before the next.
+
+Now: open a Claude session on the iMac, so browser steps can be done there with Claude in Chrome.
+
+Then, in this order, done by that session:
+1. Firebase: sign in for `gcloud`, publish the rules, load the profiles. Not done yet.
+2. Replace the nine hidden photos (head cut off at the top). Unsplash's website refuses automated search, so use the browser.
+3. Cloudinary: move the photos there.
 
 ## Tasks
 | Task | Status | Next step |
