@@ -14,7 +14,7 @@ What this project runs on. Update it whenever a tool or service is added, droppe
 | macOS Vision | Removing photo backgrounds, on the Mac (`npm run cutouts`) | In use | Free |
 | Firebase (Firestore) | Database for profiles, later accounts. Project `stereotype-c5a73` | The site reads profiles from it; the JSON file is the fallback | Free Spark plan, no card |
 | Firebase emulator (`firebase-tools`, run with `npx`) | Tests the database rules locally (`npm run test:rules`, needs Java) | In use | Free |
-| Cloudinary | Hosting photos, on the existing account | Planned | Free plan to be confirmed |
+| Cloudinary | Hosting photos, on the existing account | In use (profile cutouts) | Free plan, no card |
 
 Ruled out: Supabase (free projects pause after a week without activity) and AI-generated photos.
 
