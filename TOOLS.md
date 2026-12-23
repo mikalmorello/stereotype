@@ -6,12 +6,13 @@ What this project runs on. Update it whenever a tool or service is added, droppe
 | --- | --- | --- | --- |
 | React, React Router, Vite, Sass | The site itself | In use | Free |
 | GitHub Pages and Actions | Hosting; builds, checks and deploys every push to `main` | In use | Free |
+| Node.js 26 (`.nvmrc`) | Runs the build and scripts, here and in GitHub Actions | In use | Free |
 | OpenSpec | Specs and planned changes, in `openspec/` | In use | Free |
 | Spotify embed | Playlists and the player on profiles. No login or key | In use | Free |
 | Google Fonts | Familjen Grotesk | In use | Free |
 | Unsplash | Stock photos for test users only | Until photos move to Cloudinary | Free |
 | macOS Vision | Removing photo backgrounds, on the Mac (`npm run cutouts`) | In use | Free |
-| Firebase (Firestore) | Database for profiles, later accounts. Project `stereotype-c5a73` | Created, not used by the site yet | Free Spark plan, no card |
+| Firebase (Firestore) | Database for profiles, later accounts. Project `stereotype-c5a73` | Rules published, profiles loaded; the site does not read from it yet | Free Spark plan, no card |
 | Firebase emulator (`firebase-tools`, run with `npx`) | Tests the database rules locally (`npm run test:rules`, needs Java) | In use | Free |
 | Cloudinary | Hosting photos, on the existing account | Planned | Free plan to be confirmed |
 
