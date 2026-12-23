@@ -12,7 +12,7 @@ context: |
   identified by slug everywhere. No hard-coded GitHub paths.
   Phase one changes, in order: add-initial-scaffold, add-profile-data, add-wall,
   add-profile-view, add-favorites, add-motion. The last four need the design.
-  Later (do not spec yet): submissions with approval, Supabase database and
+  Later (do not spec yet): submissions with approval, Firebase database and
   email/Google login, photo automation, link previews, favorite "daisy chain",
   Spotify login. Beat-synced visuals are not planned (Spotify policy).
   Recurring idea (2026-12-22): see whom a listed person liked and keep diving
