@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Face from './Face.jsx'
+import { backdropStyle } from '../lib/backdrops.js'
 import SpotifyPlayer from './SpotifyPlayer.jsx'
 
 export default function Player({ profile, onPlayback }) {
@@ -21,7 +22,7 @@ function SamplePlayer({ profile, onPlayback }) {
   }
 
   return (
-    <div className="player">
+    <div className="player" style={backdropStyle(profile.backdrop)}>
       <div className="player-top">
         <Face className="cover" profile={profile} width={300} alt="" />
         <div>

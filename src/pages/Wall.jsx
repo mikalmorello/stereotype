@@ -10,12 +10,12 @@ import Pattern from '../components/Pattern.jsx'
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
 
-function Tile({ profile: p, eager, saved, list, playing, beat }) {
+function Tile({ profile: p, eager, saved, list, playing }) {
   // Only the face being opened or closed is carried across the page change.
   const moving = useViewTransitionState(`/p/${p.slug}`)
 
   return (
-    <li style={{ '--beat': `${beat}s` }}>
+    <li>
       <Link
         id={`tile-${p.slug}`}
         to={`/p/${p.slug}`}
@@ -73,7 +73,6 @@ export default function Wall({ savedOnly = false }) {
           <Tile
             key={p.slug}
             playing={player?.slug === p.slug}
-            beat={-((i % 6) + Math.floor(i / 6)) * 0.22}
             profile={p}
             eager={i < 8}
             saved={favorites.includes(p.slug)}

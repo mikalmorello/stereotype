@@ -26,6 +26,6 @@ Assessed from the code on 2026-12-23, not yet by trying it on a phone.
 | Corner player appearing, closing | Instant | Slide up and down |
 | "They like" faces | Warmer backdrop | Same press-in as the wall |
 | Test profile tag | Explanation only on mouse hover | Tap to show it |
-| Music playing | Pattern, glow, breathing wall | Keep; do not add more motion on top |
+| Music playing | Pattern, glow, color swell behind the playing face | Keep; do not add more motion on top |
 | Empty keepers, page not found | Plain text | A small illustration |
 | Reduced motion | Motion off | Keep; apply to everything added |
