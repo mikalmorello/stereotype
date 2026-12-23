@@ -9,6 +9,7 @@ OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: 
 - Until the site is in production with real user data: commit, push and merge without asking, once the build check passes. After that, ask first.
 - Publish a person only if their whole head, hair and hat included, is in the frame.
 - Keep explanations short.
+- Anything that costs money, or could create a bill, needs the owner's explicit approval first. This overrides merging without asking.
 - When something needs the owner, ask for one action at a time, say clearly that it is theirs, and confirm it is done before asking for the next.
 - No hard-coded GitHub paths; the base path comes from `BASE_PATH`.
 - Do not change the Magical Minis project (`magicalminishop`) unless asked. Copying from it is fine.
