@@ -1,7 +1,7 @@
 # Stereotype
 
 Project context and phase plan: `openspec/config.yaml`. Overview doc: https://claude.ai/artifact/BaiK22NDpfo4Fk9VRji1Ay
-OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: it lists what is done, open and decided. Update it when that changes.
+OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: it lists what is done, open and decided. Update it when that changes. Tools and services are in `TOOLS.md`: update it when one is added, dropped or switched.
 
 ## Working rules
 - Features and real decisions start as an OpenSpec change and are archived once built. Adding a person, copy fixes and small styling tweaks need none.
