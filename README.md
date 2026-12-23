@@ -37,3 +37,5 @@ Add an entry to `src/data/profiles.json`:
 Test users may use a stock photo (`unsplash/photo-...`, with its page in `credit`). An optional `drawn` face (`photo`, `alt`, `colors`) shows when `DRAWN_FACES` in `src/lib/look.js` is on or the photo fails to load.
 
 `photo` is a Cloudinary key; set the `VITE_CLOUDINARY_CLOUD_NAME` variable in the repo (and `.env` locally). Get the person's permission before publishing. The build fails if an entry is invalid.
+
+The live site reads from Firestore and uses this file only as a fallback, so after editing it run `node scripts/push-profiles.js`.

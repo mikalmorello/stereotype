@@ -11,6 +11,7 @@ OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: 
 - Keep explanations short.
 - Anything that costs money, or could create a bill, needs the owner's explicit approval first. This overrides merging without asking.
 - When something needs the owner, ask for one action at a time, say clearly that it is theirs, and confirm it is done before asking for the next.
+- The live site reads profiles from the database. After changing `src/data/profiles.json`, run `node scripts/push-profiles.js` (iMac, Google sign-in) or the change will not show.
 - No hard-coded GitHub paths; the base path comes from `BASE_PATH`.
 - Do not change the Magical Minis project (`magicalminishop`) unless asked. Copying from it is fine.
 
