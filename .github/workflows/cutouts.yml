@@ -13,17 +13,19 @@ jobs:
         with:
           node-version: 22
       - run: brew install webp
-      - run: npm run cutouts || true
-      - name: Save results to a throwaway branch
+      - name: Cut out the two portraits
         run: |
           mkdir results
-          for f in playground/people/*.png; do
-            cwebp -quiet -q 82 -alpha_q 90 -resize 900 0 "$f" -o "results/$(basename "$f" .png).webp"
+          for n in clementine juniper-lavender; do
+            osascript -l JavaScript scripts/cutout.js "public/samples/$n.jpg" "$n.png"
+            cwebp -quiet -q 86 -alpha_q 92 -resize 900 0 "$n.png" -o "results/$n.webp"
           done
+      - name: Save results to a throwaway branch
+        run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git checkout --orphan claude/cutouts-results
+          git checkout --orphan claude/portrait-cutouts
           git rm -rfq --cached .
           git add results
           git commit -qm "Cutout results"
-          git push -f origin claude/cutouts-results
+          git push -f origin claude/portrait-cutouts
