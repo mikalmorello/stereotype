@@ -2,6 +2,12 @@
 
 Updated 2026-12-23. This carries context between sessions: read it first, update it when things change.
 
+## Waiting on the owner
+1. On the iMac, in this folder: `npm run cutouts`, or ask a Claude session running on that Mac to do it.
+2. Log in to Cloudinary in Chrome, so the photos can move there.
+3. On the iMac: `gcloud auth application-default login`, one Google sign-in, so the profiles can load into Firebase.
+
+## Tasks
 | Task | Status | Next step |
 | --- | --- | --- |
 | User roles (`user`, `admin`, `test`) | Done | `SHOW_TEST_USERS` in `src/lib/profiles.js` hides test users |
