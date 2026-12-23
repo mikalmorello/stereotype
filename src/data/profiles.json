@@ -2487,6 +2487,7 @@
     "pattern": "waves",
     "published": true,
     "likes": [
+      "juniper",
       "odette",
       "mei",
       "junie"
@@ -2533,6 +2534,68 @@
         {
           "song": "Daydream",
           "artist": "Owl & Reed"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "juniper",
+    "name": "Juniper",
+    "photo": "samples/juniper.jpg",
+    "alt": "Person with braided hair, chin resting on one hand, in a pink top, among flowers",
+    "colors": [
+      "#de7480",
+      "#4f8c93"
+    ],
+    "pattern": "dots",
+    "published": true,
+    "likes": [
+      "clementine",
+      "noor",
+      "dez"
+    ],
+    "sample": {
+      "title": "Chin Up",
+      "tracks": [
+        {
+          "song": "Braided",
+          "artist": "Mira Sol"
+        },
+        {
+          "song": "Sunday Window",
+          "artist": "Paper Lanterns"
+        },
+        {
+          "song": "Freckle Song",
+          "artist": "Isolde Wren"
+        },
+        {
+          "song": "Seashell",
+          "artist": "Owl & Reed"
+        },
+        {
+          "song": "Tiny Orchestra",
+          "artist": "Harbor Glass"
+        },
+        {
+          "song": "Pink Sky",
+          "artist": "Mira Sol"
+        },
+        {
+          "song": "Cartwheel",
+          "artist": "Paper Lanterns"
+        },
+        {
+          "song": "Lemon Drop",
+          "artist": "Isolde Wren"
+        },
+        {
+          "song": "Pocket Moon",
+          "artist": "Owl & Reed"
+        },
+        {
+          "song": "Say Cheese",
+          "artist": "Harbor Glass"
         }
       ]
     }
