@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
 import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
-import { pictureOf, toggleDrawn, useDrawn } from '../lib/look.js'
+import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 
@@ -44,7 +44,6 @@ export default function Wall({ savedOnly = false }) {
   const saved = all.filter((p) => favorites.includes(p.slug))
   const shown = savedOnly ? saved : all
   const now = useOutletContext()
-  const drawn = useDrawn()
   const player = now.playing ? getProfile(now.slug) : null
 
   // Runs before the transition takes its picture, so the face has somewhere to land.
@@ -59,11 +58,10 @@ export default function Wall({ savedOnly = false }) {
 
   return (
     <main className={player ? 'wall playing' : 'wall'}>
-      <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, drawn).colors[0] }}>
+      <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
         <Pattern name={player?.pattern} />
         <h1>Stereotype</h1>
         <p>{savedOnly ? 'The people you’re keeping on this device.' : 'A new way to discover music'}</p>
-        <button className="pill" aria-pressed={drawn} onClick={toggleDrawn}>Animated</button>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
           : <Link className="pill" to="/favorites">Keepers ({saved.length})</Link>}

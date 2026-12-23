@@ -25,13 +25,13 @@ A test user's profile page SHALL show a small "Test profile" tag on the picture.
 - **THEN** the tag is shown; other roles have no tag
 
 ### Requirement: Photos or drawn faces
-Visitors SHALL be able to switch the whole site between photos and drawn faces, and the choice SHALL be kept on the device.
+The site SHALL show photos or drawn faces according to one setting in the code, photos by default, with no control for visitors.
 
-#### Scenario: Animated on
-- **WHEN** the visitor presses Animated on the wall
+#### Scenario: Drawn faces set
+- **WHEN** the setting is on
 - **THEN** everyone with a drawn face shows it, with its own colors, and the rest keep their photo
 
-#### Scenario: Photo cannot load
+#### Scenario: Photo fails
 - **WHEN** a photo fails to load and the person has a drawn face
 - **THEN** the drawn face is shown instead
 

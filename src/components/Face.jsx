@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { imageSrcSet, imageUrl } from '../lib/images/index.js'
-import { pictureOf, useDrawn } from '../lib/look.js'
+import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 
 // The last loaded address of each photo, at whatever size.
 const loaded = new Map()
@@ -13,10 +13,9 @@ export function preloadFace(profile, width) {
 // A person's picture. Shows a size that is already loaded until the wanted one is
 // ready, so a face never blinks out between pages. Falls back to their drawn face when the photo cannot load.
 export default function Face({ profile, width, sizes, alt, note, ...rest }) {
-  const drawn = useDrawn()
   const [broken, setBroken] = useState(null)
   const [ready, setReady] = useState(null)
-  const picture = pictureOf(profile, drawn || broken === profile.photo)
+  const picture = pictureOf(profile, DRAWN_FACES || broken === profile.photo)
   const wanted = imageUrl(picture.photo, { width })
   const src = sizes || ready === wanted ? wanted : loaded.get(picture.photo) ?? wanted
 
