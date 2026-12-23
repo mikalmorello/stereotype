@@ -14,9 +14,16 @@ profiles.forEach((p, i) => {
   if (slugs.has(p.slug)) fail('slug is used twice')
   slugs.add(p.slug)
   for (const key of ['name', 'photo', 'alt']) if (!text(p[key])) fail(`${key} is required`)
-  if (p.photo?.startsWith('samples/') && !existsSync(`public/${p.photo}`)) fail(`missing file public/${p.photo}`)
+  if (p.drawn !== undefined && !text(p.drawn.alt)) fail('drawn needs alt')
+  if (p.drawn !== undefined && !p.drawn.photo?.startsWith('samples/')) fail('drawn photo must be under samples/')
+  if (p.photo?.startsWith('unsplash/') && p.role !== 'test') fail('stock photos are for test users only')
+  for (const { photo } of [p, p.drawn ?? {}]) {
+    if (photo?.startsWith('samples/') && !existsSync(`public/${photo}`)) fail(`missing file public/${photo}`)
+  }
   if (p.blurb !== undefined && (!text(p.blurb) || p.blurb.length > 100)) fail('blurb must be 1 to 100 characters')
-  if (!Array.isArray(p.colors) || !p.colors.length || !p.colors.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('colors must be hex values')
+  for (const { colors } of [p, p.drawn ?? p]) {
+    if (!Array.isArray(colors) || !colors.length || !colors.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('colors must be hex values')
+  }
   if (!roles.includes(p.role)) fail(`role must be one of: ${roles.join(', ')}`)
   if (typeof p.published !== 'boolean') fail('published must be true or false')
   if (p.pattern !== undefined && !Object.hasOwn(patterns, p.pattern)) fail(`pattern must be one of: ${Object.keys(patterns).join(', ')}`)

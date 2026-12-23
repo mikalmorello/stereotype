@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { imageUrl } from '../lib/images/index.js'
+import Face from './Face.jsx'
 import Player from './Player.jsx'
 
 // Holds one player. On its profile it sits over the page's slot; elsewhere it shrinks
@@ -43,18 +43,16 @@ export default function Dock({ profile, mode, pathname, onPlayback, onClose }) {
     return () => watch.disconnect()
   }, [slug, mode, pathname])
 
-  const photo = imageUrl(profile.photo, { width: 900 })
-
   return (
     <aside ref={ref} className={`dock ${mode}`} aria-label="Player">
       <div className="dock-bar">
         <Link to={`/p/${slug}`} viewTransition>
-          <img src={photo} alt="" />
+          <Face profile={profile} width={300} alt="" />
           <span>{profile.blurb ?? 'Now playing'}</span>
         </Link>
         <button onClick={onClose} aria-label="Close player">×</button>
       </div>
-      <Player profile={profile} cover={photo} onPlayback={report} />
+      <Player profile={profile} onPlayback={report} />
     </aside>
   )
 }

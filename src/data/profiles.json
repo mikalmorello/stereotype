@@ -3,13 +3,22 @@
     "slug": "odette",
     "name": "Odette",
     "role": "test",
-    "photo": "samples/odette.svg",
-    "alt": "Person with a round afro, gold hoop earrings and a yellow top, smiling",
+    "photo": "unsplash/photo-1631346543932-ce110c10dbec",
+    "alt": "Smiling person with a round black afro, gold hoop earrings and a stack of gold necklaces",
     "blurb": "Pastry chef. Up at four, loud by five.",
     "colors": [
-      "#f2b134",
-      "#8a5236"
+      "#cc8244",
+      "#ea6875"
     ],
+    "drawn": {
+      "photo": "samples/odette.svg",
+      "alt": "Person with a round afro, gold hoop earrings and a yellow top, smiling",
+      "colors": [
+        "#f2b134",
+        "#8a5236"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/J1Umi-cHllE",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -23,13 +32,22 @@
     "slug": "walt",
     "name": "Walt",
     "role": "test",
-    "photo": "samples/walt.svg",
-    "alt": "Bald older person with glasses and a grey beard, in a blue top",
+    "photo": "unsplash/photo-1770058428159-50cca6566c19",
+    "alt": "Older person with grey hair, a short grey beard and blue glasses, in a teal shirt",
     "blurb": "Retired bus driver. Mostly doom metal.",
     "colors": [
-      "#3f5d7d",
-      "#eab793"
+      "#5aa8aa",
+      "#253c5a"
     ],
+    "drawn": {
+      "photo": "samples/walt.svg",
+      "alt": "Bald older person with glasses and a grey beard, in a blue top",
+      "colors": [
+        "#3f5d7d",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/qCqJC380gLw",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -87,13 +105,22 @@
     "slug": "junie",
     "name": "Junie",
     "role": "test",
-    "photo": "samples/junie.svg",
-    "alt": "Person with a dark bob and a green top, smiling",
+    "photo": "unsplash/photo-1673417785716-1fa1f932066d",
+    "alt": "Person with a dark bob and thin round glasses, in a black cardigan",
     "blurb": "Law student with a weakness for bluegrass.",
     "colors": [
-      "#1f6f5c",
-      "#f0c39e"
+      "#7cb4bc",
+      "#a08a7c"
     ],
+    "drawn": {
+      "photo": "samples/junie.svg",
+      "alt": "Person with a dark bob and a green top, smiling",
+      "colors": [
+        "#1f6f5c",
+        "#f0c39e"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/73tFwG2FG5w",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -151,13 +178,22 @@
     "slug": "dez",
     "name": "Dez",
     "role": "test",
-    "photo": "samples/dez.svg",
-    "alt": "Person with hair in a bun and a beard, in an off-white top",
+    "photo": "unsplash/photo-1607031542107-f6f46b5d54e9",
+    "alt": "Bearded person in a pink beanie and a black T-shirt, outdoors",
     "blurb": "Climbs walls all day, plays harp music all night.",
     "colors": [
-      "#e8e2da",
-      "#b9764e"
+      "#3e6b8b",
+      "#b68c73"
     ],
+    "drawn": {
+      "photo": "samples/dez.svg",
+      "alt": "Person with hair in a bun and a beard, in an off-white top",
+      "colors": [
+        "#e8e2da",
+        "#b9764e"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/CUYWM4KoFig",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -215,13 +251,22 @@
     "slug": "pilar",
     "name": "Pilar",
     "role": "test",
-    "photo": "samples/pilar.svg",
-    "alt": "Person with long auburn hair and glasses, in a purple top",
+    "photo": "unsplash/photo-1750390200217-628bdc2d7651",
+    "alt": "Smiling person with long brown hair and clear glasses, in a checked blazer",
     "blurb": "Accountant. Reggaeton only. Do not test her.",
     "colors": [
-      "#7b2cbf",
-      "#d99a70"
+      "#b57b62",
+      "#8a7565"
     ],
+    "drawn": {
+      "photo": "samples/pilar.svg",
+      "alt": "Person with long auburn hair and glasses, in a purple top",
+      "colors": [
+        "#7b2cbf",
+        "#d99a70"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/Ea0drQ9iU94",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -279,13 +324,22 @@
     "slug": "ansel",
     "name": "Ansel",
     "role": "test",
-    "photo": "samples/ansel.svg",
-    "alt": "Person with a red mohawk and studded earrings, in a black top",
+    "photo": "unsplash/photo-1723888860134-82909f0b6fc4",
+    "alt": "Person with a tall red and blue mohawk, tattoos and a studded vest",
     "blurb": "Mohawk since 1989. Opera since birth.",
     "colors": [
-      "#17131a",
-      "#f1c5a8"
+      "#cc5638",
+      "#608fa9"
     ],
+    "drawn": {
+      "photo": "samples/ansel.svg",
+      "alt": "Person with a red mohawk and studded earrings, in a black top",
+      "colors": [
+        "#17131a",
+        "#f1c5a8"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/FAUyAwu1UPY",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -343,13 +397,22 @@
     "slug": "imani",
     "name": "Imani",
     "role": "test",
-    "photo": "samples/imani.svg",
-    "alt": "Person with long black braids and hoop earrings, in a teal top",
+    "photo": "unsplash/photo-1613099084406-4b9140fc780a",
+    "alt": "Person with long black braids and a yellow top, against orange",
     "blurb": "Nurse on nights. House music gets her home.",
     "colors": [
-      "#2a9d9a",
-      "#6b3d28"
+      "#fe9f00",
+      "#72320c"
     ],
+    "drawn": {
+      "photo": "samples/imani.svg",
+      "alt": "Person with long black braids and hoop earrings, in a teal top",
+      "colors": [
+        "#2a9d9a",
+        "#6b3d28"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/tZx2TIOBQnQ",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -407,13 +470,22 @@
     "slug": "bram",
     "name": "Bram",
     "role": "test",
-    "photo": "samples/bram.svg",
-    "alt": "Person in a yellow cap with a ginger beard and a green top",
+    "photo": "unsplash/photo-1677543167033-af3c688aa4df",
+    "alt": "Smiling bearded person in a flat cap and a dark coat",
     "blurb": "Sheep farmer, shoegaze lifer.",
     "colors": [
-      "#59713a",
-      "#efbd9b"
+      "#966854",
+      "#b8907d"
     ],
+    "drawn": {
+      "photo": "samples/bram.svg",
+      "alt": "Person in a yellow cap with a ginger beard and a green top",
+      "colors": [
+        "#59713a",
+        "#efbd9b"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/TTdJV-K1IUg",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -471,13 +543,22 @@
     "slug": "sunniva",
     "name": "Sunniva",
     "role": "test",
-    "photo": "samples/sunniva.svg",
-    "alt": "Older person with a white high bun and glasses, in a pink top",
+    "photo": "unsplash/photo-1612476929092-26a78fd1ea89",
+    "alt": "Smiling person with long silver hair and black glasses, in black",
     "blurb": "Seventy-two. Knits. Mostly to grime.",
     "colors": [
-      "#c2185b",
-      "#f3cdb6"
+      "#8d919c",
+      "#c89484"
     ],
+    "drawn": {
+      "photo": "samples/sunniva.svg",
+      "alt": "Older person with a white high bun and glasses, in a pink top",
+      "colors": [
+        "#c2185b",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/87d56FlCOyI",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -535,13 +616,22 @@
     "slug": "kofi",
     "name": "Kofi",
     "role": "test",
-    "photo": "samples/kofi.svg",
-    "alt": "Person with short dark hair in a navy suit and red tie",
+    "photo": "unsplash/photo-1776781205743-33b4c1106adc",
+    "alt": "Person with short dark hair in a grey tweed suit and a black tie",
     "blurb": "Suits by day, sea shanties by weekend.",
     "colors": [
-      "#22304f",
-      "#5a3322"
+      "#e4815f",
+      "#934929"
     ],
+    "drawn": {
+      "photo": "samples/kofi.svg",
+      "alt": "Person with short dark hair in a navy suit and red tie",
+      "colors": [
+        "#22304f",
+        "#5a3322"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/YGiy_bPfbtM",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -599,13 +689,22 @@
     "slug": "mei",
     "name": "Mei",
     "role": "test",
-    "photo": "samples/mei.svg",
-    "alt": "Person with a pink bob and studded earrings, in a black top",
+    "photo": "unsplash/photo-1588401116670-ef741728128b",
+    "alt": "Person with blue hair and a blue knit hat, in a denim jacket",
     "blurb": "Tattooer. Sixties French pop on repeat.",
     "colors": [
-      "#17131a",
-      "#f2cba6"
+      "#328097",
+      "#b94319"
     ],
+    "drawn": {
+      "photo": "samples/mei.svg",
+      "alt": "Person with a pink bob and studded earrings, in a black top",
+      "colors": [
+        "#17131a",
+        "#f2cba6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/VS4Bg3tWWcI",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -663,13 +762,22 @@
     "slug": "rafa",
     "name": "Rafa",
     "role": "test",
-    "photo": "samples/rafa.svg",
-    "alt": "Person with curly dark hair and an orange top",
+    "photo": "unsplash/photo-1783715209382-5a3ba8ea9eae",
+    "alt": "Person with very short dark hair and a cream T-shirt, against orange",
     "blurb": "Goalkeeper. Cries to piano ballads.",
     "colors": [
-      "#f26b21",
-      "#c98a60"
+      "#d43c1f",
+      "#ab8b72"
     ],
+    "drawn": {
+      "photo": "samples/rafa.svg",
+      "alt": "Person with curly dark hair and an orange top",
+      "colors": [
+        "#f26b21",
+        "#c98a60"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/RH3c5rM-Zqk",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -727,13 +835,22 @@
     "slug": "noor",
     "name": "Noor",
     "role": "test",
-    "photo": "samples/noor.svg",
-    "alt": "Person with long hair and glasses, in a teal top",
+    "photo": "unsplash/photo-1632426654221-c65bd3dabdd3",
+    "alt": "Person with long black hair and glasses, under a cloudy sky",
     "blurb": "Vet. Disco between patients.",
     "colors": [
-      "#2a9d9a",
-      "#d99a70"
+      "#7f8d96",
+      "#a9846d"
     ],
+    "drawn": {
+      "photo": "samples/noor.svg",
+      "alt": "Person with long hair and glasses, in a teal top",
+      "colors": [
+        "#2a9d9a",
+        "#d99a70"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/W-7prlEEaUA",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -791,13 +908,22 @@
     "slug": "hugo",
     "name": "Hugo",
     "role": "test",
-    "photo": "samples/hugo.svg",
-    "alt": "Person with curly hair, in a navy top",
+    "photo": "unsplash/photo-1651097681122-152a251f9b81",
+    "alt": "Older person with a big white beard, round red sunglasses and a straw hat",
     "blurb": "Ferry captain. Ambient only before noon.",
     "colors": [
-      "#22304f",
-      "#f3cdb6"
+      "#809ea9",
+      "#a5644e"
     ],
+    "drawn": {
+      "photo": "samples/hugo.svg",
+      "alt": "Person with curly hair, in a navy top",
+      "colors": [
+        "#22304f",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/UyjOxutVlbo",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -855,13 +981,22 @@
     "slug": "adaeze",
     "name": "Adaeze",
     "role": "test",
-    "photo": "samples/adaeze.svg",
-    "alt": "Person with a high bun and hoop earrings, in an orange top",
+    "photo": "unsplash/photo-1785273924960-b9fd82dc3991",
+    "alt": "Person with short dark hair and gold hoop earrings, in a white ribbed top",
     "blurb": "Civil engineer. Highlife on every commute.",
     "colors": [
-      "#f26b21",
-      "#5a3322"
+      "#be8245",
+      "#a05c3c"
     ],
+    "drawn": {
+      "photo": "samples/adaeze.svg",
+      "alt": "Person with a high bun and hoop earrings, in an orange top",
+      "colors": [
+        "#f26b21",
+        "#5a3322"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/B8r1-EYnC8w",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -919,13 +1054,22 @@
     "slug": "teo",
     "name": "Teo",
     "role": "test",
-    "photo": "samples/teo.svg",
-    "alt": "Person with short hair and a beard, in a white top",
+    "photo": "unsplash/photo-1652197468543-8bdff2c1247e",
+    "alt": "Person with short dark hair and a full black beard, in a pale green top",
     "blurb": "Barber with a jazz habit.",
     "colors": [
-      "#e8e2da",
-      "#b9764e"
+      "#e9c431",
+      "#f37070"
     ],
+    "drawn": {
+      "photo": "samples/teo.svg",
+      "alt": "Person with short hair and a beard, in a white top",
+      "colors": [
+        "#e8e2da",
+        "#b9764e"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/phQfuua19eo",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -983,13 +1127,22 @@
     "slug": "freya",
     "name": "Freya",
     "role": "test",
-    "photo": "samples/freya.svg",
-    "alt": "Person with a bob and stud earrings, in a black top",
+    "photo": "unsplash/photo-1704660577560-db9a0147ea44",
+    "alt": "Person with short black hair and a black turtleneck, chin on one hand",
     "blurb": "Librarian. Industrial, at full volume.",
     "colors": [
-      "#17131a",
-      "#f3cdb6"
+      "#b74136",
+      "#ab7b63"
     ],
+    "drawn": {
+      "photo": "samples/freya.svg",
+      "alt": "Person with a bob and stud earrings, in a black top",
+      "colors": [
+        "#17131a",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/6q2PwZsM-UY",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -1047,13 +1200,22 @@
     "slug": "marcus",
     "name": "Marcus",
     "role": "test",
-    "photo": "samples/marcus.svg",
-    "alt": "Person with a bald head, glasses and a beard, in an olive top",
+    "photo": "unsplash/photo-1629172015687-c446c28cb858",
+    "alt": "Person with short dark hair and clear glasses, in a tan jacket, looking away",
     "blurb": "Teaches maths. Collects dub.",
     "colors": [
-      "#59713a",
-      "#8a5236"
+      "#b9bcca",
+      "#7b675d"
     ],
+    "drawn": {
+      "photo": "samples/marcus.svg",
+      "alt": "Person with a bald head, glasses and a beard, in an olive top",
+      "colors": [
+        "#59713a",
+        "#8a5236"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/95o5-T5FGCQ",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -1111,13 +1273,22 @@
     "slug": "ines",
     "name": "Ines",
     "role": "test",
-    "photo": "samples/ines.svg",
-    "alt": "Person with curly hair and hoop earrings, in a pink top",
+    "photo": "unsplash/photo-1772544797306-42ffcda5c63b",
+    "alt": "Person with dark hair tied back, looking straight ahead",
     "blurb": "Dentist who only trusts bossa nova.",
     "colors": [
-      "#c2185b",
-      "#d99a70"
+      "#c2a585",
+      "#6a7874"
     ],
+    "drawn": {
+      "photo": "samples/ines.svg",
+      "alt": "Person with curly hair and hoop earrings, in a pink top",
+      "colors": [
+        "#c2185b",
+        "#d99a70"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/gSHdzsKoZmQ",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1175,13 +1346,22 @@
     "slug": "otto",
     "name": "Otto",
     "role": "test",
-    "photo": "samples/otto.svg",
-    "alt": "Person with a bald head and glasses, in a navy suit and red tie",
+    "photo": "unsplash/photo-1608649672403-3609a75eae18",
+    "alt": "Older person with white hair and a white beard, in a dark sweater, looking down",
     "blurb": "Retired judge. Surf rock.",
     "colors": [
-      "#22304f",
-      "#eab793"
+      "#bf8d73",
+      "#656561"
     ],
+    "drawn": {
+      "photo": "samples/otto.svg",
+      "alt": "Person with a bald head and glasses, in a navy suit and red tie",
+      "colors": [
+        "#22304f",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/lPgYcm_6UXw",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -1239,13 +1419,22 @@
     "slug": "priya",
     "name": "Priya",
     "role": "test",
-    "photo": "samples/priya.svg",
-    "alt": "Person with long braids and glasses, in a yellow top",
+    "photo": "unsplash/photo-1755519024779-ff6e5016db0b",
+    "alt": "Person with big curly dark hair and pale blue glasses, in a striped shirt",
     "blurb": "Data nerd, devoted to new wave.",
     "colors": [
-      "#f2b134",
-      "#b9764e"
+      "#ab5859",
+      "#929396"
     ],
+    "drawn": {
+      "photo": "samples/priya.svg",
+      "alt": "Person with long braids and glasses, in a yellow top",
+      "colors": [
+        "#f2b134",
+        "#b9764e"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/f93dxS2W9vU",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -1303,13 +1492,22 @@
     "slug": "lars",
     "name": "Lars",
     "role": "test",
-    "photo": "samples/lars.svg",
-    "alt": "Person with a cap and a beard, in a blue top",
+    "photo": "unsplash/photo-1531891437562-4301cf35b7e4",
+    "alt": "Bearded person in a black cap and a black T-shirt",
     "blurb": "Fisher. Synth pop on the night boat.",
     "colors": [
-      "#3f5d7d",
-      "#f3cdb6"
+      "#47b7c2",
+      "#997e67"
     ],
+    "drawn": {
+      "photo": "samples/lars.svg",
+      "alt": "Person with a cap and a beard, in a blue top",
+      "colors": [
+        "#3f5d7d",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/8Vt2haq8NSQ",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -1367,13 +1565,22 @@
     "slug": "zola",
     "name": "Zola",
     "role": "test",
-    "photo": "samples/zola.svg",
-    "alt": "Person with a round afro and stud earrings, in a purple top",
+    "photo": "unsplash/photo-1731021334973-86c34d58ab8d",
+    "alt": "Person with a large round afro, dark sunglasses and a bright flowered sweater",
     "blurb": "Florist. Neo soul all day.",
     "colors": [
-      "#7b2cbf",
-      "#5a3322"
+      "#b84981",
+      "#608498"
     ],
+    "drawn": {
+      "photo": "samples/zola.svg",
+      "alt": "Person with a round afro and stud earrings, in a purple top",
+      "colors": [
+        "#7b2cbf",
+        "#5a3322"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/kQHrgDmPR4g",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1431,13 +1638,22 @@
     "slug": "kenji",
     "name": "Kenji",
     "role": "test",
-    "photo": "samples/kenji.svg",
-    "alt": "Person with a mohawk, in a white top",
+    "photo": "unsplash/photo-1791304690748-fd47fce54f9d",
+    "alt": "Smiling person with short black hair and a black top, by a painted wall",
     "blurb": "Accountant by day, ska by night.",
     "colors": [
-      "#e8e2da",
-      "#eab793"
+      "#dfac35",
+      "#a23f39"
     ],
+    "drawn": {
+      "photo": "samples/kenji.svg",
+      "alt": "Person with a mohawk, in a white top",
+      "colors": [
+        "#e8e2da",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/w8YN5DWcC6w",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -1495,13 +1711,22 @@
     "slug": "rosa",
     "name": "Rosa",
     "role": "test",
-    "photo": "samples/rosa.svg",
-    "alt": "Person with hair in a bun, glasses and hoop earrings, in a green top",
+    "photo": "unsplash/photo-1784160053632-6eddd51bda26",
+    "alt": "Smiling older person with short dark hair, in a pale pink and patterned dress",
     "blurb": "Grandmother of five. Cumbia forever.",
     "colors": [
-      "#1f6f5c",
-      "#d99a70"
+      "#efbc15",
+      "#b26e5d"
     ],
+    "drawn": {
+      "photo": "samples/rosa.svg",
+      "alt": "Person with hair in a bun, glasses and hoop earrings, in a green top",
+      "colors": [
+        "#1f6f5c",
+        "#d99a70"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/L7S4ar0uXOM",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -1559,13 +1784,22 @@
     "slug": "eli",
     "name": "Eli",
     "role": "test",
-    "photo": "samples/eli.svg",
-    "alt": "Person with long hair and a beard, in an olive top",
+    "photo": "unsplash/photo-1625125471276-ba204f0d2870",
+    "alt": "Person with wavy brown hair and a short beard, in a green T-shirt",
     "blurb": "Carpenter. Folk and sawdust.",
     "colors": [
-      "#59713a",
-      "#eab793"
+      "#16b0a3",
+      "#7f5a3e"
     ],
+    "drawn": {
+      "photo": "samples/eli.svg",
+      "alt": "Person with long hair and a beard, in an olive top",
+      "colors": [
+        "#59713a",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/Uc5P0DAW6Uc",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -1623,13 +1857,22 @@
     "slug": "amara",
     "name": "Amara",
     "role": "test",
-    "photo": "samples/amara.svg",
-    "alt": "Person with a bob and hoop earrings, in a teal top",
+    "photo": "unsplash/photo-1658497730270-b5f4fef00ae1",
+    "alt": "Person with long golden braids, looking over one shoulder",
     "blurb": "Pilot. Drum and bass at cruising height.",
     "colors": [
-      "#2a9d9a",
-      "#8a5236"
+      "#c0844e",
+      "#9fb1bc"
     ],
+    "drawn": {
+      "photo": "samples/amara.svg",
+      "alt": "Person with a bob and hoop earrings, in a teal top",
+      "colors": [
+        "#2a9d9a",
+        "#8a5236"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/gbN5g9ifbqs",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1687,13 +1930,22 @@
     "slug": "viktor",
     "name": "Viktor",
     "role": "test",
-    "photo": "samples/viktor.svg",
-    "alt": "Person with short hair, in a black top",
+    "photo": "unsplash/photo-1576110598658-096ae24cdb97",
+    "alt": "Person with short brown hair and glasses, in a dark sweater, half in shadow",
     "blurb": "Chess coach. Darkwave.",
     "colors": [
-      "#17131a",
-      "#f3cdb6"
+      "#778f7d",
+      "#75523a"
     ],
+    "drawn": {
+      "photo": "samples/viktor.svg",
+      "alt": "Person with short hair, in a black top",
+      "colors": [
+        "#17131a",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/liy0P6AmGPM",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -1751,13 +2003,22 @@
     "slug": "sade",
     "name": "Sade",
     "role": "test",
-    "photo": "samples/sade.svg",
-    "alt": "Person with short hair and glasses, in a pink top",
+    "photo": "unsplash/photo-1531727991582-cfd25ce79613",
+    "alt": "Person with a short dark afro and a grey knit sweater, hand at chin",
     "blurb": "Potter. Gospel while the kiln is on.",
     "colors": [
-      "#c2185b",
-      "#5a3322"
+      "#963229",
+      "#838b93"
     ],
+    "drawn": {
+      "photo": "samples/sade.svg",
+      "alt": "Person with short hair and glasses, in a pink top",
+      "colors": [
+        "#c2185b",
+        "#5a3322"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/l3IHXOdMyHQ",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -1815,13 +2076,22 @@
     "slug": "milo",
     "name": "Milo",
     "role": "test",
-    "photo": "samples/milo.svg",
-    "alt": "Person with curly hair and stud earrings, in a black top",
+    "photo": "unsplash/photo-1731141549074-89edfb18a25e",
+    "alt": "Person with curly brown hair and a checked shirt, cheek on one hand",
     "blurb": "Art student. Hyperpop, no apologies.",
     "colors": [
-      "#17131a",
-      "#d99a70"
+      "#b48f54",
+      "#85824e"
     ],
+    "drawn": {
+      "photo": "samples/milo.svg",
+      "alt": "Person with curly hair and stud earrings, in a black top",
+      "colors": [
+        "#17131a",
+        "#d99a70"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/iUK-IWP0V1U",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -1879,13 +2149,22 @@
     "slug": "greta",
     "name": "Greta",
     "role": "test",
-    "photo": "samples/greta.svg",
-    "alt": "Person with long braids, in a green top",
+    "photo": "unsplash/photo-1567184202513-98fedceb6232",
+    "alt": "Person with long wavy red hair and red lipstick, among trees",
     "blurb": "Beekeeper with a krautrock streak.",
     "colors": [
-      "#1f6f5c",
-      "#f3cdb6"
+      "#a17340",
+      "#cf2336"
     ],
+    "drawn": {
+      "photo": "samples/greta.svg",
+      "alt": "Person with long braids, in a green top",
+      "colors": [
+        "#1f6f5c",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/m5oMkIKkvwM",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1943,13 +2222,22 @@
     "slug": "omar",
     "name": "Omar",
     "role": "test",
-    "photo": "samples/omar.svg",
-    "alt": "Person with a cap and a beard, in an orange top",
+    "photo": "unsplash/photo-1544723795-3fb6469f5b39",
+    "alt": "Bearded person in a navy cap and a yellow T-shirt, against red",
     "blurb": "Delivery rider. Afrobeats between drops.",
     "colors": [
-      "#f26b21",
-      "#b9764e"
+      "#ca0e20",
+      "#fec466"
     ],
+    "drawn": {
+      "photo": "samples/omar.svg",
+      "alt": "Person with a cap and a beard, in an orange top",
+      "colors": [
+        "#f26b21",
+        "#b9764e"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/hh3ViD0r0Rc",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -2007,13 +2295,22 @@
     "slug": "june",
     "name": "June",
     "role": "test",
-    "photo": "samples/june.svg",
-    "alt": "Person with long hair and hoop earrings, in a white top",
+    "photo": "unsplash/photo-1618327887512-af4399ccab36",
+    "alt": "Smiling person with a red bob, eyes closed, holding white roses",
     "blurb": "Wedding planner. Secretly into shoegaze.",
     "colors": [
-      "#e8e2da",
-      "#eab793"
+      "#769f39",
+      "#b7978d"
     ],
+    "drawn": {
+      "photo": "samples/june.svg",
+      "alt": "Person with long hair and hoop earrings, in a white top",
+      "colors": [
+        "#e8e2da",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/EXN2vTNPrIo",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -2071,13 +2368,22 @@
     "slug": "dario",
     "name": "Dario",
     "role": "test",
-    "photo": "samples/dario.svg",
-    "alt": "Person with hair in a bun, in a navy top",
+    "photo": "unsplash/photo-1758335068076-7564a9ada09f",
+    "alt": "Person with short curly dark hair, a beard and thin glasses, in black",
     "blurb": "Chef. Italo disco during prep.",
     "colors": [
-      "#22304f",
-      "#b9764e"
+      "#c8482b",
+      "#ab7874"
     ],
+    "drawn": {
+      "photo": "samples/dario.svg",
+      "alt": "Person with hair in a bun, in a navy top",
+      "colors": [
+        "#22304f",
+        "#b9764e"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/vDnEgKl25lQ",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -2135,13 +2441,22 @@
     "slug": "hana",
     "name": "Hana",
     "role": "test",
-    "photo": "samples/hana.svg",
-    "alt": "Person with a high bun, in a blue top",
+    "photo": "unsplash/photo-1648213037568-2c9c6d267e25",
+    "alt": "Person with shaggy blue-grey hair and a nose ring, in a white top",
     "blurb": "Nurse in training. City pop.",
     "colors": [
-      "#3f5d7d",
-      "#eab793"
+      "#bf9f78",
+      "#485050"
     ],
+    "drawn": {
+      "photo": "samples/hana.svg",
+      "alt": "Person with a high bun, in a blue top",
+      "colors": [
+        "#3f5d7d",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/f0gDfYwlRN4",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -2199,13 +2514,22 @@
     "slug": "bea",
     "name": "Bea",
     "role": "test",
-    "photo": "samples/bea.svg",
-    "alt": "Person with a round afro, glasses and hoop earrings, in a yellow top",
+    "photo": "unsplash/photo-1589108447715-19b681f5c4a0",
+    "alt": "Person in profile with swept-up pink hair, shaved sides and a denim jacket",
     "blurb": "Skater. Garage punk.",
     "colors": [
-      "#f2b134",
-      "#8a5236"
+      "#bd2932",
+      "#5c95b3"
     ],
+    "drawn": {
+      "photo": "samples/bea.svg",
+      "alt": "Person with a round afro, glasses and hoop earrings, in a yellow top",
+      "colors": [
+        "#f2b134",
+        "#8a5236"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/g_2fwjrDj0M",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -2263,13 +2587,22 @@
     "slug": "silas",
     "name": "Silas",
     "role": "test",
-    "photo": "samples/silas.svg",
-    "alt": "Person with long hair and a beard, in an olive top",
+    "photo": "unsplash/photo-1635567818469-e28cdf45c1f5",
+    "alt": "Person with long dark hair and a mustache, in a dark green shirt",
     "blurb": "Park ranger. Banjo drones.",
     "colors": [
-      "#59713a",
-      "#f3cdb6"
+      "#2e5256",
+      "#a57f5d"
     ],
+    "drawn": {
+      "photo": "samples/silas.svg",
+      "alt": "Person with long hair and a beard, in an olive top",
+      "colors": [
+        "#59713a",
+        "#f3cdb6"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/aoPiT3iUrpc",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -2327,13 +2660,22 @@
     "slug": "nia",
     "name": "Nia",
     "role": "test",
-    "photo": "samples/nia.svg",
-    "alt": "Person with curly hair, in a white top",
+    "photo": "unsplash/photo-1709810529099-0ce6102692df",
+    "alt": "Person with a large round afro in a black blazer, against deep red",
     "blurb": "Lawyer. Jungle after court.",
     "colors": [
-      "#e8e2da",
-      "#5a3322"
+      "#a71a2d",
+      "#b78270"
     ],
+    "drawn": {
+      "photo": "samples/nia.svg",
+      "alt": "Person with curly hair, in a white top",
+      "colors": [
+        "#e8e2da",
+        "#5a3322"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/HyoTmwZQwWU",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -2391,13 +2733,22 @@
     "slug": "pax",
     "name": "Pax",
     "role": "test",
-    "photo": "samples/pax.svg",
-    "alt": "Person with a mohawk and stud earrings, in a purple top",
+    "photo": "unsplash/photo-1588948138600-bc75fd417834",
+    "alt": "Person in profile with a tall mohawk, sunglasses and a pale denim jacket",
     "blurb": "Plumber. Baroque on the job.",
     "colors": [
-      "#7b2cbf",
-      "#d99a70"
+      "#b55b4a",
+      "#6b707e"
     ],
+    "drawn": {
+      "photo": "samples/pax.svg",
+      "alt": "Person with a mohawk and stud earrings, in a purple top",
+      "colors": [
+        "#7b2cbf",
+        "#d99a70"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/_0JsVnHSc0I",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -2455,13 +2806,22 @@
     "slug": "lou",
     "name": "Lou",
     "role": "test",
-    "photo": "samples/lou.svg",
-    "alt": "Person with a bob and glasses, in an orange top",
+    "photo": "unsplash/photo-1763849052819-1181eb8c5b35",
+    "alt": "Person with short dark hair in a striped shirt and backpack, by a painted wall",
     "blurb": "Postie. Yacht rock, proudly.",
     "colors": [
-      "#f26b21",
-      "#eab793"
+      "#0e7485",
+      "#e51917"
     ],
+    "drawn": {
+      "photo": "samples/lou.svg",
+      "alt": "Person with a bob and glasses, in an orange top",
+      "colors": [
+        "#f26b21",
+        "#eab793"
+      ]
+    },
+    "credit": "https://unsplash.com/photos/FTudNOSW9BE",
     "pattern": "dots",
     "published": true,
     "likes": [
