@@ -16,5 +16,5 @@ Photos need one consistent look: the person cut out, on the site's own backdrop.
 ## Impact
 The tool runs on a hosted GitHub Mac (`.github/workflows/cutouts.yml` on the `claude/cutouts-run` branch). The two finished portraits stay as they are; their originals, cutouts and
 the flower backdrop tool are in `playground/` on that Mac, which is not in the repo.
-Decided: the 40 stand on the plain backdrop for now. The flower backdrop is only being tried on the two
-finished portraits, and is not settled.
+Decided: the 40 stand on the plain backdrop for now. The flower backdrop tried on the two
+portraits was dropped; they stand on plain backdrop colors too.
