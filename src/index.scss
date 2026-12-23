@@ -25,7 +25,7 @@ h1, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 
 .band { padding-inline: max(3vw, 16px); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -303,6 +303,21 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   img { position: relative; }
 }
 .grid a.saved::before { display: none; }
+
+// The active card is ringed above its picture, in two tones so it shows on any color.
+.grid a, .likes a {
+  &:focus-visible { outline: none; }
+  &:focus-visible::after, &:active::after, &.now::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 7px var(--bg);
+    pointer-events: none;
+  }
+}
+.eq { z-index: 2; }
 
 // While music plays the wall breathes, a slow ripple from face to face.
 .wall .masthead { position: relative; isolation: isolate; }
