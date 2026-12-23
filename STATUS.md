@@ -18,7 +18,7 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 | Readable links (`lantern-otter`) | Done | `npm run handle` makes one. Letting people reroll needs accounts |
 | Firebase project and empty database | Done | `stereotype-c5a73`, free plan, locked |
 | Move profiles into Firebase | Started | `openspec/changes/add-database`: rules tested; publish them, load data, read from it |
-| Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished. Cut out on a hosted GitHub Mac |
+| Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus ten with a cropped head (looser framing could bring them back). Cut out on a hosted GitHub Mac |
 | Host photos on Cloudinary | Waiting on owner | Cutouts are served from the repo until then |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
