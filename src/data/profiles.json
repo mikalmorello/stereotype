@@ -2,6 +2,7 @@
   {
     "slug": "odette",
     "name": "Odette",
+    "role": "test",
     "photo": "samples/odette.svg",
     "alt": "Person with a round afro, gold hoop earrings and a yellow top, smiling",
     "blurb": "Pastry chef. Up at four, loud by five.",
@@ -21,6 +22,7 @@
   {
     "slug": "walt",
     "name": "Walt",
+    "role": "test",
     "photo": "samples/walt.svg",
     "alt": "Bald older person with glasses and a grey beard, in a blue top",
     "blurb": "Retired bus driver. Mostly doom metal.",
@@ -84,6 +86,7 @@
   {
     "slug": "junie",
     "name": "Junie",
+    "role": "test",
     "photo": "samples/junie.svg",
     "alt": "Person with a dark bob and a green top, smiling",
     "blurb": "Law student with a weakness for bluegrass.",
@@ -147,6 +150,7 @@
   {
     "slug": "dez",
     "name": "Dez",
+    "role": "test",
     "photo": "samples/dez.svg",
     "alt": "Person with hair in a bun and a beard, in an off-white top",
     "blurb": "Climbs walls all day, plays harp music all night.",
@@ -210,6 +214,7 @@
   {
     "slug": "pilar",
     "name": "Pilar",
+    "role": "test",
     "photo": "samples/pilar.svg",
     "alt": "Person with long auburn hair and glasses, in a purple top",
     "blurb": "Accountant. Reggaeton only. Do not test her.",
@@ -273,6 +278,7 @@
   {
     "slug": "ansel",
     "name": "Ansel",
+    "role": "test",
     "photo": "samples/ansel.svg",
     "alt": "Person with a red mohawk and studded earrings, in a black top",
     "blurb": "Mohawk since 1989. Opera since birth.",
@@ -336,6 +342,7 @@
   {
     "slug": "imani",
     "name": "Imani",
+    "role": "test",
     "photo": "samples/imani.svg",
     "alt": "Person with long black braids and hoop earrings, in a teal top",
     "blurb": "Nurse on nights. House music gets her home.",
@@ -399,6 +406,7 @@
   {
     "slug": "bram",
     "name": "Bram",
+    "role": "test",
     "photo": "samples/bram.svg",
     "alt": "Person in a yellow cap with a ginger beard and a green top",
     "blurb": "Sheep farmer, shoegaze lifer.",
@@ -462,6 +470,7 @@
   {
     "slug": "sunniva",
     "name": "Sunniva",
+    "role": "test",
     "photo": "samples/sunniva.svg",
     "alt": "Older person with a white high bun and glasses, in a pink top",
     "blurb": "Seventy-two. Knits. Mostly to grime.",
@@ -525,6 +534,7 @@
   {
     "slug": "kofi",
     "name": "Kofi",
+    "role": "test",
     "photo": "samples/kofi.svg",
     "alt": "Person with short dark hair in a navy suit and red tie",
     "blurb": "Suits by day, sea shanties by weekend.",
@@ -588,6 +598,7 @@
   {
     "slug": "mei",
     "name": "Mei",
+    "role": "test",
     "photo": "samples/mei.svg",
     "alt": "Person with a pink bob and studded earrings, in a black top",
     "blurb": "Tattooer. Sixties French pop on repeat.",
@@ -651,6 +662,7 @@
   {
     "slug": "rafa",
     "name": "Rafa",
+    "role": "test",
     "photo": "samples/rafa.svg",
     "alt": "Person with curly dark hair and an orange top",
     "blurb": "Goalkeeper. Cries to piano ballads.",
@@ -714,6 +726,7 @@
   {
     "slug": "noor",
     "name": "Noor",
+    "role": "test",
     "photo": "samples/noor.svg",
     "alt": "Person with long hair and glasses, in a teal top",
     "blurb": "Vet. Disco between patients.",
@@ -777,6 +790,7 @@
   {
     "slug": "hugo",
     "name": "Hugo",
+    "role": "test",
     "photo": "samples/hugo.svg",
     "alt": "Person with curly hair, in a navy top",
     "blurb": "Ferry captain. Ambient only before noon.",
@@ -840,6 +854,7 @@
   {
     "slug": "adaeze",
     "name": "Adaeze",
+    "role": "test",
     "photo": "samples/adaeze.svg",
     "alt": "Person with a high bun and hoop earrings, in an orange top",
     "blurb": "Civil engineer. Highlife on every commute.",
@@ -903,6 +918,7 @@
   {
     "slug": "teo",
     "name": "Teo",
+    "role": "test",
     "photo": "samples/teo.svg",
     "alt": "Person with short hair and a beard, in a white top",
     "blurb": "Barber with a jazz habit.",
@@ -966,6 +982,7 @@
   {
     "slug": "freya",
     "name": "Freya",
+    "role": "test",
     "photo": "samples/freya.svg",
     "alt": "Person with a bob and stud earrings, in a black top",
     "blurb": "Librarian. Industrial, at full volume.",
@@ -1029,6 +1046,7 @@
   {
     "slug": "marcus",
     "name": "Marcus",
+    "role": "test",
     "photo": "samples/marcus.svg",
     "alt": "Person with a bald head, glasses and a beard, in an olive top",
     "blurb": "Teaches maths. Collects dub.",
@@ -1092,6 +1110,7 @@
   {
     "slug": "ines",
     "name": "Ines",
+    "role": "test",
     "photo": "samples/ines.svg",
     "alt": "Person with curly hair and hoop earrings, in a pink top",
     "blurb": "Dentist who only trusts bossa nova.",
@@ -1155,6 +1174,7 @@
   {
     "slug": "otto",
     "name": "Otto",
+    "role": "test",
     "photo": "samples/otto.svg",
     "alt": "Person with a bald head and glasses, in a navy suit and red tie",
     "blurb": "Retired judge. Surf rock.",
@@ -1218,6 +1238,7 @@
   {
     "slug": "priya",
     "name": "Priya",
+    "role": "test",
     "photo": "samples/priya.svg",
     "alt": "Person with long braids and glasses, in a yellow top",
     "blurb": "Data nerd, devoted to new wave.",
@@ -1281,6 +1302,7 @@
   {
     "slug": "lars",
     "name": "Lars",
+    "role": "test",
     "photo": "samples/lars.svg",
     "alt": "Person with a cap and a beard, in a blue top",
     "blurb": "Fisher. Synth pop on the night boat.",
@@ -1344,6 +1366,7 @@
   {
     "slug": "zola",
     "name": "Zola",
+    "role": "test",
     "photo": "samples/zola.svg",
     "alt": "Person with a round afro and stud earrings, in a purple top",
     "blurb": "Florist. Neo soul all day.",
@@ -1407,6 +1430,7 @@
   {
     "slug": "kenji",
     "name": "Kenji",
+    "role": "test",
     "photo": "samples/kenji.svg",
     "alt": "Person with a mohawk, in a white top",
     "blurb": "Accountant by day, ska by night.",
@@ -1470,6 +1494,7 @@
   {
     "slug": "rosa",
     "name": "Rosa",
+    "role": "test",
     "photo": "samples/rosa.svg",
     "alt": "Person with hair in a bun, glasses and hoop earrings, in a green top",
     "blurb": "Grandmother of five. Cumbia forever.",
@@ -1533,6 +1558,7 @@
   {
     "slug": "eli",
     "name": "Eli",
+    "role": "test",
     "photo": "samples/eli.svg",
     "alt": "Person with long hair and a beard, in an olive top",
     "blurb": "Carpenter. Folk and sawdust.",
@@ -1596,6 +1622,7 @@
   {
     "slug": "amara",
     "name": "Amara",
+    "role": "test",
     "photo": "samples/amara.svg",
     "alt": "Person with a bob and hoop earrings, in a teal top",
     "blurb": "Pilot. Drum and bass at cruising height.",
@@ -1659,6 +1686,7 @@
   {
     "slug": "viktor",
     "name": "Viktor",
+    "role": "test",
     "photo": "samples/viktor.svg",
     "alt": "Person with short hair, in a black top",
     "blurb": "Chess coach. Darkwave.",
@@ -1722,6 +1750,7 @@
   {
     "slug": "sade",
     "name": "Sade",
+    "role": "test",
     "photo": "samples/sade.svg",
     "alt": "Person with short hair and glasses, in a pink top",
     "blurb": "Potter. Gospel while the kiln is on.",
@@ -1785,6 +1814,7 @@
   {
     "slug": "milo",
     "name": "Milo",
+    "role": "test",
     "photo": "samples/milo.svg",
     "alt": "Person with curly hair and stud earrings, in a black top",
     "blurb": "Art student. Hyperpop, no apologies.",
@@ -1848,6 +1878,7 @@
   {
     "slug": "greta",
     "name": "Greta",
+    "role": "test",
     "photo": "samples/greta.svg",
     "alt": "Person with long braids, in a green top",
     "blurb": "Beekeeper with a krautrock streak.",
@@ -1911,6 +1942,7 @@
   {
     "slug": "omar",
     "name": "Omar",
+    "role": "test",
     "photo": "samples/omar.svg",
     "alt": "Person with a cap and a beard, in an orange top",
     "blurb": "Delivery rider. Afrobeats between drops.",
@@ -1974,6 +2006,7 @@
   {
     "slug": "june",
     "name": "June",
+    "role": "test",
     "photo": "samples/june.svg",
     "alt": "Person with long hair and hoop earrings, in a white top",
     "blurb": "Wedding planner. Secretly into shoegaze.",
@@ -2037,6 +2070,7 @@
   {
     "slug": "dario",
     "name": "Dario",
+    "role": "test",
     "photo": "samples/dario.svg",
     "alt": "Person with hair in a bun, in a navy top",
     "blurb": "Chef. Italo disco during prep.",
@@ -2100,6 +2134,7 @@
   {
     "slug": "hana",
     "name": "Hana",
+    "role": "test",
     "photo": "samples/hana.svg",
     "alt": "Person with a high bun, in a blue top",
     "blurb": "Nurse in training. City pop.",
@@ -2163,6 +2198,7 @@
   {
     "slug": "bea",
     "name": "Bea",
+    "role": "test",
     "photo": "samples/bea.svg",
     "alt": "Person with a round afro, glasses and hoop earrings, in a yellow top",
     "blurb": "Skater. Garage punk.",
@@ -2226,6 +2262,7 @@
   {
     "slug": "silas",
     "name": "Silas",
+    "role": "test",
     "photo": "samples/silas.svg",
     "alt": "Person with long hair and a beard, in an olive top",
     "blurb": "Park ranger. Banjo drones.",
@@ -2289,6 +2326,7 @@
   {
     "slug": "nia",
     "name": "Nia",
+    "role": "test",
     "photo": "samples/nia.svg",
     "alt": "Person with curly hair, in a white top",
     "blurb": "Lawyer. Jungle after court.",
@@ -2352,6 +2390,7 @@
   {
     "slug": "pax",
     "name": "Pax",
+    "role": "test",
     "photo": "samples/pax.svg",
     "alt": "Person with a mohawk and stud earrings, in a purple top",
     "blurb": "Plumber. Baroque on the job.",
@@ -2415,6 +2454,7 @@
   {
     "slug": "lou",
     "name": "Lou",
+    "role": "test",
     "photo": "samples/lou.svg",
     "alt": "Person with a bob and glasses, in an orange top",
     "blurb": "Postie. Yacht rock, proudly.",
@@ -2478,6 +2518,7 @@
   {
     "slug": "clementine",
     "name": "Clementine",
+    "role": "test",
     "photo": "samples/clementine.jpg",
     "alt": "Person with long brown hair and stud earrings, in a pale blue top, among flowers",
     "colors": [
@@ -2541,6 +2582,7 @@
   {
     "slug": "juniper",
     "name": "Juniper",
+    "role": "test",
     "photo": "samples/juniper-lavender.jpg",
     "alt": "Person with braided hair, chin resting on one hand, in a pink top, among flowers",
     "colors": [

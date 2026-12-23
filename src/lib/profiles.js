@@ -1,7 +1,10 @@
 // The only place profiles are read, so a database can replace the JSON later.
 import all from '../data/profiles.json'
 
-const published = all.filter((p) => p.published)
+// Set to false to take every test user off the site.
+const SHOW_TEST_USERS = true
+
+const published = all.filter((p) => p.published && (SHOW_TEST_USERS || p.role !== 'test'))
 
 // Shuffled once per page load: a new order each visit, stable while browsing.
 const shuffled = [...published]

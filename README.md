@@ -16,6 +16,7 @@ Add an entry to `src/data/profiles.json`:
 {
   "slug": "sam",
   "name": "Sam",
+  "role": "user",
   "photo": "people/sam",
   "alt": "Neutral description of the picture",
   "playlist": "https://open.spotify.com/playlist/...",
@@ -26,6 +27,8 @@ Add an entry to `src/data/profiles.json`:
   "published": true
 }
 ```
+
+`role` is `user`, `admin` or `test`. To take all test users off the site, set `SHOW_TEST_USERS` to `false` in `src/lib/profiles.js`.
 
 `pattern` is optional and picks the background shown while music plays; the choices are in `src/lib/patterns.js`.
 

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { patterns } from '../src/lib/patterns.js'
 
 const profiles = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
+const roles = ['user', 'admin', 'test']
 const errors = []
 const slugs = new Set()
 const text = (v) => typeof v === 'string' && v.trim() !== ''
@@ -16,6 +17,7 @@ profiles.forEach((p, i) => {
   if (p.photo?.startsWith('samples/') && !existsSync(`public/${p.photo}`)) fail(`missing file public/${p.photo}`)
   if (p.blurb !== undefined && (!text(p.blurb) || p.blurb.length > 100)) fail('blurb must be 1 to 100 characters')
   if (!Array.isArray(p.colors) || !p.colors.length || !p.colors.every((c) => /^#[0-9a-f]{6}$/i.test(c))) fail('colors must be hex values')
+  if (!roles.includes(p.role)) fail(`role must be one of: ${roles.join(', ')}`)
   if (typeof p.published !== 'boolean') fail('published must be true or false')
   if (p.pattern !== undefined && !Object.hasOwn(patterns, p.pattern)) fail(`pattern must be one of: ${Object.keys(patterns).join(', ')}`)
   if (p.likes !== undefined) {
