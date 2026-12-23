@@ -24,11 +24,16 @@ Next, from the iMac session:
 | Firebase project and empty database | Done | `stereotype-c5a73`, free plan, locked |
 | Move profiles into Firebase | Done | The site reads from it, with `profiles.json` as fallback. After editing that file, run `node scripts/push-profiles.js` |
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus ten with a cropped head (looser framing could bring them back). Cut out on a hosted GitHub Mac |
+| Polish interactions | Proposed | `openspec/changes/polish-interactions` |
+| Custom domain | Later | Ideas in `docs/domains.md` |
+| Confirm Cloudinary has no card on file | Not checked | On its billing page |
 | Host photos on Cloudinary | Waiting on owner | Cutouts are served from the repo until then |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided
+- Photos go to Cloudinary, not Firebase.
+- Services stay on free plans with no card, so they stop at a limit and never bill.
 - Use the current long-term Node release (`.nvmrc`); do not stay on old versions.
 - From a phone, use Remote Control on the iMac session and dictate with the message box microphone.
 - Firebase, not Supabase: free Supabase projects pause after a week without activity.
