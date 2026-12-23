@@ -9,6 +9,7 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 | Real photos for test users | Done | |
 | Rule out AI photos | Done | All 40 stock photos are from before August 2022; the build rejects newer ones |
 | Animated switch and fallback | Done | |
+| Photo blinking out when a profile opens | Fixed | The wall photo stays up until the large one is ready |
 | Readable links (`lantern-otter`) | Done | `npm run handle` makes one. Letting people reroll needs accounts |
 | Firebase project and empty database | Done | `stereotype-c5a73`, free plan, locked |
 | Move profiles into Firebase | Started | `openspec/changes/add-database`: test and publish rules, load data, read from it |
