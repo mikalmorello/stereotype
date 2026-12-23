@@ -2,17 +2,13 @@
 
 ## Purpose
 
-Transitions, ambient background and the save effect.
+One family of interactions and loading states.
 
 ## Requirements
 
-### Requirement: Subtle motion
-The site SHALL animate page changes, the profile background and saving without distorting any face.
+### Requirement: Interactions work as one family
+Every interaction SHALL give feedback that shares timing and style with the rest, without competing for attention.
 
-#### Scenario: Playback
-- **WHEN** music plays, pauses or changes track
-- **THEN** the background responds, without following the beat
-
-#### Scenario: Reduced motion
-- **WHEN** the visitor asks their device to reduce motion
-- **THEN** transitions and animation are off
+#### Scenario: New interaction
+- **WHEN** an interaction or loading state is added or changed
+- **THEN** it is checked against the others and respects reduced motion

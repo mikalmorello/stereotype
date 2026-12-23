@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Face from './Face.jsx'
 import Player from './Player.jsx'
+import { stillness } from '../lib/motion.js'
 
 // Holds one player. On its profile it sits over the page's slot; elsewhere it shrinks
 // to the corner. The player itself is never moved in the page, only restyled.
@@ -14,6 +15,13 @@ export default function Dock({ profile, mode, pathname, onPlayback, onClose }) {
     onPlayback(slug, playing, track, playing && !wasPlaying.current)
     wasPlaying.current = playing
   }, [slug, onPlayback])
+
+  // The corner card slides away before the music is put down.
+  const close = () => {
+    if (stillness()) return onClose()
+    ref.current.animate({ translate: '0 40px', opacity: 0 }, { duration: 200, easing: 'ease-in', fill: 'forwards' })
+      .finished.then(onClose)
+  }
 
   useLayoutEffect(() => {
     const el = ref.current
@@ -50,7 +58,7 @@ export default function Dock({ profile, mode, pathname, onPlayback, onClose }) {
           <Face profile={profile} width={300} alt="" />
           <span>{profile.blurb ?? 'Now playing'}</span>
         </Link>
-        <button onClick={onClose} aria-label="Close player">×</button>
+        <button onClick={close} aria-label="Close player">×</button>
       </div>
       <Player profile={profile} onPlayback={report} />
     </aside>
