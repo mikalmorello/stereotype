@@ -1,12 +1,12 @@
 // Turns a profile's photo key into a URL, so data never stores hosted URLs.
-// Keys under "samples/" are files in /public; keys under "unsplash/" are
+// Keys under "samples/" or "people/" are files in /public; keys under "unsplash/" are
 // stock photos for test users; anything else is a Cloudinary key.
 import { createCloudinary } from './cloudinary.js'
 import { unsplashUrl } from './unsplash.js'
 
 const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
 const cloud = cloudName ? createCloudinary({ cloudName }) : null
-const isLocal = (key) => key.startsWith('samples/')
+const isLocal = (key) => key.startsWith('samples/') || key.startsWith('people/')
 const isStock = (key) => key.startsWith('unsplash/')
 
 export function imageUrl(key, options) {

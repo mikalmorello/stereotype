@@ -1,6 +1,7 @@
 // Fails the build when profile data is broken.
 import { existsSync, readFileSync } from 'node:fs'
 import { isHandle } from '../src/lib/handles.js'
+import { backdrops } from '../src/lib/backdrops.js'
 import { patterns } from '../src/lib/patterns.js'
 
 const profiles = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
@@ -25,6 +26,10 @@ profiles.forEach((p, i) => {
   if (p.photo?.startsWith('unsplash/') && !(uploaded(p.photo) < AI_ERA)) fail('stock photo must be from before August 2022, to rule out AI images')
   for (const { photo } of [p, p.drawn ?? {}]) {
     if (photo?.startsWith('samples/') && !existsSync(`public/${photo}`)) fail(`missing file public/${photo}`)
+  }
+  if (p.cutout !== undefined) {
+    if (!p.cutout.startsWith('people/') || !existsSync(`public/${p.cutout}`)) fail('cutout must be a file under public/people/')
+    if (!Object.hasOwn(backdrops, p.backdrop)) fail(`backdrop must be one of: ${Object.keys(backdrops).join(', ')}`)
   }
   if (p.blurb !== undefined && (!text(p.blurb) || p.blurb.length > 100)) fail('blurb must be 1 to 100 characters')
   for (const { colors } of [p, p.drawn ?? p]) {

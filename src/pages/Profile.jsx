@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'rea
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
+import { backdropStyle } from '../lib/backdrops.js'
 import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import NotFound from './NotFound.jsx'
@@ -52,7 +53,7 @@ export default function Profile() {
       className={playing ? 'profile playing' : 'profile'}
       style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
     >
-      <div className={saved ? 'portrait saved' : 'portrait'}>
+      <div className={saved ? 'portrait saved' : 'portrait'} style={backdropStyle(profile.backdrop)}>
         <Pattern name={profile.pattern} />
         <Face key={slug} profile={profile} width={1200} />
         {profile.role === 'test' && (
@@ -89,7 +90,7 @@ export default function Profile() {
             <ul>
               {likes.map((p) => (
                 <li key={p.slug}>
-                  <Link to={`/p/${p.slug}`} state={{ list }} viewTransition>
+                  <Link to={`/p/${p.slug}`} state={{ list }} viewTransition style={backdropStyle(p.backdrop)}>
                     <Face profile={p} width={300} loading="lazy" />
                   </Link>
                 </li>

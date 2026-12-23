@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   @media (min-width: 1000px) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   @media (max-width: 560px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  a { display: block; aspect-ratio: 5 / 6; overflow: hidden; background: var(--tile); transition: background 0.2s; }
+  a { display: block; aspect-ratio: 5 / 6; overflow: hidden; background: var(--backdrop, var(--tile)); transition: background 0.2s; }
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; transition: transform 0.25s; }
   // Saved faces light up. A placeholder until the motion and interaction pass.
   a.saved { background: var(--red); }
@@ -126,7 +126,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   align-items: flex-end;
   overflow: hidden;
   position: relative;
-  background: var(--tile);
+  background: var(--backdrop, var(--tile));
   view-transition-name: face;
 
   // Saving floods the backdrop from behind the person. The face itself is never altered.
@@ -227,7 +227,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   h2 { margin: 0 0 10px; font-size: 20px; }
   ul { display: flex; gap: 8px; }
   li { flex: 0 1 110px; }
-  a { display: block; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 10px; background: var(--tile); }
+  a { display: block; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 10px; background: var(--backdrop, var(--tile)); }
   a:hover { background: var(--red); }
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
 }
@@ -258,7 +258,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   span { color: #d3a5b3; font-size: 14px; }
 }
 
-.cover { width: 76px; height: 76px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: #f9c9d3; }
+.cover { width: 76px; height: 76px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: var(--backdrop, #f9c9d3); }
 .play { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #ffe9ee; color: #2a0d1a; }
 
 // The player: over its slot on a profile, a small card in the corner elsewhere.
@@ -290,7 +290,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   padding: 6px 6px 6px 10px;
 
   a { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 40px; text-decoration: none; }
-  img { width: 36px; height: 40px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: #f9c9d3; }
+  img { width: 36px; height: 40px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: var(--backdrop, #f9c9d3); }
   span { overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
   button { width: 40px; height: 40px; flex: none; font-size: 24px; line-height: 1; }
 }
@@ -325,15 +325,17 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 // Keep the face in view while the info column scrolls.
 @media (min-width: 641px) {
   .portrait { position: sticky; top: 0; align-self: start; height: 100vh; }
-  // A photograph fills the whole panel; the drawn faces stand on the plain backdrop.
-  .portrait img:not([src$='.svg']) { position: absolute; inset: 0; height: 100%; max-height: none; }
+  // A photograph fills the whole panel; drawn faces and cutouts stand on the backdrop.
+  .portrait img:not([src$='.svg'], [src$='.webp']) { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
 
 @media (max-width: 640px) {
   .profile { display: block; }
   .portrait img { height: 46vh; }
   // Centered, so the crop never takes the top of a photographed face.
-  .portrait img:not([src$='.svg']) { object-position: center; }
+  .portrait img:not([src$='.svg'], [src$='.webp']) { object-position: center; }
+  // The whole cutout, so a tall hairstyle is never cropped.
+  .portrait img[src$='.webp'] { object-fit: contain; }
   .player ol { max-height: none; }
 }
 
