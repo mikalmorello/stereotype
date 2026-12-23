@@ -4,6 +4,7 @@ import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { imageSrcSet, imageUrl } from '../lib/images/index.js'
 import Pattern from '../components/Pattern.jsx'
+import { wallpaperStyle } from '../lib/wallpapers.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
@@ -21,7 +22,7 @@ function Tile({ profile: p, eager, saved, list, playing, beat }) {
         className={[saved && 'saved', playing && 'now'].filter(Boolean).join(' ') || undefined}
         viewTransition
         onClick={() => { scrolled[list] = window.scrollY }}
-        style={moving ? { viewTransitionName: 'face' } : undefined}
+        style={{ ...wallpaperStyle(p), viewTransitionName: moving ? 'face' : undefined }}
       >
         <img
           src={imageUrl(p.photo, { width: 600 })}
