@@ -12,4 +12,4 @@ OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: 
 - Do not change the Magical Minis project (`magicalminishop`) unless asked. Copying from it is fine.
 
 ## Commands
-`npm run dev`, `npm run build`, `npm run preview`, `npm run handle` (new profile link)
+`npm run dev`, `npm run build`, `npm run preview`, `npm run handle` (new profile link), `npm run cutouts` (Mac only)
