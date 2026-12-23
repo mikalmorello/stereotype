@@ -60,7 +60,7 @@ export default function Wall({ savedOnly = false }) {
       <header className="band masthead" style={{ '--glow-a': player?.colors[0] }}>
         <Pattern name={player?.pattern} />
         <h1>Stereotype</h1>
-        <p>{savedOnly ? 'The people you’re keeping on this device.' : 'Discover music through people.'}</p>
+        <p>{savedOnly ? 'The people you’re keeping on this device.' : 'A new way to discover music'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
           : <Link className="pill" to="/favorites">Keepers ({saved.length})</Link>}
