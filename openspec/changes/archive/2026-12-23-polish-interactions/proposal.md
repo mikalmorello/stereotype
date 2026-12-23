@@ -4,7 +4,7 @@ The site should be fun to use, with interactions that feel like one family: subt
 ## What Changes
 - Every interaction point is listed below, with what it does now and what could improve
 - Shared timing: quick (0.15s) for presses, standard (0.3s) for hovers and color, slow (0.6s) for page changes
-- Nothing here is built yet
+- Built 2026-12-23; the table below records the state before
 
 Assessed from the code on 2026-12-23, not yet by trying it on a phone.
 

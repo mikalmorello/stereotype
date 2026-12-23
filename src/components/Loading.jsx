@@ -1,0 +1,20 @@
+// Shown while the database answers: a quiet wall of color where the faces will be.
+import { backdrops, backdropStyle } from '../lib/backdrops.js'
+
+const names = Object.keys(backdrops)
+
+export default function Loading() {
+  return (
+    <main className="loading" aria-busy="true">
+      <header className="band masthead">
+        <h1>Stereotype</h1>
+        <p>A new way to discover music</p>
+      </header>
+      <ul className="grid">
+        {Array.from({ length: 24 }, (_, i) => (
+          <li key={i} style={{ ...backdropStyle(names[(i * 3) % names.length]), '--wait': `${(i % 6) * -0.2}s` }} />
+        ))}
+      </ul>
+    </main>
+  )
+}

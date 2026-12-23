@@ -29,17 +29,23 @@ export default function Face({ profile, width, sizes, alt, note, ...rest }) {
     return () => { current = false }
   }, [src, wanted])
 
+  // A photo that has to be fetched fades in. One already here shows at once, so page
+  // changes are not left with an empty frame.
+  const arrive = (img) => { if (img && !img.complete && !loaded.has(picture.photo)) img.classList.add('arriving') }
+  const arrived = (img) => img.classList.remove('arriving')
+
   return (
     <img
       {...rest}
+      ref={arrive}
       style={picture === profile.drawn ? undefined : backdropStyle(profile.backdrop)}
       key={picture.photo}
       src={src}
       srcSet={sizes && imageSrcSet(picture.photo)}
       sizes={sizes}
       alt={alt ?? [picture.alt, note].filter(Boolean).join(' ')}
-      onLoad={(e) => loaded.set(picture.photo, e.currentTarget.currentSrc)}
-      onError={() => { if (profile.drawn && picture !== profile.drawn) setBroken(profile.slug) }}
+      onLoad={(e) => { arrived(e.currentTarget); loaded.set(picture.photo, e.currentTarget.currentSrc) }}
+      onError={(e) => { arrived(e.currentTarget); if (profile.drawn && picture !== profile.drawn) setBroken(profile.slug) }}
     />
   )
 }

@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { routes } from './App.jsx'
+import Loading from './components/Loading.jsx'
 import { loadProfiles } from './lib/profiles.js'
 import { tidyPath } from './lib/url.js'
 import './index.scss'
@@ -14,8 +15,11 @@ if (tidy !== pathname) window.history.replaceState(window.history.state, '', tid
 // A data router, which page transitions need.
 const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL })
 
+const root = ReactDOM.createRoot(document.getElementById('root'))
+root.render(<Loading />)
+
 loadProfiles().then(() => {
-  ReactDOM.createRoot(document.getElementById('root')).render(
+  root.render(
     <React.StrictMode>
       <RouterProvider router={router} />
     </React.StrictMode>,

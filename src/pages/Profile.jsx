@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
@@ -7,6 +7,23 @@ import { backdropStyle } from '../lib/backdrops.js'
 import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import NotFound from './NotFound.jsx'
+import { stillness } from '../lib/motion.js'
+
+// Tapping the tag explains it, for screens with no mouse to hover.
+function TestTag() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button className="test-tag" aria-expanded={open} onClick={() => setOpen(!open)} onBlur={() => setOpen(false)}>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9" />
+        </svg>
+        Test profile
+      </button>
+      {open && <p className="test-note" role="status">Not a real member. The bio and music are made up.</p>}
+    </>
+  )
+}
 
 export default function Profile() {
   const { slug } = useParams()
@@ -41,6 +58,18 @@ export default function Profile() {
     for (const step of [-1, 1]) preloadFace(getNeighbor(slug, step), 1200)
   }, [slug, profile])
 
+  // A sideways swipe on the portrait goes to the neighbor; up and down still scrolls.
+  const touch = useRef(null)
+  const swipeStart = (e) => { touch.current = e.touches.length === 1 ? e.touches[0] : null }
+  const swipeEnd = (e) => {
+    const from = touch.current
+    if (!from) return
+    const x = e.changedTouches[0].clientX - from.clientX
+    const y = e.changedTouches[0].clientY - from.clientY
+    if (Math.abs(x) < 60 || Math.abs(x) < Math.abs(y) * 1.5) return
+    navigate(`/p/${getNeighbor(slug, x < 0 ? 1 : -1).slug}`, { state: { list }, viewTransition: true })
+  }
+
   if (!profile) return <NotFound />
 
   const likes = getLikes(slug)
@@ -53,19 +82,21 @@ export default function Profile() {
       className={playing ? 'profile playing' : 'profile'}
       style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
     >
-      <div className={saved ? 'portrait saved' : 'portrait'} style={backdropStyle(profile.backdrop)}>
+      <div
+        className={saved ? 'portrait saved' : 'portrait'}
+        style={backdropStyle(profile.backdrop)}
+        onTouchStart={swipeStart}
+        onTouchEnd={swipeEnd}
+      >
         <Pattern name={profile.pattern} />
         <Face key={slug} profile={profile} width={1200} />
-        {profile.role === 'test' && (
-          <span className="test-tag" title="Not a real member. The bio and music are made up.">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9" />
-            </svg>
-            Test profile
-          </span>
-        )}
+        {profile.role === 'test' && <TestTag key={`t-${slug}`} />}
         {/* Keeping someone happens on their picture, and floods it with color. */}
-        <button key={`k-${slug}`} className="keep" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
+        <button key={`k-${slug}`} className="keep" aria-pressed={saved} onClick={(e) => {
+          // The heart pops when someone is kept, not each time their page opens.
+          if (!saved && !stillness()) e.currentTarget.querySelector('svg').animate({ scale: [1, 1.5, 1] }, { duration: 400, easing: 'ease-out' })
+          toggleFavorite(slug)
+        }}>
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.400 3 7.4 3c1.900 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600 22 12.500 19 16 12 21Z" />
           </svg>

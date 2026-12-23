@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
 import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
@@ -6,9 +6,24 @@ import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { backdropStyle } from '../lib/backdrops.js'
 import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
+import Drawing from '../components/Drawing.jsx'
+import { stillness } from '../lib/motion.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
+// The keepers count last shown, to notice when it has changed.
+let counted
+
+function Count({ n }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (counted !== undefined && counted !== n && !stillness()) {
+      ref.current.animate({ scale: [1, 1.45, 1] }, { duration: 600, delay: 200, easing: 'ease-out' })
+    }
+    counted = n
+  }, [n])
+  return <span ref={ref} className="count">{n}</span>
+}
 
 function Tile({ profile: p, eager, saved, list, playing }) {
   // Only the face being opened or closed is carried across the page change.
@@ -65,9 +80,14 @@ export default function Wall({ savedOnly = false }) {
         <p>{savedOnly ? 'The people you’re keeping on this device.' : 'A new way to discover music'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
-          : <Link className="pill" to="/favorites">Keepers ({saved.length})</Link>}
+          : <Link className="pill" to="/favorites">Keepers (<Count n={saved.length} />)</Link>}
       </header>
-      {shown.length === 0 && <p className="band empty">No keepers yet. Open a face and press Keep.</p>}
+      {shown.length === 0 && (
+        <div className="band empty">
+          <Drawing name="keepers" />
+          <p>No keepers yet. Open a face and press Keep.</p>
+        </div>
+      )}
       <ul className="grid">
         {shown.map((p, i) => (
           <Tile

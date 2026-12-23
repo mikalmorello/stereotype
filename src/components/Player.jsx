@@ -5,7 +5,7 @@ import SpotifyPlayer from './SpotifyPlayer.jsx'
 
 export default function Player({ profile, onPlayback }) {
   const id = profile.playlist?.match(/playlist\/([A-Za-z0-9]+)/)?.[1]
-  if (id) return <SpotifyPlayer id={id} onPlayback={onPlayback} />
+  if (id) return <SpotifyPlayer id={id} backdrop={profile.backdrop} onPlayback={onPlayback} />
   return <SamplePlayer profile={profile} onPlayback={onPlayback} />
 }
 

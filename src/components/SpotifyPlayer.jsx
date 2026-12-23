@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { backdropStyle } from '../lib/backdrops.js'
 
 // Spotify's iFrame API reports play, pause and track changes (never the beat).
 let apiPromise
@@ -13,7 +14,7 @@ function loadApi() {
   return apiPromise
 }
 
-export default function SpotifyPlayer({ id, onPlayback }) {
+export default function SpotifyPlayer({ id, backdrop, onPlayback }) {
   const host = useRef(null)
   const [failed, setFailed] = useState(false)
 
@@ -55,5 +56,6 @@ export default function SpotifyPlayer({ id, onPlayback }) {
       </div>
     )
   }
-  return <div className="embed" ref={host} />
+  // The person's color holds the space until Spotify fills it.
+  return <div className="embed waiting" style={backdropStyle(backdrop)} ref={host} />
 }
