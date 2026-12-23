@@ -2474,5 +2474,67 @@
         }
       ]
     }
+  },
+  {
+    "slug": "clementine",
+    "name": "Clementine",
+    "photo": "samples/clementine.jpg",
+    "alt": "Person with long brown hair and stud earrings, in a pale blue top, among flowers",
+    "colors": [
+      "#de7480",
+      "#72619f"
+    ],
+    "pattern": "waves",
+    "published": true,
+    "likes": [
+      "odette",
+      "mei",
+      "junie"
+    ],
+    "sample": {
+      "title": "Looking Up",
+      "tracks": [
+        {
+          "song": "Open Window",
+          "artist": "Isolde Wren"
+        },
+        {
+          "song": "Paper Kites",
+          "artist": "Harbor Glass"
+        },
+        {
+          "song": "Morning Lamp",
+          "artist": "Paper Lanterns"
+        },
+        {
+          "song": "Wildflower",
+          "artist": "Mira Sol"
+        },
+        {
+          "song": "Slow Comet",
+          "artist": "Owl & Reed"
+        },
+        {
+          "song": "Little Harbor",
+          "artist": "Isolde Wren"
+        },
+        {
+          "song": "Blue Ribbon",
+          "artist": "Harbor Glass"
+        },
+        {
+          "song": "Soft Weather",
+          "artist": "Paper Lanterns"
+        },
+        {
+          "song": "Garden Gate",
+          "artist": "Mira Sol"
+        },
+        {
+          "song": "Daydream",
+          "artist": "Owl & Reed"
+        }
+      ]
+    }
   }
 ]
