@@ -5,7 +5,7 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 ## Waiting on the owner
 Ask for one thing at a time, and confirm it is done before the next.
 
-Now: open a Claude session on the iMac, so browser steps can be done there with Claude in Chrome.
+Now: approve the Google sign-in on the iMac (`gcloud auth application-default login`). The iMac session with Claude in Chrome is running.
 
 Then, in this order, done by that session:
 1. Firebase: sign in for `gcloud`, publish the rules, load the profiles. Not done yet.
