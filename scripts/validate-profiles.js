@@ -1,5 +1,6 @@
 // Fails the build when profile data is broken.
 import { existsSync, readFileSync } from 'node:fs'
+import { isHandle } from '../src/lib/handles.js'
 import { patterns } from '../src/lib/patterns.js'
 
 const profiles = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
@@ -10,7 +11,7 @@ const text = (v) => typeof v === 'string' && v.trim() !== ''
 
 profiles.forEach((p, i) => {
   const fail = (msg) => errors.push(`${p.slug ?? `entry ${i}`}: ${msg}`)
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug ?? '')) fail('slug must be lowercase words and hyphens')
+  if (!isHandle(p.slug)) fail('slug must be two words from src/lib/handles.js; run npm run handle')
   if (slugs.has(p.slug)) fail('slug is used twice')
   slugs.add(p.slug)
   for (const key of ['name', 'photo', 'alt']) if (!text(p[key])) fail(`${key} is required`)

@@ -10,8 +10,8 @@ Routing, direct links and deployment of the static site.
 Every in-app address SHALL open the matching page when loaded directly.
 
 #### Scenario: Opening a profile link
-- **WHEN** a visitor loads `/p/odette` under the site's base address
-- **THEN** the profile page for `odette` is shown
+- **WHEN** a visitor loads `/p/lantern-otter` under the site's base address
+- **THEN** the profile page for `lantern-otter` is shown
 
 #### Scenario: Unknown address
 - **WHEN** a visitor loads an address with no page
@@ -36,4 +36,4 @@ Links within the site SHALL work regardless of capitals, extra slashes, spaces o
 
 #### Scenario: Capitals
 - **WHEN** a visitor opens `/P/Odette/`
-- **THEN** they see that profile and the address reads `/p/odette`
+- **THEN** they see that profile and the address reads `/p/lantern-otter`

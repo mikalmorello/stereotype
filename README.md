@@ -14,7 +14,7 @@ Add an entry to `src/data/profiles.json`:
 
 ```json
 {
-  "slug": "sam",
+  "slug": "lantern-otter",
   "name": "Sam",
   "role": "user",
   "photo": "people/sam",
@@ -22,11 +22,13 @@ Add an entry to `src/data/profiles.json`:
   "playlist": "https://open.spotify.com/playlist/...",
   "blurb": "Optional, up to 100 characters.",
   "colors": ["#f2b134", "#8a5236"],
-  "likes": ["odette"],
+  "likes": ["maple-owl"],
   "pattern": "waves",
   "published": true
 }
 ```
+
+`slug` is the link: run `npm run handle` for a new one. It never uses the person's name.
 
 `role` is `user`, `admin` or `test`. To take all test users off the site, set `SHOW_TEST_USERS` to `false` in `src/lib/profiles.js`.
 
