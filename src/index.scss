@@ -228,7 +228,6 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   ul { display: flex; gap: 8px; }
   li { flex: 0 1 110px; }
   a { display: block; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 10px; background: var(--backdrop, var(--tile)); }
-  a:hover { background: var(--red); }
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
 }
 
@@ -296,12 +295,20 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 }
 .with-mini .grid, .with-mini .info { padding-bottom: 200px; }
 
+// Hovering warms the color behind the person. The face is never tinted.
+.grid a, .likes a {
+  position: relative;
+  &::before { content: ''; position: absolute; inset: 0; background: var(--backdrop, var(--tile)); filter: saturate(1.3) brightness(1.1); opacity: 0; transition: opacity 0.35s; }
+  &:hover::before, &:focus-visible::before { opacity: 1; }
+  img { position: relative; }
+}
+.grid a.saved::before { display: none; }
+
 // While music plays the wall breathes, a slow ripple from face to face.
 .wall .masthead { position: relative; isolation: isolate; }
 .masthead > .pattern { z-index: -1; }
 .playing .masthead > .pattern { opacity: 0.22; }
 .wall.playing .grid img { transform-origin: bottom; animation: breathe 2.6s ease-in-out var(--beat) infinite; }
-.grid a { position: relative; }
 .eq {
   position: absolute;
   top: 8px;
