@@ -2893,51 +2893,7 @@
       "domino-plover",
       "clover-badger"
     ],
-    "sample": {
-      "title": "Looking Up",
-      "tracks": [
-        {
-          "song": "Open Window",
-          "artist": "Isolde Wren"
-        },
-        {
-          "song": "Paper Kites",
-          "artist": "Harbor Glass"
-        },
-        {
-          "song": "Morning Lamp",
-          "artist": "Paper Lanterns"
-        },
-        {
-          "song": "Wildflower",
-          "artist": "Mira Sol"
-        },
-        {
-          "song": "Slow Comet",
-          "artist": "Owl & Reed"
-        },
-        {
-          "song": "Little Harbor",
-          "artist": "Isolde Wren"
-        },
-        {
-          "song": "Blue Ribbon",
-          "artist": "Harbor Glass"
-        },
-        {
-          "song": "Soft Weather",
-          "artist": "Paper Lanterns"
-        },
-        {
-          "song": "Garden Gate",
-          "artist": "Mira Sol"
-        },
-        {
-          "song": "Daydream",
-          "artist": "Owl & Reed"
-        }
-      ]
-    }
+    "playlist": "https://open.spotify.com/playlist/4H5q5rrAro6sXW8BWYDnov"
   },
   {
     "slug": "orbit-bumblebee",
@@ -2956,50 +2912,6 @@
       "puddle-crane",
       "drizzle-marmot"
     ],
-    "sample": {
-      "title": "Chin Up",
-      "tracks": [
-        {
-          "song": "Braided",
-          "artist": "Mira Sol"
-        },
-        {
-          "song": "Sunday Window",
-          "artist": "Paper Lanterns"
-        },
-        {
-          "song": "Freckle Song",
-          "artist": "Isolde Wren"
-        },
-        {
-          "song": "Seashell",
-          "artist": "Owl & Reed"
-        },
-        {
-          "song": "Tiny Orchestra",
-          "artist": "Harbor Glass"
-        },
-        {
-          "song": "Pink Sky",
-          "artist": "Mira Sol"
-        },
-        {
-          "song": "Cartwheel",
-          "artist": "Paper Lanterns"
-        },
-        {
-          "song": "Lemon Drop",
-          "artist": "Isolde Wren"
-        },
-        {
-          "song": "Pocket Moon",
-          "artist": "Owl & Reed"
-        },
-        {
-          "song": "Say Cheese",
-          "artist": "Harbor Glass"
-        }
-      ]
-    }
+    "playlist": "https://open.spotify.com/playlist/6dqyrG2GCvuZebCf79yGgC"
   }
 ]
