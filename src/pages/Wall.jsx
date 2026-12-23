@@ -28,7 +28,7 @@ function Tile({ profile: p, eager, saved, list, playing, beat }) {
           srcSet={imageSrcSet(p.photo)}
           sizes="(max-width: 560px) 50vw, (max-width: 999px) 25vw, 17vw"
           loading={eager ? 'eager' : 'lazy'}
-          alt={[p.alt, saved && '(saved)', playing && '(playing)'].filter(Boolean).join(' ')}
+          alt={[p.alt, saved && '(kept)', playing && '(playing)'].filter(Boolean).join(' ')}
         />
         {playing && <span className="eq" aria-hidden="true"><i /><i /><i /></span>}
       </Link>
@@ -60,12 +60,12 @@ export default function Wall({ savedOnly = false }) {
       <header className="band masthead" style={{ '--glow-a': player?.colors[0] }}>
         <Pattern name={player?.pattern} />
         <h1>Stereotype</h1>
-        <p>{savedOnly ? 'The faces you saved on this device.' : 'Discover music through people.'}</p>
+        <p>{savedOnly ? 'The people you’re keeping on this device.' : 'Discover music through people.'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
-          : <Link className="pill" to="/favorites">Saved ({saved.length})</Link>}
+          : <Link className="pill" to="/favorites">Keepers ({saved.length})</Link>}
       </header>
-      {shown.length === 0 && <p className="band empty">Nothing saved yet. Open a face and press Save.</p>}
+      {shown.length === 0 && <p className="band empty">No keepers yet. Open a face and press Keep.</p>}
       <ul className="grid">
         {shown.map((p, i) => (
           <Tile

@@ -66,8 +66,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .masthead .pill { margin-left: auto; align-self: center; }
-.save { margin-bottom: 16px; }
-.save[aria-pressed='true'] { border-color: var(--red); background: var(--red); color: var(--bg); }
+
+.keep {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 24px 0 20px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.92);
+  color: #2a0d1a;
+  font-weight: 600;
+  box-shadow: 0 6px 22px rgb(42 13 26 / 0.22);
+  view-transition-name: keep;
+  transition: scale 0.15s, background-color 0.3s, color 0.3s;
+
+  path { fill: transparent; stroke: currentColor; stroke-width: 2; transition: fill 0.3s; }
+  &:hover { scale: 1.05; }
+  &:active { scale: 0.96; }
+  &[aria-pressed='true'] { background: #2a0d1a; color: #fff; }
+  &[aria-pressed='true'] path { fill: #ff6a62; stroke: #ff6a62; }
+}
+::view-transition-group(keep) { z-index: 2; }
 .empty { padding-block: 24px; }
 
 footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
@@ -312,7 +336,6 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 
 // The details arrive one after another, just behind the face.
 .info > :not(nav, .ambient, .pattern) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
-.info > .save { animation-delay: 0.27s; }
 .dock.inline { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.34s both; }
 .info > .likes { animation-delay: 0.42s; }
 

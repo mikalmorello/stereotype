@@ -11,7 +11,7 @@ export default function Profile() {
   const navigate = useNavigate()
   const profile = getProfile(slug)
   const saved = useFavorites().includes(slug)
-  // Where "back" goes: the wall, or the saved list if that is where they came from.
+  // Where "back" goes: the wall, or their keepers if that is where they came from.
   const list = useLocation().state?.list ?? '/'
 
   // What is playing drives the background, only on that person's page.
@@ -50,20 +50,24 @@ export default function Profile() {
       <div className={saved ? 'portrait saved' : 'portrait'}>
         <Pattern name={profile.pattern} />
         <img key={slug} src={photo} alt={profile.alt} />
+        {/* Keeping someone happens on their picture, and floods it with color. */}
+        <button key={`k-${slug}`} className="keep" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.400 3 7.4 3c1.900 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600 22 12.500 19 16 12 21Z" />
+          </svg>
+          {saved ? 'Kept' : 'Keep'}
+        </button>
       </div>
       <div className="info band">
         <div className="ambient" aria-hidden="true"><span /><span /></div>
         <Pattern name={profile.pattern} />
         <nav>
-          <Link to={list} state={{ from: slug }} viewTransition>{list === '/' ? 'Back to the wall' : 'Back to saved'}</Link>
+          <Link to={list} state={{ from: slug }} viewTransition>{list === '/' ? 'Back to the wall' : 'Back to keepers'}</Link>
           <Link to={`/p/${getNeighbor(slug, -1).slug}`} state={{ list }} viewTransition aria-label="Previous person">←</Link>
           <Link to={`/p/${getNeighbor(slug, 1).slug}`} state={{ list }} viewTransition aria-label="Next person">→</Link>
         </nav>
         {/* Names are for admin use only and never shown. */}
         <h1 key={`h-${slug}`} className={profile.blurb ? 'blurb' : 'sr-only'}>{profile.blurb ?? 'Profile'}</h1>
-        <button key={`s-${slug}`} className="pill save" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
-          {saved ? 'Saved' : 'Save'}
-        </button>
         {/* The player is drawn over this space by the layout, so it can outlive the page. */}
         <div key={`p-${slug}`} className="player-slot" data-slot={slug} />
         {likes.length > 0 && (
