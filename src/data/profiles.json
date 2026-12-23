@@ -260,6 +260,8 @@
     "name": "Pilar",
     "role": "test",
     "photo": "unsplash/photo-1519362909365-f8591adb630e",
+    "cutout": "people/sundial-quail.webp",
+    "backdrop": "sage",
     "alt": "Person with short swept blond hair and round glasses, in a red knit top",
     "blurb": "Accountant. Reggaeton only. Do not test her.",
     "colors": [
@@ -1624,7 +1626,7 @@
     },
     "credit": "https://unsplash.com/photos/X0siwbaf1LI",
     "pattern": "zigzag",
-    "published": true,
+    "published": false,
     "likes": [
       "tulip-warbler",
       "maple-newt",
