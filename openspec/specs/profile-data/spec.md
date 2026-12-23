@@ -44,3 +44,10 @@ A profile's link SHALL be two words from a hand-picked list, with a number only 
 #### Scenario: Name used as a link
 - **WHEN** a profile's slug is not made from the list
 - **THEN** the build fails and names the profile
+
+### Requirement: No AI photos
+The build SHALL fail when a stock photo was uploaded in August 2022 or later, when realistic AI images became common.
+
+#### Scenario: Recent stock photo
+- **WHEN** a test user's stock photo is newer than that
+- **THEN** the build fails and names the profile

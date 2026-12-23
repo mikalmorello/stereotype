@@ -6,6 +6,10 @@ import { patterns } from '../src/lib/patterns.js'
 const profiles = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
 const roles = ['user', 'admin', 'test']
 const errors = []
+// Unsplash keys start with the upload time, in seconds or milliseconds.
+const uploaded = (key) => { const t = Number(key.match(/photo-(\d+)/)?.[1]); return t < 1e11 ? t * 1000 : t }
+// Realistic AI photos became common after this, so newer stock photos are not trusted.
+const AI_ERA = Date.UTC(2022, 7, 1)
 const slugs = new Set()
 const text = (v) => typeof v === 'string' && v.trim() !== ''
 
@@ -18,6 +22,7 @@ profiles.forEach((p, i) => {
   if (p.drawn !== undefined && !text(p.drawn.alt)) fail('drawn needs alt')
   if (p.drawn !== undefined && !p.drawn.photo?.startsWith('samples/')) fail('drawn photo must be under samples/')
   if (p.photo?.startsWith('unsplash/') && p.role !== 'test') fail('stock photos are for test users only')
+  if (p.photo?.startsWith('unsplash/') && !(uploaded(p.photo) < AI_ERA)) fail('stock photo must be from before August 2022, to rule out AI images')
   for (const { photo } of [p, p.drawn ?? {}]) {
     if (photo?.startsWith('samples/') && !existsSync(`public/${photo}`)) fail(`missing file public/${photo}`)
   }

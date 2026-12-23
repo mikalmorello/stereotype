@@ -32,12 +32,12 @@
     "slug": "parasol-bluebird",
     "name": "Walt",
     "role": "test",
-    "photo": "unsplash/photo-1770058428159-50cca6566c19",
-    "alt": "Older person with grey hair, a short grey beard and blue glasses, in a teal shirt",
+    "photo": "unsplash/photo-1640468279248-34e9d007c726",
+    "alt": "Older person with short grey hair, a mustache and black glasses, in a checked shirt",
     "blurb": "Retired bus driver. Mostly doom metal.",
     "colors": [
-      "#5aa8aa",
-      "#253c5a"
+      "#c8743c",
+      "#33466b"
     ],
     "drawn": {
       "photo": "samples/walt.svg",
@@ -47,7 +47,7 @@
         "#eab793"
       ]
     },
-    "credit": "https://unsplash.com/photos/qCqJC380gLw",
+    "credit": "https://unsplash.com/photos/-qqUhL0NSQw",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -105,12 +105,12 @@
     "slug": "clover-badger",
     "name": "Junie",
     "role": "test",
-    "photo": "unsplash/photo-1673417785716-1fa1f932066d",
-    "alt": "Person with a dark bob and thin round glasses, in a black cardigan",
+    "photo": "unsplash/photo-1627007778238-e555392e1661",
+    "alt": "Person with a dark bob and short bangs, in a yellow top, against deep blue",
     "blurb": "Law student with a weakness for bluegrass.",
     "colors": [
-      "#7cb4bc",
-      "#a08a7c"
+      "#fbb121",
+      "#768a98"
     ],
     "drawn": {
       "photo": "samples/junie.svg",
@@ -120,7 +120,7 @@
         "#f0c39e"
       ]
     },
-    "credit": "https://unsplash.com/photos/73tFwG2FG5w",
+    "credit": "https://unsplash.com/photos/dP2AInXfRHc",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -251,12 +251,12 @@
     "slug": "sundial-quail",
     "name": "Pilar",
     "role": "test",
-    "photo": "unsplash/photo-1750390200217-628bdc2d7651",
-    "alt": "Smiling person with long brown hair and clear glasses, in a checked blazer",
+    "photo": "unsplash/photo-1519362909365-f8591adb630e",
+    "alt": "Person with short swept blond hair and round glasses, in a red knit top",
     "blurb": "Accountant. Reggaeton only. Do not test her.",
     "colors": [
-      "#b57b62",
-      "#8a7565"
+      "#b23834",
+      "#607771"
     ],
     "drawn": {
       "photo": "samples/pilar.svg",
@@ -266,7 +266,7 @@
         "#d99a70"
       ]
     },
-    "credit": "https://unsplash.com/photos/Ea0drQ9iU94",
+    "credit": "https://unsplash.com/photos/vXQza9AUe40",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -324,12 +324,12 @@
     "slug": "kite-turtle",
     "name": "Ansel",
     "role": "test",
-    "photo": "unsplash/photo-1723888860134-82909f0b6fc4",
-    "alt": "Person with a tall red and blue mohawk, tattoos and a studded vest",
-    "blurb": "Mohawk since 1989. Opera since birth.",
+    "photo": "unsplash/photo-1646197872648-0094aa4f8bd3",
+    "alt": "Person with short hair, face and neck tattoos and a black furry coat",
+    "blurb": "All fur and tattoos. Opera since birth.",
     "colors": [
-      "#cc5638",
-      "#608fa9"
+      "#c9683a",
+      "#5f8f9a"
     ],
     "drawn": {
       "photo": "samples/ansel.svg",
@@ -339,7 +339,7 @@
         "#f1c5a8"
       ]
     },
-    "credit": "https://unsplash.com/photos/FAUyAwu1UPY",
+    "credit": "https://unsplash.com/photos/VWvKmDemjIc",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -470,12 +470,12 @@
     "slug": "balloon-pelican",
     "name": "Bram",
     "role": "test",
-    "photo": "unsplash/photo-1677543167033-af3c688aa4df",
-    "alt": "Smiling bearded person in a flat cap and a dark coat",
+    "photo": "unsplash/photo-1649058047388-b49c028df9ac",
+    "alt": "Person with a long dark beard and a navy knit cap, in a tan jacket",
     "blurb": "Sheep farmer, shoegaze lifer.",
     "colors": [
-      "#966854",
-      "#b8907d"
+      "#7a5c58",
+      "#bcd2cf"
     ],
     "drawn": {
       "photo": "samples/bram.svg",
@@ -485,7 +485,7 @@
         "#efbd9b"
       ]
     },
-    "credit": "https://unsplash.com/photos/TTdJV-K1IUg",
+    "credit": "https://unsplash.com/photos/yF2o8-_9TfI",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -616,12 +616,12 @@
     "slug": "puzzle-albatross",
     "name": "Kofi",
     "role": "test",
-    "photo": "unsplash/photo-1776781205743-33b4c1106adc",
-    "alt": "Person with short dark hair in a grey tweed suit and a black tie",
+    "photo": "unsplash/photo-1586232902955-df204f34b36e",
+    "alt": "Person with very short dark hair in a black suit and tie, in front of brick buildings",
     "blurb": "Suits by day, sea shanties by weekend.",
     "colors": [
-      "#e4815f",
-      "#934929"
+      "#a8604f",
+      "#59626e"
     ],
     "drawn": {
       "photo": "samples/kofi.svg",
@@ -631,7 +631,7 @@
         "#5a3322"
       ]
     },
-    "credit": "https://unsplash.com/photos/YGiy_bPfbtM",
+    "credit": "https://unsplash.com/photos/8PidEL3NJLM",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -762,12 +762,12 @@
     "slug": "harbor-tern",
     "name": "Rafa",
     "role": "test",
-    "photo": "unsplash/photo-1783715209382-5a3ba8ea9eae",
-    "alt": "Person with very short dark hair and a cream T-shirt, against orange",
+    "photo": "unsplash/photo-1523477800337-966dbabe060b",
+    "alt": "Person with short bright pink hair and a beard, in a dark hooded top",
     "blurb": "Goalkeeper. Cries to piano ballads.",
     "colors": [
-      "#d43c1f",
-      "#ab8b72"
+      "#f0566a",
+      "#d8a36a"
     ],
     "drawn": {
       "photo": "samples/rafa.svg",
@@ -777,7 +777,7 @@
         "#c98a60"
       ]
     },
-    "credit": "https://unsplash.com/photos/RH3c5rM-Zqk",
+    "credit": "https://unsplash.com/photos/I2g6Oe9ElbE",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -981,12 +981,12 @@
     "slug": "marble-gazelle",
     "name": "Adaeze",
     "role": "test",
-    "photo": "unsplash/photo-1785273924960-b9fd82dc3991",
-    "alt": "Person with short dark hair and gold hoop earrings, in a white ribbed top",
+    "photo": "unsplash/photo-1645736353780-e70a7d508088",
+    "alt": "Smiling person with shoulder-length twists, in a coral top",
     "blurb": "Civil engineer. Highlife on every commute.",
     "colors": [
-      "#be8245",
-      "#a05c3c"
+      "#f0694f",
+      "#3d4a5f"
     ],
     "drawn": {
       "photo": "samples/adaeze.svg",
@@ -996,7 +996,7 @@
         "#5a3322"
       ]
     },
-    "credit": "https://unsplash.com/photos/B8r1-EYnC8w",
+    "credit": "https://unsplash.com/photos/eXclz2FOr0M",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1127,12 +1127,12 @@
     "slug": "bonfire-koala",
     "name": "Freya",
     "role": "test",
-    "photo": "unsplash/photo-1704660577560-db9a0147ea44",
-    "alt": "Person with short black hair and a black turtleneck, chin on one hand",
+    "photo": "unsplash/photo-1587506203809-93913996383d",
+    "alt": "Person with short dark hair and small face gems, against bright purple",
     "blurb": "Librarian. Industrial, at full volume.",
     "colors": [
-      "#b74136",
-      "#ab7b63"
+      "#df30fa",
+      "#8d96ca"
     ],
     "drawn": {
       "photo": "samples/freya.svg",
@@ -1142,7 +1142,7 @@
         "#f3cdb6"
       ]
     },
-    "credit": "https://unsplash.com/photos/6q2PwZsM-UY",
+    "credit": "https://unsplash.com/photos/1uXhZoXSRFQ",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -1273,12 +1273,12 @@
     "slug": "origami-puffin",
     "name": "Ines",
     "role": "test",
-    "photo": "unsplash/photo-1772544797306-42ffcda5c63b",
-    "alt": "Person with dark hair tied back, looking straight ahead",
+    "photo": "unsplash/photo-1489424731084-a5d8b219a5bb",
+    "alt": "Laughing person with red hair, freckles and red lipstick",
     "blurb": "Dentist who only trusts bossa nova.",
     "colors": [
-      "#c2a585",
-      "#6a7874"
+      "#d9602b",
+      "#c22a35"
     ],
     "drawn": {
       "photo": "samples/ines.svg",
@@ -1288,7 +1288,7 @@
         "#d99a70"
       ]
     },
-    "credit": "https://unsplash.com/photos/gSHdzsKoZmQ",
+    "credit": "https://unsplash.com/photos/u3WmDyKGsrY",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1419,12 +1419,12 @@
     "slug": "thimble-chickadee",
     "name": "Priya",
     "role": "test",
-    "photo": "unsplash/photo-1755519024779-ff6e5016db0b",
-    "alt": "Person with big curly dark hair and pale blue glasses, in a striped shirt",
+    "photo": "unsplash/photo-1525786210598-d527194d3e9a",
+    "alt": "Smiling person with long brown hair and glasses, chin on one hand",
     "blurb": "Data nerd, devoted to new wave.",
     "colors": [
-      "#ab5859",
-      "#929396"
+      "#3f6fa8",
+      "#c8aca0"
     ],
     "drawn": {
       "photo": "samples/priya.svg",
@@ -1434,7 +1434,7 @@
         "#b9764e"
       ]
     },
-    "credit": "https://unsplash.com/photos/f93dxS2W9vU",
+    "credit": "https://unsplash.com/photos/BBEbl2WKRlU",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -1565,12 +1565,12 @@
     "slug": "satellite-firefly",
     "name": "Zola",
     "role": "test",
-    "photo": "unsplash/photo-1731021334973-86c34d58ab8d",
-    "alt": "Person with a large round afro, dark sunglasses and a bright flowered sweater",
+    "photo": "unsplash/photo-1623155931102-6a1816ed1979",
+    "alt": "Person with a blond bob and glasses, holding red and pink flowers",
     "blurb": "Florist. Neo soul all day.",
     "colors": [
-      "#b84981",
-      "#608498"
+      "#be3329",
+      "#5d666f"
     ],
     "drawn": {
       "photo": "samples/zola.svg",
@@ -1580,7 +1580,7 @@
         "#5a3322"
       ]
     },
-    "credit": "https://unsplash.com/photos/kQHrgDmPR4g",
+    "credit": "https://unsplash.com/photos/X0siwbaf1LI",
     "pattern": "zigzag",
     "published": true,
     "likes": [
@@ -1638,12 +1638,12 @@
     "slug": "tulip-warbler",
     "name": "Kenji",
     "role": "test",
-    "photo": "unsplash/photo-1791304690748-fd47fce54f9d",
-    "alt": "Smiling person with short black hair and a black top, by a painted wall",
+    "photo": "unsplash/photo-1563630423918-b58f07336ac9",
+    "alt": "Smiling person with swept-up brown hair and round glasses, in a dotted navy shirt",
     "blurb": "Accountant by day, ska by night.",
     "colors": [
-      "#dfac35",
-      "#a23f39"
+      "#3a3f78",
+      "#b08a78"
     ],
     "drawn": {
       "photo": "samples/kenji.svg",
@@ -1653,7 +1653,7 @@
         "#eab793"
       ]
     },
-    "credit": "https://unsplash.com/photos/w8YN5DWcC6w",
+    "credit": "https://unsplash.com/photos/t8yimzM2bEY",
     "pattern": "dots",
     "published": true,
     "likes": [
@@ -1711,12 +1711,12 @@
     "slug": "pebble-finch",
     "name": "Rosa",
     "role": "test",
-    "photo": "unsplash/photo-1784160053632-6eddd51bda26",
-    "alt": "Smiling older person with short dark hair, in a pale pink and patterned dress",
+    "photo": "unsplash/photo-1626668011687-8a114cf5a34c",
+    "alt": "Smiling older person with dark hair tied back, in a flowered blouse, among leaves",
     "blurb": "Grandmother of five. Cumbia forever.",
     "colors": [
-      "#efbc15",
-      "#b26e5d"
+      "#3f7a55",
+      "#c94f5f"
     ],
     "drawn": {
       "photo": "samples/rosa.svg",
@@ -1726,7 +1726,7 @@
         "#d99a70"
       ]
     },
-    "credit": "https://unsplash.com/photos/L7S4ar0uXOM",
+    "credit": "https://unsplash.com/photos/XMCLLGGMMYU",
     "pattern": "waves",
     "published": true,
     "likes": [
@@ -2076,12 +2076,12 @@
     "slug": "maple-newt",
     "name": "Milo",
     "role": "test",
-    "photo": "unsplash/photo-1731141549074-89edfb18a25e",
-    "alt": "Person with curly brown hair and a checked shirt, cheek on one hand",
+    "photo": "unsplash/photo-1631016378206-28999fe2fd9d",
+    "alt": "Person with thick dark hair, lit in pink and blue",
     "blurb": "Art student. Hyperpop, no apologies.",
     "colors": [
-      "#b48f54",
-      "#85824e"
+      "#ff8fb5",
+      "#5ab9ff"
     ],
     "drawn": {
       "photo": "samples/milo.svg",
@@ -2091,7 +2091,7 @@
         "#d99a70"
       ]
     },
-    "credit": "https://unsplash.com/photos/iUK-IWP0V1U",
+    "credit": "https://unsplash.com/photos/2Rf0XEpCnV0",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -2368,12 +2368,12 @@
     "slug": "quartz-starfish",
     "name": "Dario",
     "role": "test",
-    "photo": "unsplash/photo-1758335068076-7564a9ada09f",
-    "alt": "Person with short curly dark hair, a beard and thin glasses, in black",
+    "photo": "unsplash/photo-1615851947829-3641ababa187",
+    "alt": "Person with dark curly hair and a short beard, in a striped top, against coral",
     "blurb": "Chef. Italo disco during prep.",
     "colors": [
-      "#c8482b",
-      "#ab7874"
+      "#c96a52",
+      "#8a4a30"
     ],
     "drawn": {
       "photo": "samples/dario.svg",
@@ -2383,7 +2383,7 @@
         "#b9764e"
       ]
     },
-    "credit": "https://unsplash.com/photos/vDnEgKl25lQ",
+    "credit": "https://unsplash.com/photos/xZY4N1lu3Tg",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -2660,12 +2660,12 @@
     "slug": "comet-swan",
     "name": "Nia",
     "role": "test",
-    "photo": "unsplash/photo-1709810529099-0ce6102692df",
-    "alt": "Person with a large round afro in a black blazer, against deep red",
+    "photo": "unsplash/photo-1632765866070-3fadf25d3d5b",
+    "alt": "Person with a large round afro, hands raised beside the face",
     "blurb": "Lawyer. Jungle after court.",
     "colors": [
-      "#a71a2d",
-      "#b78270"
+      "#b07255",
+      "#9f9ea3"
     ],
     "drawn": {
       "photo": "samples/nia.svg",
@@ -2675,7 +2675,7 @@
         "#5a3322"
       ]
     },
-    "credit": "https://unsplash.com/photos/HyoTmwZQwWU",
+    "credit": "https://unsplash.com/photos/62wQhEghaw0",
     "pattern": "ripples",
     "published": true,
     "likes": [
@@ -2806,12 +2806,12 @@
     "slug": "paper-robin",
     "name": "Lou",
     "role": "test",
-    "photo": "unsplash/photo-1763849052819-1181eb8c5b35",
-    "alt": "Person with short dark hair in a striped shirt and backpack, by a painted wall",
+    "photo": "unsplash/photo-1641786768187-81467920a3b8",
+    "alt": "Person with a long black beard, a backwards cap and sunglasses, waving",
     "blurb": "Postie. Yacht rock, proudly.",
     "colors": [
-      "#0e7485",
-      "#e51917"
+      "#5f7f86",
+      "#a9825f"
     ],
     "drawn": {
       "photo": "samples/lou.svg",
@@ -2821,7 +2821,7 @@
         "#eab793"
       ]
     },
-    "credit": "https://unsplash.com/photos/FTudNOSW9BE",
+    "credit": "https://unsplash.com/photos/WoozhAJIYyE",
     "pattern": "dots",
     "published": true,
     "likes": [
