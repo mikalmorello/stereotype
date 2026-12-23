@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Visitors read published people and change nothing.
+    match /profiles/{slug} {
+      allow read: if resource.data.published == true;
+    }
+    // Everything else stays closed, including `names`, which is for admins only.
+  }
+}
