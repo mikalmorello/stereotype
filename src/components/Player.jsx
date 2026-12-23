@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import SpotifyPlayer from './SpotifyPlayer.jsx'
-import { wallpaperStyle } from '../lib/wallpapers.js'
 
 export default function Player({ profile, cover, onPlayback }) {
   const id = profile.playlist?.match(/playlist\/([A-Za-z0-9]+)/)?.[1]
   if (id) return <SpotifyPlayer id={id} onPlayback={onPlayback} />
-  return <SamplePlayer sample={profile.sample} cover={cover} paper={wallpaperStyle(profile)} onPlayback={onPlayback} />
+  return <SamplePlayer sample={profile.sample} cover={cover} onPlayback={onPlayback} />
 }
 
 // Silent stand-in for sample profiles, which have no real playlist.
-function SamplePlayer({ sample, cover, paper, onPlayback }) {
+function SamplePlayer({ sample, cover, onPlayback }) {
   const [track, setTrack] = useState(0)
   const [playing, setPlaying] = useState(false)
 
@@ -22,7 +21,7 @@ function SamplePlayer({ sample, cover, paper, onPlayback }) {
   return (
     <div className="player">
       <div className="player-top">
-        <img className="cover" src={cover} alt="" style={paper} />
+        <img className="cover" src={cover} alt="" />
         <div>
           <b>{sample.title}</b>
           <span>{sample.tracks.length} songs</span>
