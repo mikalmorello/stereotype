@@ -15,7 +15,7 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 | Move profiles into Firebase | Started | `openspec/changes/add-database`: test and publish rules, load data, read from it |
 | Remove photo backgrounds | Ready to run | On the Mac: `npm run cutouts`. Same tool as the first two portraits. Then check every crop. Plain backdrop; flowers stay a test on the first two only |
 | Host photos on Cloudinary | Waiting on owner | Log in to Cloudinary in Chrome. Upload after the cutouts |
-| Two Spotify playlists | Created, not linked | Needs songs, and which playlist goes with Clementine and which with Juniper |
+| Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided
