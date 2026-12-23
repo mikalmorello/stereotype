@@ -2958,6 +2958,8 @@
     "name": "Clementine",
     "role": "test",
     "photo": "samples/clementine.jpg",
+    "cutout": "people/clementine.webp",
+    "backdrop": "rose",
     "alt": "Person with long brown hair and stud earrings, in a pale blue top, among flowers",
     "colors": [
       "#de7480",
@@ -2978,6 +2980,8 @@
     "name": "Juniper",
     "role": "test",
     "photo": "samples/juniper-lavender.jpg",
+    "cutout": "people/juniper.webp",
+    "backdrop": "plum",
     "alt": "Person with braided hair, chin resting on one hand, in a pink top, among flowers",
     "colors": [
       "#a897c4",
