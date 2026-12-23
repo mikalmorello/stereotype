@@ -15,4 +15,5 @@ Photos need one consistent look: the person cut out, on the site's own backdrop.
 ## Impact
 Must run on the owner's Mac. The two finished portraits stay as they are; their originals, cutouts and
 the flower backdrop tool are in `playground/` on that Mac, which is not in the repo.
-Open question: do the 40 get the flower backdrop too, or stand on the plain one like the drawn faces?
+Decided: the 40 stand on the plain backdrop for now. The flower backdrop is only being tried on the two
+finished portraits, and is not settled.

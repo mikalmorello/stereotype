@@ -11,4 +11,4 @@ A person's country adds curiosity without naming them.
 - `profile-view`
 
 ## Impact
-Needs the owner's call: the country someone is from or lives in, whether it is optional, and where it sits.
+Phase two. It shows the country someone is from. Still open: whether it is optional, and where it sits.

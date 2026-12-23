@@ -13,10 +13,10 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 | Readable links (`lantern-otter`) | Done | `npm run handle` makes one. Letting people reroll needs accounts |
 | Firebase project and empty database | Done | `stereotype-c5a73`, free plan, locked |
 | Move profiles into Firebase | Started | `openspec/changes/add-database`: test and publish rules, load data, read from it |
-| Remove photo backgrounds | Ready to run | On the Mac: `npm run cutouts`. Same tool as the first two portraits. Backdrop choice is open, see `openspec/changes/add-photo-cutouts` |
+| Remove photo backgrounds | Ready to run | On the Mac: `npm run cutouts`. Same tool as the first two portraits. Then check every crop. Plain backdrop; flowers stay a test on the first two only |
 | Host photos on Cloudinary | Waiting on owner | Log in to Cloudinary in Chrome. Upload after the cutouts |
 | Two Spotify playlists | Created, not linked | Needs songs, and which playlist goes with Clementine and which with Juniper |
-| Country outline on profiles | Idea | `openspec/changes/add-country-outline`: has open questions |
+| Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided
 - Firebase, not Supabase: free Supabase projects pause after a week without activity.
