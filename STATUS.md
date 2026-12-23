@@ -8,7 +8,7 @@ Ask for one thing at a time, and confirm it is done before the next.
 Nothing right now.
 
 Next, from the iMac session:
-1. Replace the nine hidden photos (head cut off at the top). Unsplash's website refuses automated search, so use the browser.
+1. Replace the nine hidden photos (head cut off at the top). Unsplash's website refuses automated search, so use the browser. Then run `node scripts/push-profiles.js`.
 2. Cloudinary: move the photos there.
 
 ## Tasks
@@ -22,7 +22,7 @@ Next, from the iMac session:
 | Photo blinking out when a profile opens | Fixed | The wall photo stays up until the large one is ready |
 | Readable links (`lantern-otter`) | Done | `npm run handle` makes one. Letting people reroll needs accounts |
 | Firebase project and empty database | Done | `stereotype-c5a73`, free plan, locked |
-| Move profiles into Firebase | Started | `openspec/changes/add-database`: rules published and profiles loaded; read from it |
+| Move profiles into Firebase | Done | The site reads from it, with `profiles.json` as fallback. After editing that file, run `node scripts/push-profiles.js` |
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus ten with a cropped head (looser framing could bring them back). Cut out on a hosted GitHub Mac |
 | Host photos on Cloudinary | Waiting on owner | Cutouts are served from the repo until then |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
