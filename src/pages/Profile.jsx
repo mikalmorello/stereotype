@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
-import { pictureOf, useDrawn } from '../lib/look.js'
+import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
 import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
@@ -11,7 +11,6 @@ export default function Profile() {
   const { slug } = useParams()
   const navigate = useNavigate()
   const profile = getProfile(slug)
-  const drawn = useDrawn()
   const saved = useFavorites().includes(slug)
   // Where "back" goes: the wall, or their keepers if that is where they came from.
   const list = useLocation().state?.list ?? '/'
@@ -37,14 +36,14 @@ export default function Profile() {
   }, [slug, profile, navigate, list])
 
   useEffect(() => {
-    if (!profile || drawn) return
+    if (!profile || DRAWN_FACES) return
     for (const step of [-1, 1]) preloadFace(getNeighbor(slug, step), 1200)
-  }, [slug, profile, drawn])
+  }, [slug, profile])
 
   if (!profile) return <NotFound />
 
   const likes = getLikes(slug)
-  const [first, second = first] = pictureOf(profile, drawn).colors
+  const [first, second = first] = pictureOf(profile, DRAWN_FACES).colors
   // Swapping the two colors on each new song makes the change visible.
   const swap = now.slug === slug && now.track % 2 === 1
 
