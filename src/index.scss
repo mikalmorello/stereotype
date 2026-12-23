@@ -3,7 +3,8 @@
   color-scheme: light dark;
   --bg: #fff;
   --ink: #2a0d1a;
-  --red: #d9262b;
+  // The active color where nobody's own bold color applies.
+  --bold: #c22f5c;
   --tile: #f9c9d3;
   --soft: #6d4a58;
   font: 500 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
@@ -13,7 +14,6 @@
   :root {
     --bg: #1d0812;
     --ink: #ffe9ee;
-    --red: #ff6a62;
     --tile: #7a2f48;
     --soft: #d3a5b3;
   }
@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   a { display: block; aspect-ratio: 5 / 6; overflow: hidden; background: var(--backdrop, var(--tile)); transition: background 0.2s; }
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; transition: transform 0.25s; }
   // Kept faces light up in a bold shade of their own color.
-  a.saved { background: var(--bold, var(--red)); }
+  a.saved { background: var(--bold); }
   a:hover img { transform: scale(1.05); }
 }
 
@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   &:hover { scale: 1.05; }
   &:active { scale: 0.96; }
   &[aria-pressed='true'] { background: #2a0d1a; color: #fff; }
-  &[aria-pressed='true'] path { fill: #ff6a62; stroke: #ff6a62; }
+  &[aria-pressed='true'] path { fill: #fff; stroke: #fff; }
 }
 ::view-transition-group(keep) { z-index: 2; }
 .empty { padding-block: 24px; }
@@ -134,7 +134,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--bold, var(--red));
+    background: var(--bold);
     clip-path: circle(0% at 50% 100%);
     transition: clip-path 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
@@ -262,7 +262,13 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   i { width: 20px; flex: none; color: #d3a5b3; font-style: normal; font-variant-numeric: tabular-nums; }
   li span { flex: 1; }
   small { display: block; color: #d3a5b3; font-size: 13px; }
-  .on { color: #ff8f88; }
+  // The song that is playing sits on the person's bold color, which swells like their tile.
+  .on {
+    position: relative;
+    isolation: isolate;
+    &::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bold) 80%, #2a0d1a); opacity: 0.55; animation: glow 2.6s ease-in-out infinite; }
+    i, small { color: #fff; }
+  }
 }
 
 .player-top {
@@ -338,11 +344,17 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 }
 .eq { z-index: 2; }
 
-// While music plays the wall breathes, a slow ripple from face to face.
+// While music plays, everyone holds still; the background of whoever it belongs to
+// slowly swells into their bold color and back.
 .wall .masthead { position: relative; isolation: isolate; }
 .masthead > .pattern { z-index: -1; }
 .playing .masthead > .pattern { opacity: 0.22; }
-.wall.playing .grid img { transform-origin: bottom; animation: breathe 2.6s ease-in-out var(--beat) infinite; }
+.grid a.now {
+  position: relative;
+  isolation: isolate;
+  &::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bold); opacity: 0; animation: glow 2.6s ease-in-out infinite; }
+  &.saved::before { background: var(--backdrop, var(--tile)); }
+}
 .eq {
   position: absolute;
   top: 8px;
@@ -360,7 +372,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   i:nth-child(2) { animation-delay: -0.5s; }
   i:nth-child(3) { animation-delay: -0.2s; }
 }
-@keyframes breathe { 50% { scale: 1.045; } }
+@keyframes glow { 50% { opacity: 1; } }
 @keyframes bounce { from { transform: scaleY(0.25); } }
 
 // Keep the face in view while the info column scrolls.
