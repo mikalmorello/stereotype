@@ -161,6 +161,25 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   }
   nav a:first-child { margin-right: auto; }
   nav a:hover { background: var(--ink); color: var(--bg); }
+  nav a { transition: background-color 0.25s, color 0.25s, scale 0.15s; }
+  nav a:active { scale: 0.95; }
+
+  // The grid icon comes apart like a small wall, one tile after another.
+  .back {
+    grid-auto-flow: column;
+    gap: 10px;
+
+    rect { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: translate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), scale 0.3s; }
+    rect:nth-child(2) { transition-delay: 0.04s; }
+    rect:nth-child(3) { transition-delay: 0.08s; }
+    rect:nth-child(4) { transition-delay: 0.12s; }
+    svg { overflow: visible; }
+    &:hover rect, &:focus-visible rect { scale: 0.82; }
+    &:hover rect:nth-child(1), &:focus-visible rect:nth-child(1) { translate: -2px -2px; }
+    &:hover rect:nth-child(2), &:focus-visible rect:nth-child(2) { translate: 2px -2px; }
+    &:hover rect:nth-child(3), &:focus-visible rect:nth-child(3) { translate: -2px 2px; }
+    &:hover rect:nth-child(4), &:focus-visible rect:nth-child(4) { translate: 2px 2px; }
+  }
 }
 
 .blurb { max-width: 22ch; margin-bottom: 22px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }

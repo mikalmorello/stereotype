@@ -76,7 +76,15 @@ export default function Profile() {
         <div className="ambient" aria-hidden="true"><span /><span /></div>
         <Pattern name={profile.pattern} />
         <nav>
-          <Link to={list} state={{ from: slug }} viewTransition>{list === '/' ? 'Back to the wall' : 'Back to keepers'}</Link>
+          <Link className="back" to={list} state={{ from: slug }} viewTransition>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <rect x="1" y="1" width="7" height="7" rx="2" />
+              <rect x="10" y="1" width="7" height="7" rx="2" />
+              <rect x="1" y="10" width="7" height="7" rx="2" />
+              <rect x="10" y="10" width="7" height="7" rx="2" />
+            </svg>
+            {list === '/' ? 'Back to the wall' : 'Back to keepers'}
+          </Link>
           <Link to={`/p/${getNeighbor(slug, -1).slug}`} state={{ list }} viewTransition aria-label="Previous person">←</Link>
           <Link to={`/p/${getNeighbor(slug, 1).slug}`} state={{ list }} viewTransition aria-label="Next person">→</Link>
         </nav>
