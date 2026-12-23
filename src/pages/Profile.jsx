@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
-import { imageUrl } from '../lib/images/index.js'
+import { pictureOf, useDrawn } from '../lib/look.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
+import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -10,6 +11,7 @@ export default function Profile() {
   const { slug } = useParams()
   const navigate = useNavigate()
   const profile = getProfile(slug)
+  const drawn = useDrawn()
   const saved = useFavorites().includes(slug)
   // Where "back" goes: the wall, or their keepers if that is where they came from.
   const list = useLocation().state?.list ?? '/'
@@ -36,9 +38,8 @@ export default function Profile() {
 
   if (!profile) return <NotFound />
 
-  const photo = imageUrl(profile.photo, { width: 900 })
   const likes = getLikes(slug)
-  const [first, second = first] = profile.colors
+  const [first, second = first] = pictureOf(profile, drawn).colors
   // Swapping the two colors on each new song makes the change visible.
   const swap = now.slug === slug && now.track % 2 === 1
 
@@ -49,7 +50,15 @@ export default function Profile() {
     >
       <div className={saved ? 'portrait saved' : 'portrait'}>
         <Pattern name={profile.pattern} />
-        <img key={slug} src={photo} alt={profile.alt} />
+        <Face key={slug} profile={profile} width={1200} />
+        {profile.role === 'test' && (
+          <span className="test-tag" title="Not a real member. The bio and music are made up.">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9" />
+            </svg>
+            Test profile
+          </span>
+        )}
         {/* Keeping someone happens on their picture, and floods it with color. */}
         <button key={`k-${slug}`} className="keep" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
@@ -77,7 +86,7 @@ export default function Profile() {
               {likes.map((p) => (
                 <li key={p.slug}>
                   <Link to={`/p/${p.slug}`} state={{ list }} viewTransition>
-                    <img src={imageUrl(p.photo, { width: 200 })} alt={p.alt} loading="lazy" />
+                    <Face profile={p} width={300} loading="lazy" />
                   </Link>
                 </li>
               ))}

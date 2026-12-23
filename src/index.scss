@@ -65,7 +65,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-decoration: none;
 }
 
-.masthead .pill { margin-left: auto; align-self: center; }
+.pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.masthead p { margin-right: auto; }
+@media (max-width: 560px) { .masthead p { flex-basis: 100%; } }
+.masthead .pill { align-self: center; }
+
+.test-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.92);
+  color: #2a0d1a;
+  font-size: 14px;
+
+  path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
 
 .keep {
   position: absolute;
@@ -313,6 +332,8 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 @media (max-width: 640px) {
   .profile { display: block; }
   .portrait img { height: 46vh; }
+  // Centered, so the crop never takes the top of a photographed face.
+  .portrait img:not([src$='.svg']) { object-position: center; }
   .player ol { max-height: none; }
 }
 

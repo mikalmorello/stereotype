@@ -1,14 +1,16 @@
 import { useState } from 'react'
+import Face from './Face.jsx'
 import SpotifyPlayer from './SpotifyPlayer.jsx'
 
-export default function Player({ profile, cover, onPlayback }) {
+export default function Player({ profile, onPlayback }) {
   const id = profile.playlist?.match(/playlist\/([A-Za-z0-9]+)/)?.[1]
   if (id) return <SpotifyPlayer id={id} onPlayback={onPlayback} />
-  return <SamplePlayer sample={profile.sample} cover={cover} onPlayback={onPlayback} />
+  return <SamplePlayer profile={profile} onPlayback={onPlayback} />
 }
 
 // Silent stand-in for sample profiles, which have no real playlist.
-function SamplePlayer({ sample, cover, onPlayback }) {
+function SamplePlayer({ profile, onPlayback }) {
+  const { sample } = profile
   const [track, setTrack] = useState(0)
   const [playing, setPlaying] = useState(false)
 
@@ -21,7 +23,7 @@ function SamplePlayer({ sample, cover, onPlayback }) {
   return (
     <div className="player">
       <div className="player-top">
-        <img className="cover" src={cover} alt="" />
+        <Face className="cover" profile={profile} width={300} alt="" />
         <div>
           <b>{sample.title}</b>
           <span>{sample.tracks.length} songs</span>
