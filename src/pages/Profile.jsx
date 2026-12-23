@@ -4,6 +4,7 @@ import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { imageUrl } from '../lib/images/index.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
 import Pattern from '../components/Pattern.jsx'
+import { wallpaperStyle } from '../lib/wallpapers.js'
 import NotFound from './NotFound.jsx'
 
 export default function Profile() {
@@ -47,7 +48,7 @@ export default function Profile() {
       className={playing ? 'profile playing' : 'profile'}
       style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
     >
-      <div className={saved ? 'portrait saved' : 'portrait'}>
+      <div className={saved ? 'portrait saved' : 'portrait'} style={wallpaperStyle(profile)}>
         <Pattern name={profile.pattern} />
         <img key={slug} src={photo} alt={profile.alt} />
         {/* Keeping someone happens on their picture, and floods it with color. */}
@@ -76,7 +77,7 @@ export default function Profile() {
             <ul>
               {likes.map((p) => (
                 <li key={p.slug}>
-                  <Link to={`/p/${p.slug}`} state={{ list }} viewTransition>
+                  <Link to={`/p/${p.slug}`} state={{ list }} viewTransition style={wallpaperStyle(p)}>
                     <img src={imageUrl(p.photo, { width: 200 })} alt={p.alt} loading="lazy" />
                   </Link>
                 </li>

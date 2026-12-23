@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { imageUrl } from '../lib/images/index.js'
+import { wallpaperStyle } from '../lib/wallpapers.js'
 import Player from './Player.jsx'
 
 // Holds one player. On its profile it sits over the page's slot; elsewhere it shrinks
@@ -49,7 +50,7 @@ export default function Dock({ profile, mode, pathname, onPlayback, onClose }) {
     <aside ref={ref} className={`dock ${mode}`} aria-label="Player">
       <div className="dock-bar">
         <Link to={`/p/${slug}`} viewTransition>
-          <img src={photo} alt="" />
+          <img src={photo} alt="" style={wallpaperStyle(profile)} />
           <span>{profile.blurb ?? 'Now playing'}</span>
         </Link>
         <button onClick={onClose} aria-label="Close player">×</button>
