@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'rea
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { pictureOf, useDrawn } from '../lib/look.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
-import Face from '../components/Face.jsx'
+import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -35,6 +35,11 @@ export default function Profile() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [slug, profile, navigate, list])
+
+  useEffect(() => {
+    if (!profile || drawn) return
+    for (const step of [-1, 1]) preloadFace(getNeighbor(slug, step), 1200)
+  }, [slug, profile, drawn])
 
   if (!profile) return <NotFound />
 
