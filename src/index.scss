@@ -218,6 +218,67 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 .cover { width: 76px; height: 76px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: #f9c9d3; }
 .play { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #ffe9ee; color: #2a0d1a; }
 
+// The player: over its slot on a profile, a small card in the corner elsewhere.
+.dock.inline { position: absolute; z-index: 2; }
+.dock.inline .dock-bar { display: none; }
+.dock.mini {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  bottom: 12px;
+  width: min(320px, calc(100vw - 24px));
+  overflow: hidden;
+  border-radius: 14px;
+  background: #2a0d1a;
+  color: #ffe9ee;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.35);
+
+  .embed { min-height: 0; }
+  iframe { height: 80px; }
+  .player { border-radius: 0; }
+  .player ol, .cover { display: none; }
+  .player-top { padding: 8px 12px; }
+  .play { width: 44px; height: 44px; }
+}
+.dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+
+  a { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 40px; text-decoration: none; }
+  img { width: 36px; height: 40px; flex: none; border-radius: 6px; object-fit: cover; object-position: bottom; background: #f9c9d3; }
+  span { overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+  button { width: 40px; height: 40px; flex: none; font-size: 24px; line-height: 1; }
+}
+.with-mini .grid, .with-mini .info { padding-bottom: 200px; }
+
+// While music plays the wall breathes, a slow ripple from face to face.
+.wall .masthead { position: relative; isolation: isolate; }
+.masthead > .pattern { z-index: -1; }
+.playing .masthead > .pattern { opacity: 0.22; }
+.wall.playing .grid img { transform-origin: bottom; animation: breathe 2.6s ease-in-out var(--beat) infinite; }
+.grid a { position: relative; }
+.eq {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 31px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #2a0d1a;
+
+  i { width: 4px; height: 100%; background: #ffe9ee; transform-origin: bottom; animation: bounce 0.9s ease-in-out infinite alternate; }
+  i:nth-child(2) { animation-delay: -0.5s; }
+  i:nth-child(3) { animation-delay: -0.2s; }
+}
+@keyframes breathe { 50% { scale: 1.045; } }
+@keyframes bounce { from { transform: scaleY(0.25); } }
+
 // Keep the face in view while the info column scrolls.
 @media (min-width: 641px) {
   .portrait { position: sticky; top: 0; align-self: start; height: 100vh; }
@@ -252,7 +313,7 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 // The details arrive one after another, just behind the face.
 .info > :not(nav, .ambient, .pattern) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
 .info > .save { animation-delay: 0.27s; }
-.info > .save ~ div { animation-delay: 0.34s; }
+.dock.inline { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.34s both; }
 .info > .likes { animation-delay: 0.42s; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }

@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useLayoutEffect } from 'react'
+import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
 import { imageUrl } from '../lib/images/index.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
-import Player from '../components/Player.jsx'
 import Pattern from '../components/Pattern.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -15,10 +14,9 @@ export default function Profile() {
   // Where "back" goes: the wall, or the saved list if that is where they came from.
   const list = useLocation().state?.list ?? '/'
 
-  // What is playing drives the background. Tied to a slug so it resets between people.
-  const [playback, setPlayback] = useState({ slug: null, playing: false, track: 0 })
-  const onPlayback = useCallback((playing, track) => setPlayback({ slug, playing, track }), [slug])
-  const playing = playback.slug === slug && playback.playing
+  // What is playing drives the background, only on that person's page.
+  const now = useOutletContext()
+  const playing = now.slug === slug && now.playing
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
@@ -42,7 +40,7 @@ export default function Profile() {
   const likes = getLikes(slug)
   const [first, second = first] = profile.colors
   // Swapping the two colors on each new song makes the change visible.
-  const swap = playback.slug === slug && playback.track % 2 === 1
+  const swap = now.slug === slug && now.track % 2 === 1
 
   return (
     <main
@@ -66,9 +64,8 @@ export default function Profile() {
         <button key={`s-${slug}`} className="pill save" aria-pressed={saved} onClick={() => toggleFavorite(slug)}>
           {saved ? 'Saved' : 'Save'}
         </button>
-        <div key={`p-${slug}`}>
-          <Player profile={profile} cover={photo} onPlayback={onPlayback} />
-        </div>
+        {/* The player is drawn over this space by the layout, so it can outlive the page. */}
+        <div key={`p-${slug}`} className="player-slot" data-slot={slug} />
         {likes.length > 0 && (
           <section key={`l-${slug}`} className="likes">
             <h2>They like</h2>
