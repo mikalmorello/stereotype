@@ -8,7 +8,8 @@
     "build": "node scripts/validate-profiles.js && vite build",
     "preview": "vite preview",
     "handle": "node scripts/new-handle.js",
-    "cutouts": "node scripts/cut-out-people.js"
+    "cutouts": "node scripts/cut-out-people.js",
+    "test:rules": "npx -y firebase-tools@14 emulators:exec --only firestore --project demo-stereotype \"node scripts/test-rules.js\""
   },
   "dependencies": {
     "react": "^18.2.0",
