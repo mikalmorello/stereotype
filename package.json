@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/validate-profiles.js && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "handle": "node scripts/new-handle.js"
   },
   "dependencies": {
     "react": "^18.2.0",

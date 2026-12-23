@@ -1,6 +1,6 @@
 [
   {
-    "slug": "odette",
+    "slug": "nimbus-alpaca",
     "name": "Odette",
     "role": "test",
     "photo": "unsplash/photo-1631346543932-ce110c10dbec",
@@ -22,14 +22,14 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "imani",
-      "mei",
-      "noor"
+      "prairie-otter",
+      "domino-plover",
+      "puddle-crane"
     ],
     "playlist": "https://open.spotify.com/playlist/1JWeKy9CPWIc402R6NrDJJ"
   },
   {
-    "slug": "walt",
+    "slug": "parasol-bluebird",
     "name": "Walt",
     "role": "test",
     "photo": "unsplash/photo-1770058428159-50cca6566c19",
@@ -51,9 +51,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "bram",
-      "ansel",
-      "adaeze"
+      "balloon-pelican",
+      "kite-turtle",
+      "marble-gazelle"
     ],
     "sample": {
       "title": "Route 71, After Dark",
@@ -102,7 +102,7 @@
     }
   },
   {
-    "slug": "junie",
+    "slug": "clover-badger",
     "name": "Junie",
     "role": "test",
     "photo": "unsplash/photo-1673417785716-1fa1f932066d",
@@ -124,9 +124,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "bram",
-      "dez",
-      "freya"
+      "balloon-pelican",
+      "drizzle-marmot",
+      "bonfire-koala"
     ],
     "sample": {
       "title": "Objection, Banjo",
@@ -175,7 +175,7 @@
     }
   },
   {
-    "slug": "dez",
+    "slug": "drizzle-marmot",
     "name": "Dez",
     "role": "test",
     "photo": "unsplash/photo-1607031542107-f6f46b5d54e9",
@@ -197,9 +197,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "junie",
-      "rafa",
-      "ines"
+      "clover-badger",
+      "harbor-tern",
+      "origami-puffin"
     ],
     "sample": {
       "title": "Soft Hands",
@@ -248,7 +248,7 @@
     }
   },
   {
-    "slug": "pilar",
+    "slug": "sundial-quail",
     "name": "Pilar",
     "role": "test",
     "photo": "unsplash/photo-1750390200217-628bdc2d7651",
@@ -270,9 +270,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "sunniva",
-      "imani",
-      "priya"
+      "teapot-nuthatch",
+      "prairie-otter",
+      "thimble-chickadee"
     ],
     "sample": {
       "title": "Balance de Perreo",
@@ -321,7 +321,7 @@
     }
   },
   {
-    "slug": "ansel",
+    "slug": "kite-turtle",
     "name": "Ansel",
     "role": "test",
     "photo": "unsplash/photo-1723888860134-82909f0b6fc4",
@@ -343,9 +343,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "mei",
-      "walt",
-      "zola"
+      "domino-plover",
+      "parasol-bluebird",
+      "satellite-firefly"
     ],
     "sample": {
       "title": "Safety Pins and Sopranos",
@@ -394,7 +394,7 @@
     }
   },
   {
-    "slug": "imani",
+    "slug": "prairie-otter",
     "name": "Imani",
     "role": "test",
     "photo": "unsplash/photo-1613099084406-4b9140fc780a",
@@ -416,9 +416,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "sunniva",
-      "pilar",
-      "rosa"
+      "teapot-nuthatch",
+      "sundial-quail",
+      "pebble-finch"
     ],
     "sample": {
       "title": "Off Shift",
@@ -467,7 +467,7 @@
     }
   },
   {
-    "slug": "bram",
+    "slug": "balloon-pelican",
     "name": "Bram",
     "role": "test",
     "photo": "unsplash/photo-1677543167033-af3c688aa4df",
@@ -489,9 +489,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "walt",
-      "junie",
-      "amara"
+      "parasol-bluebird",
+      "clover-badger",
+      "ticket-dolphin"
     ],
     "sample": {
       "title": "Wool and Feedback",
@@ -540,7 +540,7 @@
     }
   },
   {
-    "slug": "sunniva",
+    "slug": "teapot-nuthatch",
     "name": "Sunniva",
     "role": "test",
     "photo": "unsplash/photo-1612476929092-26a78fd1ea89",
@@ -562,9 +562,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "imani",
-      "pilar",
-      "sade"
+      "prairie-otter",
+      "sundial-quail",
+      "mosaic-sparrow"
     ],
     "sample": {
       "title": "Knit One, Bass Two",
@@ -613,7 +613,7 @@
     }
   },
   {
-    "slug": "kofi",
+    "slug": "puzzle-albatross",
     "name": "Kofi",
     "role": "test",
     "photo": "unsplash/photo-1776781205743-33b4c1106adc",
@@ -635,9 +635,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "junie",
-      "odette",
-      "greta"
+      "clover-badger",
+      "nimbus-alpaca",
+      "trolley-skylark"
     ],
     "sample": {
       "title": "Tie Loosened, Sails Up",
@@ -686,7 +686,7 @@
     }
   },
   {
-    "slug": "mei",
+    "slug": "domino-plover",
     "name": "Mei",
     "role": "test",
     "photo": "unsplash/photo-1588401116670-ef741728128b",
@@ -708,9 +708,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "ansel",
-      "odette",
-      "june"
+      "kite-turtle",
+      "nimbus-alpaca",
+      "velvet-sandpiper"
     ],
     "sample": {
       "title": "Encre et Sucre",
@@ -759,7 +759,7 @@
     }
   },
   {
-    "slug": "rafa",
+    "slug": "harbor-tern",
     "name": "Rafa",
     "role": "test",
     "photo": "unsplash/photo-1783715209382-5a3ba8ea9eae",
@@ -781,9 +781,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "dez",
-      "mei",
-      "hana"
+      "drizzle-marmot",
+      "domino-plover",
+      "canyon-lark"
     ],
     "sample": {
       "title": "Clean Sheet, Wet Eyes",
@@ -832,7 +832,7 @@
     }
   },
   {
-    "slug": "noor",
+    "slug": "puddle-crane",
     "name": "Noor",
     "role": "test",
     "photo": "unsplash/photo-1632426654221-c65bd3dabdd3",
@@ -854,9 +854,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "hugo",
-      "otto",
-      "milo"
+      "breeze-falcon",
+      "pocket-flamingo",
+      "maple-newt"
     ],
     "sample": {
       "title": "Sit, Stay, Dance",
@@ -905,7 +905,7 @@
     }
   },
   {
-    "slug": "hugo",
+    "slug": "breeze-falcon",
     "name": "Hugo",
     "role": "test",
     "photo": "unsplash/photo-1651097681122-152a251f9b81",
@@ -927,9 +927,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "adaeze",
-      "priya",
-      "greta"
+      "marble-gazelle",
+      "thimble-chickadee",
+      "trolley-skylark"
     ],
     "sample": {
       "title": "Slack Water",
@@ -978,7 +978,7 @@
     }
   },
   {
-    "slug": "adaeze",
+    "slug": "marble-gazelle",
     "name": "Adaeze",
     "role": "test",
     "photo": "unsplash/photo-1785273924960-b9fd82dc3991",
@@ -1000,9 +1000,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "teo",
-      "lars",
-      "omar"
+      "aurora-hummingbird",
+      "meadow-kingfisher",
+      "rocket-gecko"
     ],
     "sample": {
       "title": "Load Bearing",
@@ -1051,7 +1051,7 @@
     }
   },
   {
-    "slug": "teo",
+    "slug": "aurora-hummingbird",
     "name": "Teo",
     "role": "test",
     "photo": "unsplash/photo-1652197468543-8bdff2c1247e",
@@ -1073,9 +1073,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "freya",
-      "zola",
-      "june"
+      "bonfire-koala",
+      "satellite-firefly",
+      "velvet-sandpiper"
     ],
     "sample": {
       "title": "Number Two Guard",
@@ -1124,7 +1124,7 @@
     }
   },
   {
-    "slug": "freya",
+    "slug": "bonfire-koala",
     "name": "Freya",
     "role": "test",
     "photo": "unsplash/photo-1704660577560-db9a0147ea44",
@@ -1146,9 +1146,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "marcus",
-      "kenji",
-      "dario"
+      "lantern-owl",
+      "tulip-warbler",
+      "quartz-starfish"
     ],
     "sample": {
       "title": "Quiet Please",
@@ -1197,7 +1197,7 @@
     }
   },
   {
-    "slug": "marcus",
+    "slug": "lantern-owl",
     "name": "Marcus",
     "role": "test",
     "photo": "unsplash/photo-1629172015687-c446c28cb858",
@@ -1219,9 +1219,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "ines",
-      "rosa",
-      "hana"
+      "origami-puffin",
+      "pebble-finch",
+      "canyon-lark"
     ],
     "sample": {
       "title": "Carry the Echo",
@@ -1270,7 +1270,7 @@
     }
   },
   {
-    "slug": "ines",
+    "slug": "origami-puffin",
     "name": "Ines",
     "role": "test",
     "photo": "unsplash/photo-1772544797306-42ffcda5c63b",
@@ -1292,9 +1292,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "otto",
-      "eli",
-      "bea"
+      "pocket-flamingo",
+      "cedar-seahorse",
+      "compass-goldfinch"
     ],
     "sample": {
       "title": "Open Wide",
@@ -1343,7 +1343,7 @@
     }
   },
   {
-    "slug": "otto",
+    "slug": "pocket-flamingo",
     "name": "Otto",
     "role": "test",
     "photo": "unsplash/photo-1608649672403-3609a75eae18",
@@ -1365,9 +1365,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "priya",
-      "amara",
-      "silas"
+      "thimble-chickadee",
+      "ticket-dolphin",
+      "quill-ladybug"
     ],
     "sample": {
       "title": "Order in the Reef",
@@ -1416,7 +1416,7 @@
     }
   },
   {
-    "slug": "priya",
+    "slug": "thimble-chickadee",
     "name": "Priya",
     "role": "test",
     "photo": "unsplash/photo-1755519024779-ff6e5016db0b",
@@ -1438,9 +1438,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "lars",
-      "viktor",
-      "nia"
+      "meadow-kingfisher",
+      "acorn-chipmunk",
+      "comet-swan"
     ],
     "sample": {
       "title": "Outliers",
@@ -1489,7 +1489,7 @@
     }
   },
   {
-    "slug": "lars",
+    "slug": "meadow-kingfisher",
     "name": "Lars",
     "role": "test",
     "photo": "unsplash/photo-1531891437562-4301cf35b7e4",
@@ -1511,9 +1511,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "zola",
-      "sade",
-      "pax"
+      "satellite-firefly",
+      "mosaic-sparrow",
+      "cricket-ocelot"
     ],
     "sample": {
       "title": "Net Loss",
@@ -1562,7 +1562,7 @@
     }
   },
   {
-    "slug": "zola",
+    "slug": "satellite-firefly",
     "name": "Zola",
     "role": "test",
     "photo": "unsplash/photo-1731021334973-86c34d58ab8d",
@@ -1584,9 +1584,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "kenji",
-      "milo",
-      "lou"
+      "tulip-warbler",
+      "maple-newt",
+      "paper-robin"
     ],
     "sample": {
       "title": "Cut Stems",
@@ -1635,7 +1635,7 @@
     }
   },
   {
-    "slug": "kenji",
+    "slug": "tulip-warbler",
     "name": "Kenji",
     "role": "test",
     "photo": "unsplash/photo-1791304690748-fd47fce54f9d",
@@ -1657,9 +1657,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "rosa",
-      "greta",
-      "odette"
+      "pebble-finch",
+      "trolley-skylark",
+      "nimbus-alpaca"
     ],
     "sample": {
       "title": "Upstrokes",
@@ -1708,7 +1708,7 @@
     }
   },
   {
-    "slug": "rosa",
+    "slug": "pebble-finch",
     "name": "Rosa",
     "role": "test",
     "photo": "unsplash/photo-1784160053632-6eddd51bda26",
@@ -1730,9 +1730,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "eli",
-      "omar",
-      "walt"
+      "cedar-seahorse",
+      "rocket-gecko",
+      "parasol-bluebird"
     ],
     "sample": {
       "title": "Sunday Stove",
@@ -1781,7 +1781,7 @@
     }
   },
   {
-    "slug": "eli",
+    "slug": "cedar-seahorse",
     "name": "Eli",
     "role": "test",
     "photo": "unsplash/photo-1625125471276-ba204f0d2870",
@@ -1803,9 +1803,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "amara",
-      "june",
-      "junie"
+      "ticket-dolphin",
+      "velvet-sandpiper",
+      "clover-badger"
     ],
     "sample": {
       "title": "Against the Grain",
@@ -1854,7 +1854,7 @@
     }
   },
   {
-    "slug": "amara",
+    "slug": "ticket-dolphin",
     "name": "Amara",
     "role": "test",
     "photo": "unsplash/photo-1658497730270-b5f4fef00ae1",
@@ -1876,9 +1876,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "viktor",
-      "dario",
-      "dez"
+      "acorn-chipmunk",
+      "quartz-starfish",
+      "drizzle-marmot"
     ],
     "sample": {
       "title": "Tailwind",
@@ -1927,7 +1927,7 @@
     }
   },
   {
-    "slug": "viktor",
+    "slug": "acorn-chipmunk",
     "name": "Viktor",
     "role": "test",
     "photo": "unsplash/photo-1576110598658-096ae24cdb97",
@@ -1949,9 +1949,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "sade",
-      "hana",
-      "pilar"
+      "mosaic-sparrow",
+      "canyon-lark",
+      "sundial-quail"
     ],
     "sample": {
       "title": "Long Endgame",
@@ -2000,7 +2000,7 @@
     }
   },
   {
-    "slug": "sade",
+    "slug": "mosaic-sparrow",
     "name": "Sade",
     "role": "test",
     "photo": "unsplash/photo-1531727991582-cfd25ce79613",
@@ -2022,9 +2022,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "milo",
-      "bea",
-      "ansel"
+      "maple-newt",
+      "compass-goldfinch",
+      "kite-turtle"
     ],
     "sample": {
       "title": "Glaze Fire",
@@ -2073,7 +2073,7 @@
     }
   },
   {
-    "slug": "milo",
+    "slug": "maple-newt",
     "name": "Milo",
     "role": "test",
     "photo": "unsplash/photo-1731141549074-89edfb18a25e",
@@ -2095,9 +2095,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "greta",
-      "silas",
-      "imani"
+      "trolley-skylark",
+      "quill-ladybug",
+      "prairie-otter"
     ],
     "sample": {
       "title": "Sugar Crash",
@@ -2146,7 +2146,7 @@
     }
   },
   {
-    "slug": "greta",
+    "slug": "trolley-skylark",
     "name": "Greta",
     "role": "test",
     "photo": "unsplash/photo-1567184202513-98fedceb6232",
@@ -2168,9 +2168,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "omar",
-      "nia",
-      "bram"
+      "rocket-gecko",
+      "comet-swan",
+      "balloon-pelican"
     ],
     "sample": {
       "title": "Hive Motor",
@@ -2219,7 +2219,7 @@
     }
   },
   {
-    "slug": "omar",
+    "slug": "rocket-gecko",
     "name": "Omar",
     "role": "test",
     "photo": "unsplash/photo-1544723795-3fb6469f5b39",
@@ -2241,9 +2241,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "june",
-      "pax",
-      "sunniva"
+      "velvet-sandpiper",
+      "cricket-ocelot",
+      "teapot-nuthatch"
     ],
     "sample": {
       "title": "Green Lights",
@@ -2292,7 +2292,7 @@
     }
   },
   {
-    "slug": "june",
+    "slug": "velvet-sandpiper",
     "name": "June",
     "role": "test",
     "photo": "unsplash/photo-1618327887512-af4399ccab36",
@@ -2314,9 +2314,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "dario",
-      "lou",
-      "kofi"
+      "quartz-starfish",
+      "paper-robin",
+      "puzzle-albatross"
     ],
     "sample": {
       "title": "Table Nine",
@@ -2365,7 +2365,7 @@
     }
   },
   {
-    "slug": "dario",
+    "slug": "quartz-starfish",
     "name": "Dario",
     "role": "test",
     "photo": "unsplash/photo-1758335068076-7564a9ada09f",
@@ -2387,9 +2387,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "hana",
-      "odette",
-      "mei"
+      "canyon-lark",
+      "nimbus-alpaca",
+      "domino-plover"
     ],
     "sample": {
       "title": "Mise en Place",
@@ -2438,7 +2438,7 @@
     }
   },
   {
-    "slug": "hana",
+    "slug": "canyon-lark",
     "name": "Hana",
     "role": "test",
     "photo": "unsplash/photo-1648213037568-2c9c6d267e25",
@@ -2460,9 +2460,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "bea",
-      "walt",
-      "rafa"
+      "compass-goldfinch",
+      "parasol-bluebird",
+      "harbor-tern"
     ],
     "sample": {
       "title": "Night Shift Neon",
@@ -2511,7 +2511,7 @@
     }
   },
   {
-    "slug": "bea",
+    "slug": "compass-goldfinch",
     "name": "Bea",
     "role": "test",
     "photo": "unsplash/photo-1589108447715-19b681f5c4a0",
@@ -2533,9 +2533,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "silas",
-      "junie",
-      "noor"
+      "quill-ladybug",
+      "clover-badger",
+      "puddle-crane"
     ],
     "sample": {
       "title": "Curb Songs",
@@ -2584,7 +2584,7 @@
     }
   },
   {
-    "slug": "silas",
+    "slug": "quill-ladybug",
     "name": "Silas",
     "role": "test",
     "photo": "unsplash/photo-1635567818469-e28cdf45c1f5",
@@ -2606,9 +2606,9 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "nia",
-      "dez",
-      "hugo"
+      "comet-swan",
+      "drizzle-marmot",
+      "breeze-falcon"
     ],
     "sample": {
       "title": "Old Growth",
@@ -2657,7 +2657,7 @@
     }
   },
   {
-    "slug": "nia",
+    "slug": "comet-swan",
     "name": "Nia",
     "role": "test",
     "photo": "unsplash/photo-1709810529099-0ce6102692df",
@@ -2679,9 +2679,9 @@
     "pattern": "ripples",
     "published": true,
     "likes": [
-      "pax",
-      "pilar",
-      "adaeze"
+      "cricket-ocelot",
+      "sundial-quail",
+      "marble-gazelle"
     ],
     "sample": {
       "title": "Recess Breaks",
@@ -2730,7 +2730,7 @@
     }
   },
   {
-    "slug": "pax",
+    "slug": "cricket-ocelot",
     "name": "Pax",
     "role": "test",
     "photo": "unsplash/photo-1588948138600-bc75fd417834",
@@ -2752,9 +2752,9 @@
     "pattern": "zigzag",
     "published": true,
     "likes": [
-      "lou",
-      "ansel",
-      "teo"
+      "paper-robin",
+      "kite-turtle",
+      "aurora-hummingbird"
     ],
     "sample": {
       "title": "Pipe Organ",
@@ -2803,7 +2803,7 @@
     }
   },
   {
-    "slug": "lou",
+    "slug": "paper-robin",
     "name": "Lou",
     "role": "test",
     "photo": "unsplash/photo-1763849052819-1181eb8c5b35",
@@ -2825,9 +2825,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "odette",
-      "imani",
-      "freya"
+      "nimbus-alpaca",
+      "prairie-otter",
+      "bonfire-koala"
     ],
     "sample": {
       "title": "Second Delivery",
@@ -2876,7 +2876,7 @@
     }
   },
   {
-    "slug": "clementine",
+    "slug": "anchor-jackrabbit",
     "name": "Clementine",
     "role": "test",
     "photo": "samples/clementine.jpg",
@@ -2888,10 +2888,10 @@
     "pattern": "waves",
     "published": true,
     "likes": [
-      "juniper",
-      "odette",
-      "mei",
-      "junie"
+      "orbit-bumblebee",
+      "nimbus-alpaca",
+      "domino-plover",
+      "clover-badger"
     ],
     "sample": {
       "title": "Looking Up",
@@ -2940,7 +2940,7 @@
     }
   },
   {
-    "slug": "juniper",
+    "slug": "orbit-bumblebee",
     "name": "Juniper",
     "role": "test",
     "photo": "samples/juniper-lavender.jpg",
@@ -2952,9 +2952,9 @@
     "pattern": "dots",
     "published": true,
     "likes": [
-      "clementine",
-      "noor",
-      "dez"
+      "anchor-jackrabbit",
+      "puddle-crane",
+      "drizzle-marmot"
     ],
     "sample": {
       "title": "Chin Up",
