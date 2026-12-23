@@ -13,7 +13,7 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 | Readable links (`lantern-otter`) | Done | `npm run handle` makes one. Letting people reroll needs accounts |
 | Firebase project and empty database | Done | `stereotype-c5a73`, free plan, locked |
 | Move profiles into Firebase | Started | `openspec/changes/add-database`: test and publish rules, load data, read from it |
-| Remove photo backgrounds | Started | `openspec/changes/add-photo-cutouts`: free script works; run it on the 40 photos |
+| Remove photo backgrounds | Ready to run | On the Mac: `npm run cutouts`. Same tool as the first two portraits. Backdrop choice is open, see `openspec/changes/add-photo-cutouts` |
 | Host photos on Cloudinary | Waiting on owner | Log in to Cloudinary in Chrome. Upload after the cutouts |
 | Two Spotify playlists | Created, not linked | Needs songs, and which playlist goes with Clementine and which with Juniper |
 | Country outline on profiles | Idea | `openspec/changes/add-country-outline`: has open questions |
@@ -25,3 +25,4 @@ Updated 2026-12-23. This carries context between sessions: read it first, update
 - Browser work happens in the owner's own Chrome, not the Claude app's browser.
 - Website work happens in this code project, not in a general chat.
 - Keep the drawn faces.
+- Keep using the existing tools and methods unless there is a specific reason to change.
