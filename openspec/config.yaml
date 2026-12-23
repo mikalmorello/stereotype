@@ -19,3 +19,6 @@ context: |
   from person to person. Could start before accounts as a curated `likes` list
   of slugs on each profile.
   Idea (2026-12-23): a short video loop per person, about 4-5 seconds.
+  Future task (2026-12-23): check each photo as it is uploaded and reject, with
+  a clear message, any that miss the criteria, starting with the top of the
+  head being fully in frame.
