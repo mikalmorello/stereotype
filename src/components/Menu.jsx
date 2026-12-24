@@ -46,9 +46,9 @@ export default function Menu() {
                     viewTransition
                     aria-current={current ? 'page' : undefined}
                     onClick={() => (current ? close() : isHeading && setPicked(to))}
-                    style={{ viewTransitionName: picked === to ? 'heading' : undefined }}
                   >
-                    {label}
+                    {/* The word alone travels, without the link's padding. */}
+                    <span style={{ viewTransitionName: picked === to ? 'heading' : undefined }}>{label}</span>
                   </Link>
                 </li>
               )

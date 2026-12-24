@@ -12,6 +12,7 @@
   --quick: 0.15s;
   --standard: 0.3s;
   --slow: 0.6s;
+  --heading-size: clamp(28px, 6vw, 48px);
   font: 500 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
 }
 
@@ -240,7 +241,10 @@ img.arriving { opacity: 0; }
   @for $i from 2 through 6 { li:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.04}s; } }
   > .pill { align-self: flex-end; }
   nav { margin-block: auto; }
-  a { display: inline-block; padding-block: 6px; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+  a { display: inline-block; padding-block: 6px; font-weight: 700; }
+  // Set exactly like the page heading it turns into, so the word only moves: no resize, no jump.
+  a { font-size: var(--heading-size); line-height: 1.1; letter-spacing: -0.025em; }
+  a span { display: inline-block; text-decoration: inherit; }
   // The underline fades in rather than appearing at once.
   a { text-decoration: underline 3px transparent; text-underline-offset: 6px; transition: text-decoration-color var(--standard); }
   a:hover, a:focus-visible, a[aria-current] { text-decoration-color: currentColor; }
@@ -250,7 +254,7 @@ img.arriving { opacity: 0; }
   max-width: 68ch;
   padding-block: 24px 40px;
 
-  h1 { width: fit-content; margin-bottom: 20px; view-transition-name: heading; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
+  h1 { width: fit-content; margin-bottom: 20px; view-transition-name: heading; font-size: var(--heading-size); line-height: 1.1; letter-spacing: -0.025em; }
   h2 { margin: 32px 0 8px; font-size: 20px; }
   p + p { margin-top: 12px; }
   .points { margin-block: 8px 12px; padding-left: 20px; list-style: disc; }
