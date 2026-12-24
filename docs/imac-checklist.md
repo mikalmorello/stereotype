@@ -3,16 +3,16 @@
 Things that need the owner's Mac or accounts. Ask Claude to go through it with you; tick each one off as it is confirmed.
 
 ## Now
-- [ ] Get the latest code: `git pull`
-- [ ] Publish the corrected photo descriptions: `node scripts/push-profiles.js` (Google sign-in)
+- [x] Get the latest code: `git pull`
+- [x] Publish the corrected photo descriptions: `node scripts/push-profiles.js` (Google sign-in)
 
 ## Lock down the database (Firebase)
 Do these in order. Why, and the limits: `docs/plans.md`.
-- [ ] Test the new rules: `npm run test:rules`. All must pass; they could not be run in the cloud
-- [ ] Sign in: `npx firebase-tools@14 login`
-- [ ] Publish the rules: `npx firebase-tools@14 deploy --only firestore:rules --project stereotype-c5a73`
-- [ ] Open the live site and check that everyone still loads
-- [ ] In the Firebase console, confirm the plan still says Spark (free, no card)
+- [x] Test the new rules: `npm run test:rules`. All must pass; they could not be run in the cloud
+- [x] Sign in: `npx firebase-tools@14 login`
+- [x] Publish the rules: `npx firebase-tools@14 deploy --only firestore:rules --project stereotype-c5a73`
+- [x] Open the live site and check that everyone still loads
+- [x] In the Firebase console, confirm the plan still says Spark (free, no card)
 
 ## Google sign-in (Firebase console, project `stereotype-c5a73`)
 - [ ] Security > Authentication > Sign-in method: turn on Google, and save
