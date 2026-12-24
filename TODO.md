@@ -29,6 +29,9 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 - [ ] Contact link: send a test message and see that the email arrives
 - [ ] Phone layouts and swipe on a real phone
 
+## Standing checks
+- [ ] Every so often, look for console errors and warnings on the live site and fix them without needing the owner. To set up once Claude can work without the owner's help
+
 ## Ideas (suggested, not yet chosen)
 - [ ] Handwritten liner notes on each playlist
 - [ ] A "why this song" line per track
