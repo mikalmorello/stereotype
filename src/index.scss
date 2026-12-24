@@ -272,7 +272,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
 footer > a { display: inline-grid; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 footer > a:hover { color: var(--ink); }
 .donate { display: flex; flex-wrap: wrap; justify-content: center; flex-basis: 100%; align-items: center; gap: 8px 14px; margin-bottom: 8px; color: var(--ink); }
-footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
+footer { padding-block: 16px max(4px, env(safe-area-inset-bottom)); color: var(--soft); font-size: 14px; }
 footer button { min-height: 44px; padding: 0 4px; margin-left: -4px; text-decoration: underline; text-underline-offset: 3px; }
 footer button:hover { color: var(--ink); }
 
