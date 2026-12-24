@@ -38,6 +38,7 @@ The list is in `docs/imac-checklist.md`.
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided
+- Browsing never needs sign-in. Signing in is only for an account, so saved things persist.
 - Spotify's embedded player may play only 30-second previews, even signed in (seen on the owner's iPad). No log-in banner. Phasing Spotify out later is likely.
 - Accounts use Google sign-in, not Spotify: Spotify allows five people without a registered business.
 - Funded by donations only, no ads.
