@@ -464,14 +464,16 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   // A photograph fills the whole panel; drawn faces and cutouts stand on the backdrop.
   .portrait img:not([src$='.svg'], .cutout) { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
-// The whole cutout at every size, so no head or ear is ever cropped.
-.portrait img.cutout { object-fit: contain; }
+// A cutout always spans the panel, so its flat sides never float inside the box.
+// Where the panel is too short, the crop comes off the bottom, never the head.
+.portrait img.cutout { height: auto; aspect-ratio: 5 / 6; max-height: 96vh; object-fit: cover; object-position: top; }
 
 @media (max-width: 640px), (max-width: 1000px) and (orientation: portrait) {
   .profile { display: block; }
   .portrait img { height: 46vh; }
   // Centered, so the crop never takes the top of a photographed face.
   .portrait img:not([src$='.svg'], .cutout) { object-position: center; }
+  .portrait img.cutout { height: auto; max-height: 70vh; }
   // Just the heart, in the upper corner, so it stays off the picture.
   .keep {
     top: 12px;

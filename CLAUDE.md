@@ -8,6 +8,7 @@ OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: 
 - Ship through pull requests that pass the build check; tiny fixes like typos can go straight to main.
 - Until the site is in production with real user data: commit, push and merge without asking, once the build check passes. After that, ask first.
 - Publish a person only if their whole head, hair and hat included, is in the frame.
+- A portrait must reach both sides of its box at phone, tablet and wide sizes, with no flat photo edge floating inside it.
 - Keep explanations short.
 - Anything that costs money, or could create a bill, needs the owner's explicit approval first. This overrides merging without asking.
 - Stay on free plans with no card on file, so a limit stops the service and never bills. Do not upgrade Firebase to Blaze or turn on Cloud Storage (it requires Blaze). Photos go to Cloudinary.
