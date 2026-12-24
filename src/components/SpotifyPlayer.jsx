@@ -57,5 +57,13 @@ export default function SpotifyPlayer({ id, backdrop, onPlayback }) {
     )
   }
   // The person's color holds the space until Spotify fills it.
-  return <div className="embed waiting" style={backdropStyle(backdrop)} ref={host} />
+  return (
+    <>
+      <div className="embed waiting" style={backdropStyle(backdrop)} ref={host} />
+      {/* The site cannot tell whether someone is signed in to Spotify, so it always says. */}
+      <p className="spotify-note">
+        Only hearing previews? <a href="https://accounts.spotify.com/login" target="_blank" rel="noreferrer">Log in to Spotify</a> for full songs.
+      </p>
+    </>
+  )
 }

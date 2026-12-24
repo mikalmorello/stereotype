@@ -227,6 +227,9 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 
 .embed { min-height: 480px; }
 .embed iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
+.spotify-note { margin-top: 10px; color: var(--soft); font-size: 14px; }
+.spotify-note a { color: var(--ink); }
+.dock.mini .spotify-note { display: none; }
 
 // Slow color drift from the person's photo. Brighter while music plays.
 .ambient {
