@@ -3011,6 +3011,10 @@
     ],
     "pattern": "bones",
     "published": true,
+    "likes": [
+      "anchor-jackrabbit",
+      "orbit-bumblebee"
+    ],
     "playlist": "https://open.spotify.com/playlist/5PpQHMCd77dkln2K3bTroX"
   }
 ]
