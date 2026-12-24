@@ -22,6 +22,13 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 - [ ] Checks for inappropriate content
 - [ ] Phase two: own domain and hosting, private repo, Cloudflare, AI-drafted photo descriptions, leave beta
 
+## To check later
+- [ ] SoundCloud playback on real devices, signed out, including paid "Go" songs (30 seconds when embedded)
+- [ ] Hiding a profile when its playlist is made private or deleted (only a made-up link was tried)
+- [ ] One profile per sign-in, when accounts are built
+- [ ] Contact link: send a test message and see that the email arrives
+- [ ] Phone layouts and swipe on a real phone
+
 ## Ideas (suggested, not yet chosen)
 - [ ] Handwritten liner notes on each playlist
 - [ ] A "why this song" line per track
