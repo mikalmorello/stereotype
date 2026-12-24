@@ -29,11 +29,12 @@ The list is in `docs/imac-checklist.md`.
 | Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |
 | Beta switch | Done | `BETA` in `src/lib/site.js` |
 | Donations | Built, hidden | Needs an account and `DONATE_URL` |
-| Database rules that refuse unlimited lists | Done | 12 checks passed; published 2026-12-24. Spark plan confirmed |
+| Database rules that refuse unlimited lists | Done | 24 checks passed; published 2026-12-24. Spark plan confirmed |
 | Custom domain | Later | Ideas in `docs/domains.md` |
 | Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
 | Accounts, first slice | Live at `/account`, not linked; real sign-in not tried | `openspec/changes/add-accounts` |
+| Icon-only menu and saved buttons, wavy saved backdrop | Live | Owner to try on a phone |
 | Voice intro for a playlist (5 to 6 seconds) | Later, needs accounts | `openspec/changes/add-voice-intro` |
 | Phase out Spotify | Later | Its embed may play only previews. Test any replacement on real devices before building |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
