@@ -57,7 +57,7 @@ export default function Layout() {
   const mini = now.slug && now.slug !== viewed
 
   return (
-    <div className={mini ? 'with-mini' : undefined}>
+    <div className={mini ? 'shell with-mini' : 'shell'}>
       {mini && <SkipToPlayer slug={now.slug}>Go to what’s playing</SkipToPlayer>}
       <p className="sr-only" role="status">{spoken}</p>
       <Outlet context={now} />

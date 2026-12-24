@@ -5,6 +5,16 @@ import { backdrops, backdropStyle } from '../lib/backdrops.js'
 const names = Object.keys(backdrops)
 
 export default function Loading() {
+  if (/\/account\/?$/.test(window.location.pathname)) {
+    return (
+      <main className="loading" aria-busy="true">
+        <header className="band masthead">
+          <div className="brand"><h1>Stereotype</h1>{BETA && <span className="beta">Beta</span>}</div>
+          <span className="sr-only">Loading</span>
+        </header>
+      </main>
+    )
+  }
   return (
     <main className="loading" aria-busy="true">
       <header className="band masthead">

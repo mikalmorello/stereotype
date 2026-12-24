@@ -1,16 +1,22 @@
 import { useLayoutEffect } from 'react'
 import Brand from './Brand.jsx'
 import Menu from './Menu.jsx'
+import SavedLink from './SavedLink.jsx'
+import { useFavorites } from '../lib/favorites.js'
+import { listProfiles } from '../lib/profiles.js'
 import { useTitle } from '../lib/title.js'
 
 // The frame for pages that are mostly words.
 export default function Page({ title, children }) {
   useTitle(title)
+  const favorites = useFavorites()
+  const saved = listProfiles().filter((p) => favorites.includes(p.slug)).length
   useLayoutEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <main tabIndex={-1}>
       <header className="band masthead">
         <Brand />
+        <SavedLink n={saved} />
         <Menu />
       </header>
       <article className="band words">

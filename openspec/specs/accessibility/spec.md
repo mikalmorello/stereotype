@@ -6,12 +6,12 @@ The important parts of the site work for everyone.
 
 ## Requirements
 
-### Requirement: Animations can be turned off
-Every page SHALL offer a switch that turns all of the site's own animations off or on, remembered on that device. Until it is used, the device's reduced motion setting SHALL decide.
+### Requirement: Animations follow the device
+The site SHALL turn off its own animations when the visitor's device or browser asks for reduced motion, and SHALL NOT need a switch of its own.
 
-#### Scenario: Turning animations off
-- **WHEN** the visitor presses "Turn off animations"
-- **THEN** nothing on the site moves, on this and later visits, whatever the device setting is
+#### Scenario: Reduced motion
+- **WHEN** the device asks for reduced motion
+- **THEN** pages change at once and nothing moves
 
 ### Requirement: Page changes are announced
 Each page SHALL have its own title. When a page change removes the focused element, focus SHALL move to the new page; when focus is kept, the person now showing SHALL be described.

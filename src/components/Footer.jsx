@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { toggleMotion, useStillness } from '../lib/motion.js'
 import { DONATE_URL } from '../lib/site.js'
 import { dismissDonate, timeToAsk } from '../lib/visits.js'
 
 export default function Footer() {
-  const still = useStillness()
   const [, setDismissed] = useState(false)
 
   return (
@@ -19,7 +17,6 @@ export default function Footer() {
       )}
       <Link to="/about" viewTransition>About</Link>
       <Link to="/rights" viewTransition>Usage rights and privacy</Link>
-      <button onClick={toggleMotion}>{still ? 'Turn on animations' : 'Turn off animations'}</button>
     </footer>
   )
 }
