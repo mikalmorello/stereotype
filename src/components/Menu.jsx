@@ -32,9 +32,8 @@ export default function Menu() {
       </button>
       {/* A click on the dialog itself is a click on the empty space around the links. */}
       <dialog ref={ref} className="menu" aria-label="Menu" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
-        <button className="pill iconed cross" onClick={close}>
+        <button className="pill iconed cross" aria-label="Close" onClick={close}>
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
-          Close
         </button>
         <nav aria-label="Site">
           <ul role="list">
