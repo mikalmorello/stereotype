@@ -366,7 +366,30 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 // On phones the corner card becomes a bar along the bottom, with no gap around it.
 @media (max-width: 560px) {
   .dock.mini { right: 0; bottom: 0; width: 100%; border-radius: 14px 14px 0 0; }
-  .with-mini .grid, .with-mini .info { padding-bottom: 132px; }
+  // Exactly the bar's height, so nothing is left blank under the last faces.
+  .with-mini .grid, .with-mini .info { padding-bottom: 56px; }
+  .with-mini:has(.dock.mini .embed) :is(.grid, .info) { padding-bottom: 92px; }
+
+  // One row: face, what is playing, close. The player is only restyled, never moved.
+  .dock.mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 4px 6px 10px;
+
+    .dock-bar { display: contents; }
+    .dock-bar a { min-width: 0; }
+    .dock-bar button { order: 2; width: 44px; height: 44px; }
+    .player { flex: none; order: 1; }
+    .player-top { padding: 0; }
+    .player-top > div { display: none; }
+    .embed { flex: 1; order: 1; }
+    iframe { display: block; }
+    // Spotify's own player shows the music and needs the width for its play button.
+    &:has(.embed) { padding-left: 4px; gap: 0; }
+    &:has(.embed) .dock-bar a { display: none; }
+    .embed { height: 80px; }
+  }
 }
 
 // Hovering warms the color behind the person. The face is never tinted.
