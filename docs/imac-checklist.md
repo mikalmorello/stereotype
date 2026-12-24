@@ -29,4 +29,4 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 
 ## Accounts to check
 - [x] GitHub plan is Free (checked 2026-12-24), so the repo must stay public for the site to publish
-- [ ] GitHub: email is on for watched repos, but this repo is not watched. Watch it to hear about new issues from the Contact link
+- [x] GitHub: watching this repo for Issues, so Contact messages reach your email
