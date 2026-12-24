@@ -10,6 +10,7 @@ OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: 
 - Publish a person only if their whole head, hair and hat included, is in the frame.
 - A portrait must reach both sides of its box at phone, tablet and wide sizes, with no flat photo edge floating inside it.
 - Keep explanations short.
+- Now and then, check the live site's console for errors and warnings and fix them without asking the owner. Costs still need approval.
 - Anything that costs money, or could create a bill, needs the owner's explicit approval first. This overrides merging without asking.
 - Stay on free plans with no card on file, so a limit stops the service and never bills. Do not upgrade Firebase to Blaze or turn on Cloud Storage (it requires Blaze). Photos go to Cloudinary.
 - Assess every new or changed interaction and loading state with the others: subtle, consistent, never jarring. The list is in `openspec/changes/archive/2026-12-23-polish-interactions`.
