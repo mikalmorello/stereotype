@@ -16,7 +16,7 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 - [ ] Donations
 - [ ] Private contact form
 - [ ] Accounts with Google sign-in (chosen over Spotify login)
-- [ ] Admin account: one button per person, opening details, hide, show and delete
+- [ ] Admin account (the owner's own Google account): one button per person, opening details, hide, show and delete
 - [ ] Checks for inappropriate content
 - [ ] Phase two: own domain and hosting, private repo, Cloudflare, AI-drafted photo descriptions, leave beta
 
