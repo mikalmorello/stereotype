@@ -28,5 +28,5 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 
 ## Services and setup
 - [ ] Before launch, consider swapping the Google sign-in support email for one without your name (Firebase, Authentication)
-- [ ] Phase out Spotify: its embed may play only previews. Test a replacement on real devices first
+- [ ] Phase out Spotify (SoundCloud is a candidate, mentioned for account playlists): its embed may play only previews. Test a replacement on real devices first
 - [ ] Custom domain (costs money, ask first): `docs/domains.md`
