@@ -18,7 +18,7 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 - [x] Security > Authentication > Sign-in method: turn on Google, and save
 - [x] Authentication > Settings > Authorized domains: add `mikalmorello.github.io`
 - [x] Web app registered (`Stereotype`). Claude can fetch its config with `firebase-tools apps:sdkconfig`; it is not secret
-- [ ] Turn on two-step verification for the Google account that will be admin
+- [x] Turn on two-step verification for the Google account that will be admin (the owner confirmed it is on, 2026-12-24)
 
 ## Accessibility
 - [ ] Try the site with VoiceOver, on the iPhone or the Mac (Command-F5)
