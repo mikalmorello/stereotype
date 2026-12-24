@@ -71,13 +71,14 @@ main:focus { outline: none; }
 .pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .masthead p { margin-right: auto; }
 
-// Menu and Close: an icon beside the word, which answers the pointer without blinking.
+// Menu (icon alone) and Close (icon beside the word), which answers the pointer without blinking.
 .iconed {
   grid-auto-flow: column;
   gap: 9px;
 
   svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 }
+.bars { width: 44px; padding: 0; }
 .bars path { transform-origin: 2px; transition: transform var(--standard) ease; }
 .bars:is(:hover, :focus-visible) path:nth-child(2) { transform: scaleX(0.65); }
 .bars:is(:hover, :focus-visible) path:nth-child(3) { transform: scaleX(0.85); }
