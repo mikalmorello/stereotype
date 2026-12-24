@@ -17,7 +17,7 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 ## Google sign-in (Firebase console, project `stereotype-c5a73`)
 - [x] Security > Authentication > Sign-in method: turn on Google, and save
 - [x] Authentication > Settings > Authorized domains: add `mikalmorello.github.io`
-- [ ] Project settings > Your apps: add a web app and give Claude the config it shows. It is not secret
+- [x] Web app registered (`Stereotype`). Claude can fetch its config with `firebase-tools apps:sdkconfig`; it is not secret
 - [ ] Turn on two-step verification for the Google account that will be admin
 
 ## Accessibility
@@ -28,5 +28,5 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 - [ ] Give Claude the page link. It goes in `DONATE_URL` in `src/lib/site.js`, and the button and message appear
 
 ## Accounts to check
-- [ ] GitHub: is this account on Pro? If so, a private repo can still publish the site
-- [ ] GitHub: are you notified by email about new issues? The Contact link creates one
+- [x] GitHub plan is Free (checked 2026-12-24), so the repo must stay public for the site to publish
+- [ ] GitHub: email is on for watched repos, but this repo is not watched. Watch it to hear about new issues from the Contact link
