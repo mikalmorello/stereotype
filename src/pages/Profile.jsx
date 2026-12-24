@@ -63,7 +63,7 @@ export default function Profile() {
   const [burst, setBurst] = useState(null)
   useEffect(() => {
     if (!burst) return
-    const done = setTimeout(() => setBurst(null), 3600)
+    const done = setTimeout(() => setBurst(null), 4000)
     return () => clearTimeout(done)
   }, [burst])
 
