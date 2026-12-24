@@ -17,7 +17,8 @@ const scrolled = {}
 // The saved count last shown, to notice when it has changed.
 let counted
 
-function Count({ n }) {
+// The way to the saved view: a heart, filled once anyone is saved, which pops when that changes.
+function SavedLink({ n }) {
   const ref = useRef(null)
   useEffect(() => {
     if (counted !== undefined && counted !== n && !stillness()) {
@@ -25,7 +26,13 @@ function Count({ n }) {
     }
     counted = n
   }, [n])
-  return <span ref={ref} className="count">{n}</span>
+  return (
+    <Link className={n ? 'pill round kept' : 'pill round'} to="/favorites" viewTransition aria-label={`Saved people (${n})`}>
+      <svg ref={ref} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.400 3 7.4 3c1.900 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600 22 12.500 19 16 12 21Z" />
+      </svg>
+    </Link>
+  )
 }
 
 function Tile({ profile: p, eager, saved, list, playing }) {
@@ -84,7 +91,7 @@ export default function Wall({ savedOnly = false }) {
         <p>{savedOnly ? 'The people you’ve saved on this device.' : 'A new way to discover music'}</p>
         {savedOnly
           ? <Link className="pill" to="/" viewTransition>Everyone</Link>
-          : <Link className="pill" to="/favorites" viewTransition><span>Saved (<Count n={saved.length} />)</span></Link>}
+          : <SavedLink n={saved.length} />}
         <Menu />
       </header>
       {shown.length === 0 && (
