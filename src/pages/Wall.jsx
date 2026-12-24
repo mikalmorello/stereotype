@@ -80,7 +80,7 @@ export default function Wall({ savedOnly = false }) {
         <p>{savedOnly ? 'The people you’re keeping on this device.' : 'A new way to discover music'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
-          : <Link className="pill" to="/favorites">Keepers (<Count n={saved.length} />)</Link>}
+          : <Link className="pill" to="/favorites"><span>Keepers (<Count n={saved.length} />)</span></Link>}
       </header>
       {shown.length === 0 && (
         <div className="band empty">

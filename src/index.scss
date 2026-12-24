@@ -133,6 +133,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 ::view-transition-group(keep) { z-index: 2; }
 .empty { display: grid; justify-items: center; gap: 14px; padding-block: 48px; text-align: center; }
+.test-tag { min-height: 44px; }
 .drawing { width: 200px; max-width: 70%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .count { display: inline-block; }
 
@@ -361,7 +362,12 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
   span { overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
   button { width: 40px; height: 40px; flex: none; font-size: 24px; line-height: 1; }
 }
-.with-mini .grid, .with-mini .info { padding-bottom: 200px; }
+.with-mini .grid, .with-mini .info { padding-bottom: 150px; }
+// On phones the corner card becomes a bar along the bottom, with no gap around it.
+@media (max-width: 560px) {
+  .dock.mini { right: 0; bottom: 0; width: 100%; border-radius: 14px 14px 0 0; }
+  .with-mini .grid, .with-mini .info { padding-bottom: 132px; }
+}
 
 // Hovering warms the color behind the person. The face is never tinted.
 .grid a, .likes a {
@@ -419,19 +425,22 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 @keyframes bounce { from { transform: scaleY(0.25); } }
 
 // Keep the face in view while the info column scrolls.
-@media (min-width: 641px) {
+// Side by side on wide screens; stacked on phones and upright tablets.
+@media (min-width: 1001px), (min-width: 641px) and (orientation: landscape) {
   .portrait { position: sticky; top: 0; align-self: start; height: 100vh; }
   // A photograph fills the whole panel; drawn faces and cutouts stand on the backdrop.
-  .portrait img:not([src$='.svg'], [src$='.webp']) { position: absolute; inset: 0; height: 100%; max-height: none; }
+  .portrait img:not([src$='.svg'], .cutout) { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
+// The whole cutout at every size, so no head or ear is ever cropped.
+.portrait img.cutout { object-fit: contain; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (max-width: 1000px) and (orientation: portrait) {
   .profile { display: block; }
   .portrait img { height: 46vh; }
   // Centered, so the crop never takes the top of a photographed face.
-  .portrait img:not([src$='.svg'], [src$='.webp']) { object-position: center; }
-  // The whole cutout, so a tall hairstyle is never cropped.
-  .portrait img[src$='.webp'] { object-fit: contain; }
+  .portrait img:not([src$='.svg'], .cutout) { object-position: center; }
+  // In the corner, clear of the face.
+  .keep { left: auto; right: 12px; bottom: 12px; translate: none; }
   .player ol { max-height: none; }
 }
 

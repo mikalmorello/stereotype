@@ -37,6 +37,8 @@ export default function Face({ profile, width, sizes, alt, note, ...rest }) {
   return (
     <img
       {...rest}
+      // The stylesheet frames a cutout differently from a full photograph.
+      className={[rest.className, picture.photo === profile.cutout && 'cutout'].filter(Boolean).join(' ') || undefined}
       ref={arrive}
       style={picture === profile.drawn ? undefined : backdropStyle(profile.backdrop)}
       key={picture.photo}
