@@ -3000,8 +3000,8 @@
     "slug": "anchor-toucan",
     "name": "Stereotype J",
     "role": "user",
-    "photo": "people/anchor-toucan.webp",
-    "cutout": "people/anchor-toucan.webp",
+    "photo": "people/anchor-toucan-2.webp",
+    "cutout": "people/anchor-toucan-2.webp",
     "backdrop": "ochre",
     "alt": "Black and white bulldog with brown eyes, looking up, wearing a collar with a red heart tag",
     "blurb": "Professional side-eye. Will trade one sad look for your sandwich.",
@@ -3009,7 +3009,7 @@
       "#dcab54",
       "#ab7a2c"
     ],
-    "pattern": "dots",
+    "pattern": "bones",
     "published": true,
     "playlist": "https://open.spotify.com/playlist/5PpQHMCd77dkln2K3bTroX"
   }
