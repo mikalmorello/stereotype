@@ -77,12 +77,21 @@ html { scrollbar-gutter: stable; }
   grid-auto-flow: column;
   gap: 9px;
 
-  svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 }
 .bars, .cross, .round { width: 44px; padding: 0; }
 .bars path { transform-origin: 2px; transition: transform var(--standard) ease; }
-.bars:is(:hover, :focus-visible) path:nth-child(2) { transform: scaleX(0.65); }
-.bars:is(:hover, :focus-visible) path:nth-child(3) { transform: scaleX(0.85); }
+// Uneven at rest, like level bars; they fill out when pointed at.
+.bars path:nth-child(2) { transform: scaleX(0.65); }
+.bars path:nth-child(3) { transform: scaleX(0.85); }
+.bars:is(:hover, :focus-visible) path { transform: none; }
+// Header icons stand alone, with no ring around them. The margins line the drawing up with the page edge.
+.pill:is(.bars, .cross, .round) { border: 0; }
+.pill:is(.bars, .cross, .round:not(.on)):hover { background: none; color: inherit; }
+.pill:is(.bars, .cross) { margin-right: -12px; }
+.masthead .pill.round { margin-right: -4px; }
+.round:not(.on) svg { transition: scale var(--quick), fill var(--standard); }
+.round:not(.on):is(:hover, :focus-visible) svg { scale: 1.12; }
 .cross svg { transition: rotate var(--standard) ease; }
 .cross:is(:hover, :focus-visible) svg { rotate: 90deg; }
 // The buttons keep one spot on every page, exactly where Close appears when the menu opens.

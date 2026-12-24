@@ -28,12 +28,12 @@ export default function Menu() {
   return (
     <>
       <button className="pill iconed bars" aria-label="Menu" aria-haspopup="dialog" onClick={() => ref.current.showModal()}>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12" /><path d="M2 8h12" /><path d="M2 12h12" /></svg>
+        <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M2 4h12" /><path d="M2 8h12" /><path d="M2 12h12" /></svg>
       </button>
       {/* A click on the dialog itself is a click on the empty space around the links. */}
       <dialog ref={ref} className="menu" aria-label="Menu" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
         <button className="pill iconed cross" aria-label="Close" onClick={close}>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+          <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
         </button>
         <nav aria-label="Site">
           <ul role="list">
