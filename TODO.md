@@ -3,6 +3,7 @@
 The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checklist.md`. Bigger ideas, with subtasks, risks and costs: `docs/plans.md`. Add new items here as they come up; pick them up one at a time.
 
 ## Design
+- [ ] Favicon: design the real one with the custom branding, replacing the placeholder heart (`public/favicon.svg`)
 - [ ] Create-an-account page: on a first sign-in, photo, playlist link and short bio are required before an account is made. People can also delete their account, which signs them out. First mock-up sent 2026-12-24, awaiting the owner's view. The SoundCloud playlist field needs a hint, a help tip and validation (public playlist, `/sets/` link). Test SoundCloud playback on real devices, signed out, before building: SoundCloud Go tracks play only 30 seconds in embeds.
 - [ ] Tall screens: too much space above the person's head, because the picture sits at the bottom of a full-height panel. The owner likes full height. Six mock-ups on 2026-12-24 were all rejected; the owner may design it.
 - [ ] Menu, page transitions, saved heart: first pass by Claude; the owner may restyle them.
