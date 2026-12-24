@@ -17,8 +17,8 @@ export default function Footer() {
           <button onClick={() => { dismissDonate(); setDismissed(true) }}>No thanks</button>
         </p>
       )}
-      <Link to="/about">About</Link>
-      <Link to="/rights">Usage rights and privacy</Link>
+      <Link to="/about" viewTransition>About</Link>
+      <Link to="/rights" viewTransition>Usage rights and privacy</Link>
       <button onClick={toggleMotion}>{still ? 'Turn on animations' : 'Turn off animations'}</button>
     </footer>
   )

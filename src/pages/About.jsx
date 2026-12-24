@@ -7,6 +7,7 @@ export default function About() {
   const { hash, key } = useLocation()
   useEffect(() => {
     if (hash === '#contact') document.getElementById('contact')?.scrollIntoView()
+    else window.scrollTo(0, 0)
   }, [hash, key])
 
   return (
@@ -18,7 +19,7 @@ export default function About() {
       {BETA && <p>The site is still in beta, so most people here are test profiles, with stock photos and made-up bios and music. Each one is labeled.</p>}
 
       <h2>Your data</h2>
-      <p>We don’t sell it, and we only use it to run the site. <Link to="/rights">Usage rights and privacy</Link></p>
+      <p>We don’t sell it, and we only use it to run the site. <Link to="/rights" viewTransition>Usage rights and privacy</Link></p>
 
       <h2>Who made it</h2>
       <p>Designed by <a href={DESIGNER.url}>{DESIGNER.name}</a>. The code was generated with an AI coding platform.</p>

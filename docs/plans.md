@@ -56,13 +56,75 @@ Bigger ideas, with what each needs and what could go wrong. Limits were checked 
 
 **Cost:** free on Spark.
 
-## Spotify login
-**Idea:** let people sign in with Spotify, partly to keep out fake accounts.
+## Accounts with Google sign-in
+**Idea:** people sign in with Google to make and manage their own profile, and to keep their saved people across devices.
 
 **Subtasks**
-- [ ] Decide whether to register a business; without one this cannot go public
-- [ ] If yes, apply for Spotify's Business tier
-- [ ] If no, use Google sign-in instead, and approve each profile by hand
+- [ ] Turn on Google sign-in: `docs/imac-checklist.md`
+- [ ] Sign in, sign out, and delete my account
+- [ ] Move saved people from the browser to the account
+- [ ] Create and edit a profile: photo, description, bio, playlist. New and edited ones wait for approval
+- [ ] Rules and tests: people can change only their own profile, and never their own role or approval
+- [ ] Say on `/rights` that Google handles sign-in, and what is stored
+
+**Depends on:** the database rules being published.
+
+**Risks and limits**
+- Google accounts slow spam but do not end it. Approval by hand is the real gate
+- Google learns that someone signed in here. That fits "we don't sell your data", but must be disclosed
+- People must be able to see and delete what is stored, and a minimum age is needed
+- Photo uploads straight to Cloudinary can be abused; a safely signed upload needs a small server step
+
+**Cost:** free on Spark, up to 50,000 people a month.
+[Pricing](https://firebase.google.com/pricing) · [Google sign-in](https://firebase.google.com/docs/auth/web/google-signin)
+
+## Admin account
+**Idea:** the owner signs in and sees the site exactly as everyone does, plus one small button on each person. It opens an overlay with private details and the buttons to hide, show or delete. Hidden people stay in the database but cannot be found or opened.
+
+**Subtasks**
+- [ ] A script, run on the iMac, that makes one account an admin
+- [ ] The admin-only button and its overlay, in the style of the menu
+- [ ] Details in the overlay: when they joined, last change, status, name and sign-in email
+- [ ] Hide and show. The `published` setting already does this in the database; it needs the button and the rule
+- [ ] Delete, with a clear confirmation
+- [ ] A way to reach hidden people and those waiting for approval, since they are not on the wall
+- [ ] Rules and tests: only an admin can see the details or do any of this
+
+**Depends on:** accounts.
+
+**Risks and limits**
+- Hiding a button is not protection. The database rules must check for the admin
+- Rules cannot hide one field of a profile, so private details must be stored apart from it, as names already are
+- Deleting is permanent, so hiding should be the first choice
+- From the site, delete can remove the profile, but not the sign-in account or the photo. Those need the Firebase and Cloudinary consoles, or a server step
+- A hidden person's photo still opens for anyone who kept its address
+- The admin's Google account becomes the key to everything: use two-step verification
+
+**Cost:** free on Spark.
+
+## Checks for inappropriate content
+**Idea:** stop bad photos, bios and descriptions before anyone sees them.
+
+**Subtasks**
+- [ ] Nothing shows until an admin approves it, edits included
+- [ ] Instant checks while typing: length, links, contact details, a blocked-words list
+- [ ] Check that the photo is a photo, of a usable size, with the whole head in frame
+
+**Depends on:** accounts and the admin account.
+
+**Risks and limits**
+- Word lists miss things and block innocent words; they help the admin, not replace them
+- Checks in the browser can be skipped, so the rules must repeat what they can
+- Playlists can change after approval, and so can their titles and covers on Spotify
+
+**Cost:** free.
+
+## Spotify login (not now)
+**Decided 2026-12-24:** Google sign-in instead. Kept here in case that changes.
+
+**Subtasks**
+- [ ] Register a business
+- [ ] Apply for Spotify's Business tier
 
 **Risks and limits**
 - **Blocker:** without Business access, only the owner and five named people can sign in. Business needs a registered business, verification and approval
@@ -121,6 +183,25 @@ Bigger ideas, with what each needs and what could go wrong. Limits were checked 
 **Cost:** free plan covers all of the above.
 [Free bot tools](https://developers.cloudflare.com/bots/plans/free) · [AI options](https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/) · [Rate limits](https://developers.cloudflare.com/waf/rate-limiting-rules/)
 
+## AI-drafted photo descriptions
+**Idea:** when someone uploads a photo, AI suggests the description that screen readers use, and they edit it before saving.
+
+**Subtasks**
+- [ ] Choose a service that does not keep or learn from the photos
+- [ ] Always editable, never saved without the person's say-so, and checked like other text
+- [ ] Say on the site that descriptions may be drafted by AI
+
+**Depends on:** accounts, photo upload.
+
+**Risks and limits**
+- Google's free Gemini service may learn from what it is sent, lets people review it, and says not to send personal information. That rules it out for faces; the paid one does not learn from it
+- Google also bars it from apps likely to be used by under-18s
+- AI can guess wrong or offensively about race, gender or age. Ask it for clothes, hair and pose only
+- It sits awkwardly with "made by humans", so say plainly that it only helps with accessibility
+
+**Cost:** a paid service, so a card. Needs approval. A free start: a short guide and an example beside the box.
+[Gemini terms](https://ai.google.dev/gemini-api/terms)
+
 ## Leave beta
 **Idea:** set `BETA` to `false` in `src/lib/site.js`. The tag and every test person go.
 
@@ -133,3 +214,10 @@ Bigger ideas, with what each needs and what could go wrong. Limits were checked 
 **Risks and limits**
 - Real people's faces bring real duties: consent, removal on request, and a minimum age
 - The public promises on `/about` and `/rights` must stay true as services change
+
+# Phase three
+Kept out on purpose, so the first version stays simple.
+- [ ] "Report this profile" link
+- [ ] Log of who hid or deleted whom, and why
+- [ ] A 30-day bin for deleted people
+- [ ] Automatic photo screening. It sends photos to another company, so it must be disclosed; cost **unverified**

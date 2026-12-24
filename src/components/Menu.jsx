@@ -1,12 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { DONATE_URL } from '../lib/site.js'
 
+// The third value marks pages whose heading is the word itself.
 const links = [
   ['/', 'Everyone'],
   ['/favorites', 'Saved'],
-  ['/about', 'About'],
-  ['/rights', 'Usage rights and privacy'],
+  ['/about', 'About', true],
+  ['/rights', 'Usage rights and privacy', true],
   ['/about#contact', 'Contact'],
 ]
 
@@ -14,10 +15,15 @@ const links = [
 export default function Menu() {
   const ref = useRef(null)
   const location = useLocation()
-  const close = () => ref.current?.close()
+  // The word that travels up to become the heading of the page it opens. Only ever one.
+  const [picked, setPicked] = useState(null)
+  const close = () => {
+    setPicked(null)
+    ref.current?.close()
+  }
 
   // Close on arrival, not on the click, so the page is there before focus moves.
-  useEffect(close, [location.key])
+  useLayoutEffect(close, [location.key])
 
   return (
     <>
@@ -27,9 +33,22 @@ export default function Menu() {
         <button className="pill" onClick={close}>Close</button>
         <nav aria-label="Site">
           <ul role="list">
-            {links.map(([to, label]) => (
-              <li key={to}><Link to={to} aria-current={location.pathname + location.hash === to ? 'page' : undefined} onClick={close}>{label}</Link></li>
-            ))}
+            {links.map(([to, label, isHeading]) => {
+              const current = location.pathname + location.hash === to
+              return (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    viewTransition
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => (current ? close() : isHeading && setPicked(to))}
+                    style={{ viewTransitionName: picked === to ? 'heading' : undefined }}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              )
+            })}
             {DONATE_URL && <li><a href={DONATE_URL} target="_blank" rel="noopener noreferrer">Donate</a></li>}
           </ul>
         </nav>

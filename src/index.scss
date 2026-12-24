@@ -189,7 +189,14 @@ img.arriving { opacity: 0; }
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   color: var(--ink);
 
-  &[open] { display: flex; flex-direction: column; animation: fade-in var(--standard) ease both; }
+  opacity: 0;
+  transition: opacity var(--standard), display var(--standard) allow-discrete, overlay var(--standard) allow-discrete;
+
+  &[open] { display: flex; flex-direction: column; opacity: 1; }
+  @starting-style { &[open] { opacity: 0; } }
+  // The links arrive one after another, like the details on a profile.
+  li { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @for $i from 2 through 6 { li:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.04}s; } }
   > .pill { align-self: flex-end; }
   nav { margin-block: auto; }
   a { display: inline-block; padding-block: 6px; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; text-decoration: none; }
@@ -200,12 +207,16 @@ img.arriving { opacity: 0; }
   max-width: 68ch;
   padding-block: 24px 40px;
 
-  h1 { margin-bottom: 20px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
+  h1 { width: fit-content; margin-bottom: 20px; view-transition-name: heading; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
   h2 { margin: 32px 0 8px; font-size: 20px; }
   p + p { margin-top: 12px; }
   .points { margin-block: 8px 12px; padding-left: 20px; list-style: disc; }
   a { text-underline-offset: 3px; }
 }
+
+// With the menu open, its own word is the one that travels; a name may be used only once.
+main:has(.menu[open]) .words h1 { view-transition-name: none; }
+.words > :not(h1) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 footer > a { display: inline-grid; align-items: center; min-height: 44px; text-underline-offset: 3px; }
@@ -474,7 +485,9 @@ footer button:hover { color: var(--ink); }
     pointer-events: none;
   }
 }
-.eq { z-index: 2; }
+.eq, .kept { z-index: 2; }
+// White on near-black, so it reads on any backdrop.
+.kept { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; padding: 6px; border-radius: 8px; background: #2a0d1a; fill: #ffe9ee; }
 
 // While music plays, everyone holds still; the background of whoever it belongs to
 // slowly swells into their bold color and back.
@@ -558,6 +571,12 @@ footer button:hover { color: var(--ink); }
   width: 100%;
   height: auto;
 }
+// The word and the heading differ in size, so keep both to the box's height while they swap.
+::view-transition-group(heading) { animation-duration: var(--slow); animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1); }
+::view-transition-old(heading), ::view-transition-new(heading) { width: auto; height: 100%; }
+// A quick swap, so two sizes of the same word are not seen on top of each other.
+::view-transition-old(heading) { animation: fade-out 0.12s ease both; }
+::view-transition-new(heading) { animation: fade-in 0.12s ease both; }
 ::view-transition-old(root) { animation: fade-out 0.25s ease both; }
 ::view-transition-new(root) { animation: fade-in 0.4s 0.15s ease both; }
 

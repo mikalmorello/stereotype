@@ -5,7 +5,7 @@ import { BETA } from '../lib/site.js'
 export default function Brand({ heading = false }) {
   return (
     <div className="brand">
-      {heading ? <h1>Stereotype</h1> : <Link to="/">Stereotype</Link>}
+      {heading ? <h1>Stereotype</h1> : <Link to="/" viewTransition>Stereotype</Link>}
       {BETA && <span className="beta">Beta</span>}
     </div>
   )
