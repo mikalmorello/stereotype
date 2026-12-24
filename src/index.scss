@@ -11,7 +11,7 @@
   // One rhythm: presses, then hovers and color, then page changes.
   --quick: 0.15s;
   --standard: 0.3s;
-  --slow: 0.6s;
+  --slow: 0.45s;
   --heading-size: clamp(28px, 6vw, 48px);
   font: 500 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
 }
@@ -482,13 +482,9 @@ footer button:hover { color: var(--ink); }
   span { overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
   button { width: 40px; height: 40px; flex: none; font-size: 24px; line-height: 1; }
 }
-.with-mini footer { padding-bottom: 150px; }
 // On phones the corner card becomes a bar along the bottom, with no gap around it.
 @media (max-width: 560px) {
   .dock.mini { right: 0; bottom: 0; width: 100%; border-radius: 14px 14px 0 0; }
-  // The bar's height plus the usual gap, so the footer clears it.
-  .with-mini footer { padding-bottom: 74px; }
-  .with-mini:has(.dock.mini .embed) footer { padding-bottom: 110px; }
 
   // One row: face, what is playing, close. The player is only restyled, never moved.
   .dock.mini {
@@ -556,16 +552,17 @@ footer button:hover { color: var(--ink); }
   &::before {
     content: '';
     position: absolute;
-    inset: 26% 0 0;
+    inset: 26% 0 auto;
+    height: 120%;
     background: var(--bold);
     filter: none;
     opacity: 1;
     mask: var(--wave) 0 0 / 200% 12px repeat-x, linear-gradient(#000 0 0) 0 11px / 100% 100% no-repeat;
     // The rise matches the color that floods a picture on saving: same speed, same curve.
-    transition: inset 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter var(--standard);
+    transition: translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter var(--standard);
   }
   // On the way to their page: the wave rises out of the top.
-  &.filling::before { inset: -12px 0 0; }
+  &.filling::before { translate: 0 calc(-21.667% - 12px); } // 26% of the picture
   &:hover::before, &:focus-visible::before { filter: brightness(1.12); }
 }
 .eq {
@@ -645,8 +642,8 @@ footer button:hover { color: var(--ink); }
 // A quick swap, so two sizes of the same word are not seen on top of each other.
 ::view-transition-old(heading) { animation: fade-out 0.12s ease both; }
 ::view-transition-new(heading) { animation: fade-in 0.12s ease both; }
-::view-transition-old(root) { animation: fade-out 0.25s ease both; }
-::view-transition-new(root) { animation: fade-in 0.4s 0.15s ease both; }
+::view-transition-old(root) { animation: fade-out 0.2s ease both; }
+::view-transition-new(root) { animation: fade-in 0.3s 0.06s ease both; }
 
 // The details arrive one after another, just behind the face.
 .info > :not(nav, .ambient, .pattern) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
