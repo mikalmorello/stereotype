@@ -52,11 +52,11 @@ export default function Dock({ profile, mode, pathname, onPlayback, onClose }) {
   }, [slug, mode, pathname])
 
   return (
-    <aside ref={ref} className={`dock ${mode}`} aria-label="Player">
+    <aside ref={ref} className={`dock ${mode}`} aria-label={mode === 'mini' ? 'Now playing' : 'Playlist'} data-player={slug} tabIndex={-1}>
       <div className="dock-bar">
         <Link to={`/p/${slug}`} viewTransition>
           <Face profile={profile} width={300} alt="" />
-          <span>{profile.blurb ?? 'Now playing'}</span>
+          <span>{profile.blurb ? <><span className="sr-only">Now playing: </span>{profile.blurb}</> : 'Now playing'}</span>
         </Link>
         <button onClick={close} aria-label="Close player">×</button>
       </div>

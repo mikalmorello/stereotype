@@ -9,8 +9,9 @@ export default function Loading() {
       <header className="band masthead">
         <h1>Stereotype</h1>
         <p>A new way to discover music</p>
+        <span className="sr-only">Loading</span>
       </header>
-      <ul className="grid">
+      <ul className="grid" aria-hidden="true">
         {Array.from({ length: 24 }, (_, i) => (
           <li key={i} style={{ ...backdropStyle(names[(i * 3) % names.length]), '--wait': `${(i % 6) * -0.2}s` }} />
         ))}

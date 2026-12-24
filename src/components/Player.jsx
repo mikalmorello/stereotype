@@ -35,11 +35,13 @@ function SamplePlayer({ profile, onPlayback }) {
           </svg>
         </button>
       </div>
-      <ol>
+      {/* Safari drops the list from unstyled lists unless the role is spelled out. */}
+      <ol role="list">
         {sample.tracks.map((t, i) => (
           <li key={t.song}>
             <button
               className={playing && i === track ? 'on' : undefined}
+              aria-current={playing && i === track ? 'true' : undefined}
               onClick={() => play(true, i)}
             >
               <i>{i + 1}</i>

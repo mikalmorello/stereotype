@@ -1,9 +1,17 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Outlet, useLocation, useMatch } from 'react-router-dom'
 import { getProfile } from '../lib/profiles.js'
+import { DRAWN_FACES, pictureOf } from '../lib/look.js'
+import { toggleMotion, useStillness } from '../lib/motion.js'
 import Dock from './Dock.jsx'
+import SkipToPlayer from './SkipToPlayer.jsx'
 
 const silent = { slug: null, playing: false, track: 0 }
+
+// Keyboard focus is dropped when the thing holding it leaves the page.
+const focusIsLost = () => document.activeElement === document.body || !document.activeElement?.getClientRects().length
+const focusPage = () => document.querySelector('main')?.focus({ preventScroll: true })
 
 // Stays mounted across page changes, so music carries on while people browse.
 export default function Layout() {
@@ -19,7 +27,28 @@ export default function Layout() {
       return { slug, playing, track }
     })
   }, [])
-  const stop = useCallback(() => setNow(silent), [])
+  const stop = useCallback(() => {
+    flushSync(() => setNow(silent))
+    if (focusIsLost()) focusPage()
+  }, [])
+
+  // Moving between pages never reloads, so say what changed: put focus on the new page,
+  // or, when stepping from person to person with focus kept, describe who is showing.
+  const [spoken, setSpoken] = useState('')
+  const shown = useRef(pathname)
+  useEffect(() => {
+    if (shown.current === pathname) return
+    shown.current = pathname
+    const person = viewed && getProfile(viewed)
+    if (focusIsLost()) {
+      focusPage()
+      setSpoken('')
+    } else {
+      setSpoken(person ? [pictureOf(person, DRAWN_FACES).alt, person.blurb].filter(Boolean).join('. ') : '')
+    }
+  }, [pathname, viewed])
+
+  const still = useStillness()
 
   // One player for the person being viewed and one for whoever is playing. Sorted so
   // React never reorders them: moving a Spotify iframe in the page reloads it.
@@ -28,7 +57,12 @@ export default function Layout() {
 
   return (
     <div className={mini ? 'with-mini' : undefined}>
+      {mini && <SkipToPlayer slug={now.slug}>Go to what’s playing</SkipToPlayer>}
+      <p className="sr-only" role="status">{spoken}</p>
       <Outlet context={now} />
+      <footer className="band">
+        <button onClick={toggleMotion}>{still ? 'Turn on animations' : 'Turn off animations'}</button>
+      </footer>
       {slugs.map((slug) => (
         <Dock
           key={slug}

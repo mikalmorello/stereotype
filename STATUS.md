@@ -1,13 +1,13 @@
 # Status
 
-Updated 2026-12-23. This carries context between sessions: read it first, update it when things change.
+Updated 2026-12-24. This carries context between sessions: read it first, update it when things change.
 
 Things still to do are in `TODO.md`, grouped by type.
 
 ## Waiting on the owner
 Ask for one thing at a time, and confirm it is done before the next.
 
-Nothing right now.
+- On the iMac, run `node scripts/push-profiles.js` to publish nine corrected photo descriptions.
 
 
 ## Tasks
@@ -24,6 +24,7 @@ Nothing right now.
 | Move profiles into Firebase | Done | The site reads from it, with `profiles.json` as fallback. After editing that file, run `node scripts/push-profiles.js` |
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus `compass-goldfinch` (cropped head). Nine other cropped photos were replaced and cut out on the iMac |
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
+| Accessibility audit and animations switch | Done | Not yet tried with a real screen reader (VoiceOver) |
 | Custom domain | Later | Ideas in `docs/domains.md` |
 | Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |

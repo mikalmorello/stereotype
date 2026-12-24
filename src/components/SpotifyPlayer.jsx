@@ -32,6 +32,8 @@ export default function SpotifyPlayer({ id, backdrop, onPlayback }) {
       api.createController(slot, { uri: `spotify:playlist:${id}`, width: '100%', height: 480 }, (c) => {
         if (gone) return c.destroy()
         controller = c
+        const frame = host.current?.querySelector('iframe')
+        if (frame && !frame.title) frame.title = 'Spotify playlist'
         c.addListener('playback_update', ({ data }) => {
           if (data.playingURI && data.playingURI !== uri) {
             if (uri) track += 1

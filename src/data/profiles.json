@@ -112,7 +112,7 @@
     "photo": "unsplash/photo-1627007778238-e555392e1661",
     "cutout": "people/clover-badger.webp",
     "backdrop": "sand",
-    "alt": "Person with a dark bob and short bangs, in a yellow top, against deep blue",
+    "alt": "Person with a dark bob and short bangs, in a yellow top",
     "blurb": "Law student with a weakness for bluegrass.",
     "colors": [
       "#fbb121",
@@ -187,7 +187,7 @@
     "photo": "unsplash/photo-1607031542107-f6f46b5d54e9",
     "cutout": "people/drizzle-marmot.webp",
     "backdrop": "terracotta",
-    "alt": "Bearded person in a pink beanie and a black T-shirt, outdoors",
+    "alt": "Bearded person in a pink beanie and a black T-shirt",
     "blurb": "Climbs walls all day, plays harp music all night.",
     "colors": [
       "#3e6b8b",
@@ -412,7 +412,7 @@
     "photo": "unsplash/photo-1613099084406-4b9140fc780a",
     "cutout": "people/prairie-otter.webp",
     "backdrop": "plum",
-    "alt": "Person with long black braids and a yellow top, against orange",
+    "alt": "Person with long black braids and a yellow top",
     "blurb": "Nurse on nights. House music gets her home.",
     "colors": [
       "#fe9f00",
@@ -637,7 +637,7 @@
     "photo": "unsplash/photo-1586232902955-df204f34b36e",
     "cutout": "people/puzzle-albatross.webp",
     "backdrop": "ochre",
-    "alt": "Person with very short dark hair in a black suit and tie, in front of brick buildings",
+    "alt": "Person with very short dark hair in a black suit and tie",
     "blurb": "Suits by day, sea shanties by weekend.",
     "colors": [
       "#a8604f",
@@ -1162,7 +1162,7 @@
     "photo": "unsplash/photo-1587506203809-93913996383d",
     "cutout": "people/bonfire-koala.webp",
     "backdrop": "ochre",
-    "alt": "Person with short dark hair and small face gems, against bright purple",
+    "alt": "Person with short dark hair and small face gems",
     "blurb": "Librarian. Industrial, at full volume.",
     "colors": [
       "#df30fa",
@@ -1760,7 +1760,7 @@
     "photo": "unsplash/photo-1626668011687-8a114cf5a34c",
     "cutout": "people/pebble-finch.webp",
     "backdrop": "slate",
-    "alt": "Smiling older person with dark hair tied back, in a flowered blouse, among leaves",
+    "alt": "Smiling older person with dark hair tied back, in a flowered blouse",
     "blurb": "Grandmother of five. Cumbia forever.",
     "colors": [
       "#3f7a55",
@@ -2210,7 +2210,7 @@
     "photo": "unsplash/photo-1567184202513-98fedceb6232",
     "cutout": "people/trolley-skylark.webp",
     "backdrop": "slate",
-    "alt": "Person with long wavy red hair and red lipstick, among trees",
+    "alt": "Person with long wavy red hair and red lipstick",
     "blurb": "Beekeeper with a krautrock streak.",
     "colors": [
       "#a17340",
@@ -2285,7 +2285,7 @@
     "photo": "unsplash/photo-1544723795-3fb6469f5b39",
     "cutout": "people/rocket-gecko.webp",
     "backdrop": "plum",
-    "alt": "Bearded person in a navy cap and a yellow T-shirt, against red",
+    "alt": "Bearded person in a navy cap and a yellow T-shirt",
     "blurb": "Delivery rider. Afrobeats between drops.",
     "colors": [
       "#ca0e20",
@@ -2435,7 +2435,7 @@
     "photo": "unsplash/photo-1615851947829-3641ababa187",
     "cutout": "people/quartz-starfish.webp",
     "backdrop": "terracotta",
-    "alt": "Person with dark curly hair and a short beard, in a striped top, against coral",
+    "alt": "Person with dark curly hair and a short beard, in a striped top",
     "blurb": "Chef. Italo disco during prep.",
     "colors": [
       "#c96a52",
