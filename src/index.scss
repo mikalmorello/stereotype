@@ -72,7 +72,7 @@ html { scrollbar-gutter: stable; }
 
 .pill:hover { background: var(--ink); color: var(--bg); }
 .pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-.masthead p { margin-right: auto; margin-left: 16px; }
+.masthead p { margin-right: auto; margin-left: 8px; }
 
 // Menu and Close, icons alone, which answers the pointer without blinking.
 .iconed {
@@ -191,6 +191,7 @@ img.arriving { opacity: 0; }
 
 // The Beta tag hangs off the name.
 .brand {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -209,7 +210,8 @@ img.arriving { opacity: 0; }
 @media (max-width: 360px) {
   .brand :is(h1, a) { font-size: 26px; }
 }
-.beta { position: relative; top: 0.2em; padding: 1px 8px; border: 1.5px solid currentColor; border-radius: 99px; color: var(--soft); font-size: 12px; line-height: 1.4; }
+// A quiet note tucked above the last letter, taking no room of its own.
+.beta { position: absolute; top: 2px; right: 0; color: var(--soft); font-size: 9px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; }
 
 .menu {
   width: 100%;
