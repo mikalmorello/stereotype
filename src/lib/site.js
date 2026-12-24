@@ -6,6 +6,8 @@ export const BETA = true
 
 // Where donations go, such as 'https://ko-fi.com/...'. Empty hides every trace of donating.
 export const DONATE_URL = ''
+// How many people a visitor opens before the footer mentions donating.
+export const DONATE_AFTER = 5
 
 export const DESIGNER = { name: 'Mikal Morello', url: 'https://github.com/mikalmorello' }
 

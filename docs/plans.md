@@ -25,7 +25,7 @@ Bigger ideas, with what each needs and what could go wrong. Limits were checked 
 [Firestore quotas](https://firebase.google.com/docs/firestore/quotas) · [App Check](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider) · [Functions](https://firebase.google.com/docs/functions/quotas)
 
 ## Donations
-**Idea:** cover hosting with donations, no ads. A quiet message appears once someone has opened ten people; "No thanks" hides it for good.
+**Idea:** cover hosting with donations, no ads. A quiet message appears once someone has opened five people (`DONATE_AFTER` in `src/lib/site.js`); "No thanks" hides it for good.
 
 **Subtasks**
 - [x] Build the message and the menu link, hidden until there is a page to link to

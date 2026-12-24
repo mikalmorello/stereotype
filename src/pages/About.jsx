@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Page from '../components/Page.jsx'
-import { BETA, CONTACT_URL, DESIGNER } from '../lib/site.js'
+import { BETA, CONTACT_URL, DESIGNER, DONATE_URL } from '../lib/site.js'
 
 export default function About() {
   const { hash, key } = useLocation()
@@ -26,6 +26,14 @@ export default function About() {
 
       <h2 id="contact">Contact</h2>
       <p>To have a profile removed, or for anything else, <a href={CONTACT_URL}>send a message through GitHub</a>. Messages there are public and need a GitHub account, so please leave out private details. The link to the profile is enough.</p>
+
+      {DONATE_URL && (
+        <>
+          <h2>Support the site</h2>
+          <p>Donations help cover basic hosting costs.</p>
+          <p><a className="pill" href={DONATE_URL} target="_blank" rel="noopener noreferrer">Donate</a></p>
+        </>
+      )}
     </Page>
   )
 }

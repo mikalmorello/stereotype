@@ -1,7 +1,8 @@
+import { DONATE_AFTER } from './site.js'
+
 // Decides when to mention donating: after someone has opened several people, never
 // again once dismissed. Kept in this browser only and never sent anywhere.
 const KEY = 'stereotype:donate'
-const ENOUGH = 10
 
 function read() {
   try {
@@ -22,6 +23,6 @@ function save(change) {
   }
 }
 
-export const countOpened = () => { if (state.opened < ENOUGH) save({ opened: state.opened + 1 }) }
+export const countOpened = () => { if (state.opened < DONATE_AFTER) save({ opened: state.opened + 1 }) }
 export const dismissDonate = () => save({ dismissed: true })
-export const timeToAsk = () => state.opened >= ENOUGH && !state.dismissed
+export const timeToAsk = () => state.opened >= DONATE_AFTER && !state.dismissed
