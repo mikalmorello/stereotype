@@ -4,6 +4,7 @@ import Profile from './pages/Profile.jsx'
 import About from './pages/About.jsx'
 import Rights from './pages/Rights.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Loading from './components/Loading.jsx'
 
 // Declared on the router itself: nested <Routes> silently drop page transitions.
 export const routes = [
@@ -15,6 +16,8 @@ export const routes = [
       { path: '/p/:slug', element: <Profile /> },
       { path: '/about', element: <About /> },
       { path: '/rights', element: <Rights /> },
+      // Not in the menu yet. Loaded only when opened, so browsing carries no sign-in code.
+      { path: '/account', lazy: () => import('./pages/Account.jsx').then((m) => ({ Component: m.default })), HydrateFallback: Loading },
       { path: '*', element: <NotFound /> },
     ],
   },

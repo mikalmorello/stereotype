@@ -8,6 +8,22 @@ service cloud.firestore {
       allow get: if resource.data.published == true;
       allow list: if resource.data.published == true && request.query.limit <= 200;
     }
+    // A person's own account: theirs alone, and only these two fields. Nothing here is public.
+    match /accounts/{uid} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['playlist', 'bio'])
+        && request.resource.data.playlist is string
+        && request.resource.data.playlist.size() <= 300
+        && request.resource.data.playlist.matches('https://(on[.])?soundcloud[.]com/.+')
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() > 0
+        && request.resource.data.bio.size() <= 100;
+    }
     // Everything else stays closed, including `names`, which is for admins only.
   }
 }

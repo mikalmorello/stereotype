@@ -13,6 +13,8 @@ What this project runs on. Update it whenever a tool or service is added, droppe
 | Unsplash | Stock photos for test users only | Until photos move to Cloudinary | Free |
 | macOS Vision | Removing photo backgrounds, on the Mac (`npm run cutouts`) | In use | Free |
 | Firebase (Firestore) | Database for profiles, later accounts. Project `stereotype-c5a73` | The site reads profiles from it; the JSON file is the fallback | Free Spark plan, no card |
+| Firebase Authentication (with the `firebase` package) | Google sign-in for accounts | Loaded only on `/account` | Free on Spark, no card |
+| SoundCloud oEmbed | Checks that a playlist link is a public playlist | Used on `/account`; no key | Free |
 | Firebase emulator (`firebase-tools`, run with `npx`) | Tests the database rules locally (`npm run test:rules`, needs Java) | In use | Free |
 | Cloudinary | Hosting photos, on the existing account | In use (profile cutouts) | Free plan, no card |
 

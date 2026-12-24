@@ -40,9 +40,37 @@ const cases = [
   ['add a name', 403, '/names/new', 'PATCH', doc({})],
 ]
 
+// The emulator accepts an unsigned token, so a sign-in can be played.
+const as = (uid, provider = 'google.com') => {
+  const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
+  const now = Math.floor(Date.now() / 1000)
+  const claims = { sub: uid, user_id: uid, aud: 'demo-stereotype', iat: now, exp: now + 600,
+    iss: 'https://securetoken.google.com/demo-stereotype', firebase: { sign_in_provider: provider } }
+  return { Authorization: `Bearer ${part({ alg: 'none', typ: 'JWT' })}.${part(claims)}.` }
+}
+const account = (more = {}) => doc({
+  playlist: { stringValue: 'https://soundcloud.com/a/sets/b' },
+  bio: { stringValue: 'Hello' },
+  ...more,
+})
+cases.push(
+  ['make my account', 200, '/accounts/me', 'PATCH', account(), as('me')],
+  ['read my account', 200, '/accounts/me', 'GET', undefined, as('me')],
+  ['read another account', 403, '/accounts/me', 'GET', undefined, as('you')],
+  ['read an account signed out', 403, '/accounts/me'],
+  ['list accounts', 403, '/accounts', 'GET', undefined, as('me')],
+  ['write another account', 403, '/accounts/me', 'PATCH', account(), as('you')],
+  ['sign in some other way', 403, '/accounts/them', 'PATCH', account(), as('them', 'password')],
+  ['give myself a role', 403, '/accounts/me', 'PATCH', account({ role: { stringValue: 'admin' } }), as('me')],
+  ['a long bio', 403, '/accounts/me', 'PATCH', account({ bio: { stringValue: 'x'.repeat(101) } }), as('me')],
+  ['another kind of link', 403, '/accounts/me', 'PATCH', account({ playlist: { stringValue: 'https://example.com/x' } }), as('me')],
+  ['delete another account', 403, '/accounts/me', 'DELETE', undefined, as('you')],
+  ['delete my account', 200, '/accounts/me', 'DELETE', undefined, as('me')],
+)
+
 let failed = 0
-for (const [label, expected, path, method, body] of cases) {
-  const { status } = await call(path, method, body)
+for (const [label, expected, path, method, body, headers] of cases) {
+  const { status } = await call(path, method, body, headers)
   if (status !== expected) failed++
   console.log(`${status === expected ? 'ok  ' : 'FAIL'} ${label}: ${status}`)
 }
