@@ -1,0 +1,20 @@
+# To-do
+
+The running list, grouped by type. Add new items here as they come up; pick them up one at a time.
+
+## Design
+- [ ] Tall screens: too much space above the person's head, because the picture sits at the bottom of a full-height panel. The owner likes full height. Six mock-ups on 2026-12-24 were all rejected; the owner may design it.
+
+## Features
+- [ ] Spoken playlist intro, 5 to 6 seconds (needs accounts): `openspec/changes/add-voice-intro`
+- [ ] Country outline on profiles, phase two: `openspec/changes/add-country-outline`
+
+## Ideas (suggested, not yet chosen)
+- [ ] Handwritten liner notes on each playlist
+- [ ] A "why this song" line per track
+- [ ] A visitor counter or guestbook per person
+- [ ] Playlists that change look with the season or time of day
+
+## Services and setup
+- [ ] Phase out Spotify: its embed may play only previews. Test a replacement on real devices first
+- [ ] Custom domain (costs money, ask first): `docs/domains.md`
