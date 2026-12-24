@@ -50,6 +50,12 @@ function Tile({ profile: p, eager, saved, list, playing }) {
           loading={eager ? 'eager' : 'lazy'}
           note={[saved && '(saved)', playing && '(playing)'].filter(Boolean).join(' ')}
         />
+        {/* The picture's description already says "saved"; this is the same thing for the eye. */}
+        {saved && (
+          <svg className="kept" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.400 3 7.4 3c1.900 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600 22 12.500 19 16 12 21Z" />
+          </svg>
+        )}
         {playing && <span className="eq" aria-hidden="true"><i /><i /><i /></span>}
       </Link>
     </li>
@@ -83,8 +89,8 @@ export default function Wall({ savedOnly = false }) {
         <Brand heading />
         <p>{savedOnly ? 'The people you’ve saved on this device.' : 'A new way to discover music'}</p>
         {savedOnly
-          ? <Link className="pill" to="/">Everyone</Link>
-          : <Link className="pill" to="/favorites"><span>Saved (<Count n={saved.length} />)</span></Link>}
+          ? <Link className="pill" to="/" viewTransition>Everyone</Link>
+          : <Link className="pill" to="/favorites" viewTransition><span>Saved (<Count n={saved.length} />)</span></Link>}
         <Menu />
       </header>
       {shown.length === 0 && (

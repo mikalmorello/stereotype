@@ -4,7 +4,7 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 
 ## Design
 - [ ] Tall screens: too much space above the person's head, because the picture sits at the bottom of a full-height panel. The owner likes full height. Six mock-ups on 2026-12-24 were all rejected; the owner may design it.
-- [ ] Saved people on the wall are marked by color alone; people who are color-blind may miss it. Needs a design choice.
+- [ ] Menu, page transitions, saved heart: first pass by Claude; the owner may restyle them.
 
 ## Features
 - [ ] Spoken playlist intro, 5 to 6 seconds (needs accounts): `openspec/changes/add-voice-intro`
@@ -14,8 +14,10 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 - [ ] Lock down the profile data
 - [ ] Donations
 - [ ] Private contact form
-- [ ] Spotify login
-- [ ] Phase two: own domain and hosting, private repo, Cloudflare, leave beta
+- [ ] Accounts with Google sign-in (chosen over Spotify login)
+- [ ] Admin account: one button per person, opening details, hide, show and delete
+- [ ] Checks for inappropriate content
+- [ ] Phase two: own domain and hosting, private repo, Cloudflare, AI-drafted photo descriptions, leave beta
 
 ## Ideas (suggested, not yet chosen)
 - [ ] Handwritten liner notes on each playlist

@@ -30,7 +30,7 @@ export default function Rights() {
       <p>Other companies help run the site and receive basic details, such as your IP address, when you visit: GitHub (hosting), Google (the database and lettering), Cloudinary (photos){BETA && ', Unsplash (stock photos)'} and Spotify (music). Spotify’s player may set its own cookies, under <a href="https://www.spotify.com/legal/privacy-policy/">its privacy policy</a>.</p>
 
       <h2>Taking a profile down</h2>
-      <p>If a profile is yours and you want it gone, <Link to="/about#contact">get in touch</Link> and we’ll remove it.</p>
+      <p>If a profile is yours and you want it gone, <Link to="/about#contact" viewTransition>get in touch</Link> and we’ll remove it.</p>
     </Page>
   )
 }

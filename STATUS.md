@@ -26,6 +26,7 @@ The list is in `docs/imac-checklist.md`.
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
 | Accessibility audit and animations switch | Done | Not yet tried with a real screen reader (VoiceOver) |
 | Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
+| Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |
 | Beta switch | Done | `BETA` in `src/lib/site.js` |
 | Donations | Built, hidden | Needs an account and `DONATE_URL` |
 | Database rules that refuse unlimited lists | Written, **not published or tested** | `docs/imac-checklist.md` |
@@ -38,6 +39,7 @@ The list is in `docs/imac-checklist.md`.
 
 ## Decided
 - Spotify's embedded player may play only 30-second previews, even signed in (seen on the owner's iPad). No log-in banner. Phasing Spotify out later is likely.
+- Accounts use Google sign-in, not Spotify: Spotify allows five people without a registered business.
 - Funded by donations only, no ads.
 - AI may find and describe the site, but not collect the profiles or train on them.
 - Photos go to Cloudinary, not Firebase.
