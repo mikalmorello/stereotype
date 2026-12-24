@@ -18,6 +18,10 @@ export const patterns = {
     width: 44, height: 44, drift: [44, 44], seconds: 8,
     tile: '<circle cx="11" cy="11" r="5"/><circle cx="33" cy="33" r="5"/>',
   },
+  bones: {
+    width: 90, height: 60, drift: [90, 60], seconds: 16,
+    tile: '<g transform="rotate(-30 45 30)"><rect x="31" y="27" width="28" height="6"/><circle cx="31" cy="26" r="5"/><circle cx="31" cy="34" r="5"/><circle cx="59" cy="26" r="5"/><circle cx="59" cy="34" r="5"/></g>',
+  },
 }
 
 export const defaultPattern = 'waves'
