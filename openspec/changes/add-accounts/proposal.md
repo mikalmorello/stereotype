@@ -4,7 +4,7 @@ People should be able to make, change and remove their own profile.
 ## What Changes
 - `/account`: sign in with Google, give a SoundCloud playlist and a short bio, edit them, sign out, delete the account
 - Stored privately. Nothing from an account appears on the wall
-- Not linked from the menu yet, so the owner can try it first
+- Linked from the menu as "Sign in", or "Account" once signed in
 - Browsing never needs sign-in
 
 ## Not in this slice

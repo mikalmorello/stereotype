@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Page from '../components/Page.jsx'
 import { deleteAccount, leave, readAccount, saveAccount, signIn, watchUser } from '../lib/account.js'
 import { checkPlaylist, tidyLink } from '../lib/playlist.js'
+import { rememberSignIn, wasSignedIn } from '../lib/signedIn.js'
 
 const BIO = 100
 // Closing the sign-in window is a choice, not a fault.
@@ -66,7 +67,7 @@ export default function Account() {
   const confirm = useRef(null)
   const heading = () => document.querySelector('main')?.focus({ preventScroll: true })
 
-  useEffect(() => watchUser((next) => { setAccount(undefined); setUser(next) }), [])
+  useEffect(() => watchUser((next) => { rememberSignIn(Boolean(next)); setAccount(undefined); setUser(next) }), [])
   useEffect(() => {
     if (!user) return
     readAccount(user).then(setAccount, () => setNote('Your account could not be loaded. Reload to try again.'))
@@ -87,7 +88,7 @@ export default function Account() {
   }
 
   return (
-    <Page title="Your account">
+    <Page title={(user === undefined ? wasSignedIn() : user) ? 'Account' : 'Sign in'}>
       <p className="notice" role="status">{note}</p>
       {user === null && (
         <>
