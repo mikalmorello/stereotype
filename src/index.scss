@@ -724,3 +724,17 @@ button:disabled { opacity: 0.4; cursor: default; scale: 1; }
   &[open] { display: grid; gap: 12px; animation: rise var(--standard) ease both; }
   h2 { margin: 0; }
 }
+
+// Below the wall, for anyone not signed in.
+.join {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-top: 48px;
+  padding-bottom: 16px;
+  text-align: center;
+
+  h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  .pill { margin-top: 8px; }
+}
+.join p { text-wrap: balance; }

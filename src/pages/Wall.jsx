@@ -12,6 +12,7 @@ import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
 import { stillness } from '../lib/motion.js'
 import { useTitle } from '../lib/title.js'
+import { wasSignedIn } from '../lib/signedIn.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
@@ -108,6 +109,14 @@ export default function Wall({ savedOnly = false }) {
             />
           ))}
         </ul>
+      )}
+      {/* An invitation after the last face, for anyone not signed in here. */}
+      {!savedOnly && !wasSignedIn() && (
+        <section className="band join" aria-labelledby="join-title">
+          <h2 id="join-title">Add your playlist</h2>
+          <p>Create an account to save it. It won’t show here yet.</p>
+          <Link className="pill solid" to="/account" viewTransition>Create account</Link>
+        </section>
       )}
     </main>
   )
