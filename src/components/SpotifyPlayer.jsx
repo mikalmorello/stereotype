@@ -14,6 +14,26 @@ function loadApi() {
   return apiPromise
 }
 
+const DISMISSED = 'stereotype:spotify-banner-closed'
+
+// The site cannot tell whether someone is signed in to Spotify, so it asks until closed.
+function LoginBanner() {
+  const [open, setOpen] = useState(() => {
+    try { return !localStorage.getItem(DISMISSED) } catch { return true }
+  })
+  if (!open) return null
+  const close = () => {
+    setOpen(false)
+    try { localStorage.setItem(DISMISSED, '1') } catch { /* Storage blocked: closed for this visit. */ }
+  }
+  return (
+    <div className="spotify-banner">
+      <p><a href="https://accounts.spotify.com/login" target="_blank" rel="noreferrer">Log in to Spotify</a> for the best experience.</p>
+      <button onClick={close} aria-label="Dismiss">×</button>
+    </div>
+  )
+}
+
 export default function SpotifyPlayer({ id, backdrop, onPlayback }) {
   const host = useRef(null)
   const [failed, setFailed] = useState(false)
@@ -60,10 +80,7 @@ export default function SpotifyPlayer({ id, backdrop, onPlayback }) {
   return (
     <>
       <div className="embed waiting" style={backdropStyle(backdrop)} ref={host} />
-      {/* The site cannot tell whether someone is signed in to Spotify, so it always says. */}
-      <p className="spotify-note">
-        Only hearing previews? <a href="https://accounts.spotify.com/login" target="_blank" rel="noreferrer">Log in to Spotify</a> for full songs.
-      </p>
+      <LoginBanner />
     </>
   )
 }
