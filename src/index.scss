@@ -46,13 +46,18 @@ html { scrollbar-gutter: stable; }
   padding-block: 20px 18px;
 }
 
+// Rows are centred, so a short last row doesn't leave one wide gap at the end.
 .grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --across: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
 
-  @media (min-width: 1000px) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  @media (max-width: 560px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  > li { flex: 0 0 calc((100% - (var(--across) - 1) * 4px) / var(--across)); min-width: 0; }
+
+  @media (min-width: 1000px) { --across: 6; }
+  @media (max-width: 560px) { --across: 2; }
 
   a { display: block; aspect-ratio: 5 / 6; overflow: hidden; background: var(--backdrop, var(--tile)); transition: background var(--standard), scale var(--quick); }
   a:active { scale: 0.97; }
@@ -89,11 +94,12 @@ html { scrollbar-gutter: stable; }
 .bars:is(:hover, :focus-visible) path { transform: none; }
 // Header icons stand alone, with no ring around them. The margins line the drawing up with the page edge.
 .pill:is(.bars, .cross, .round) { border: 0; }
-.pill:is(.bars, .cross, .round:not(.on)):hover { background: none; color: inherit; }
+.pill:is(.bars, .cross, .round):hover { background: none; color: inherit; }
+.pill.round.on:hover { color: var(--alert); }
 .pill:is(.bars, .cross) { margin-right: -11px; }
 .masthead .pill.round { margin-right: -4px; }
-.round:not(.on) svg { transition: scale var(--quick), fill var(--standard); }
-.round:not(.on):is(:hover, :focus-visible) svg { scale: 1.12; }
+.round svg { transition: scale var(--quick), fill var(--standard); }
+.round:is(:hover, :focus-visible) svg { scale: 1.12; }
 .cross svg { transition: rotate var(--standard) ease; }
 .cross:is(:hover, :focus-visible) svg { rotate: 90deg; }
 // The buttons keep one spot on every page, exactly where Close appears when the menu opens.
@@ -170,7 +176,8 @@ html { scrollbar-gutter: stable; }
 .drawing { width: 200px; max-width: 70%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .round svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; transition: fill var(--standard); }
 .round.kept svg { fill: currentColor; }
-.round.on { background: var(--ink); color: var(--bg); }
+// On the saved view the heart takes the accent color, with no disc behind it.
+.round.on { color: var(--alert); }
 
 // Every button answers a press the same way.
 .pill, .play, .dock-bar button, .test-tag { transition: scale var(--quick), background-color var(--standard), color var(--standard); }
@@ -200,7 +207,7 @@ img.arriving { opacity: 0; }
 }
 .masthead .brand + .pill { margin-left: auto; }
 // Phones: the name and the buttons share the top row, buttons at the right, the line beneath.
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .masthead { align-items: center; }
   .masthead .brand { margin-right: auto; }
   .masthead p { order: 1; flex-basis: 100%; margin: 4px 0 0; }
@@ -220,7 +227,7 @@ img.arriving { opacity: 0; }
   max-height: none;
   padding: 20px max(3vw, 16px);
   border: 0;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: color-mix(in srgb, var(--bg) 99%, transparent);
   color: var(--ink);
 
   opacity: 0;
@@ -254,10 +261,13 @@ img.arriving { opacity: 0; }
 main:has(.menu[open]) .words h1 { view-transition-name: none; }
 .words > :not(h1) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+// Short pages still put the footer at the bottom of the screen.
+.shell { display: flex; flex-direction: column; min-height: 100dvh; }
+.shell > footer { margin-top: auto; }
+footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 20px; }
 footer > a { display: inline-grid; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 footer > a:hover { color: var(--ink); }
-.donate { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 8px 14px; margin-bottom: 8px; color: var(--ink); }
+.donate { display: flex; flex-wrap: wrap; justify-content: center; flex-basis: 100%; align-items: center; gap: 8px 14px; margin-bottom: 8px; color: var(--ink); }
 footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 footer button { min-height: 44px; padding: 0 4px; margin-left: -4px; text-decoration: underline; text-underline-offset: 3px; }
 footer button:hover { color: var(--ink); }
@@ -547,7 +557,8 @@ footer button:hover { color: var(--ink); }
     filter: none;
     opacity: 1;
     mask: var(--wave) 0 0 / 200% 12px repeat-x, linear-gradient(#000 0 0) 0 11px / 100% 100% no-repeat;
-    transition: inset 0.18s ease-in, filter var(--standard);
+    // The rise matches the color that floods a picture on saving: same speed, same curve.
+    transition: inset 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter var(--standard);
   }
   // On the way to their page: the wave rises out of the top.
   &.filling::before { inset: -12px 0 0; }

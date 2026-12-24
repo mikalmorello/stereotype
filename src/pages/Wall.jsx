@@ -6,6 +6,7 @@ import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { backdropStyle } from '../lib/backdrops.js'
 import Brand from '../components/Brand.jsx'
 import Menu from '../components/Menu.jsx'
+import SavedLink from '../components/SavedLink.jsx'
 import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
@@ -14,30 +15,9 @@ import { useTitle } from '../lib/title.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
-// The saved count last shown, to notice when it has changed.
-let counted
 
-// The heart: the way to the saved view, filled once anyone is saved, popping when that changes.
-// On the saved view it shows as pressed in, and leads back to everyone.
-function SavedLink({ n, on = false }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    if (counted !== undefined && counted !== n && !stillness()) {
-      ref.current.animate({ scale: [1, 1.45, 1] }, { duration: 600, delay: 200, easing: 'ease-out' })
-    }
-    counted = n
-  }, [n])
-  return (
-    <Link className={['pill round', n && 'kept', on && 'on'].filter(Boolean).join(' ')} to={on ? '/' : '/favorites'} viewTransition aria-label={on ? 'Show everyone' : `Saved people (${n})`}>
-      <svg ref={ref} viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-        <path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.400 3 7.4 3c1.900 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600 22 12.500 19 16 12 21Z" />
-      </svg>
-    </Link>
-  )
-}
-
-// How long a saved person's wave takes to fill their picture. Matches the stylesheet.
-const FILL = 180
+// When to open a saved person's page: their wave is nearly at the top by then.
+const FILL = 350
 
 function Tile({ profile: p, eager, saved, list, playing }) {
   // A saved person's color fills up first, so their full page follows from what was there.
@@ -112,7 +92,7 @@ export default function Wall({ savedOnly = false }) {
       {shown.length === 0 && (
         <div className="band empty">
           <Drawing name="keepers" />
-          <p>Nothing saved yet. Open a face and press Save.</p>
+          <p>Nothing saved yet. Open a face and tap the heart.</p>
         </div>
       )}
       {shown.length > 0 && (
