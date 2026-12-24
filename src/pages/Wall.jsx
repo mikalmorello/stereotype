@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
-import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useOutletContext, useViewTransitionState } from 'react-router-dom'
 import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
@@ -36,7 +36,15 @@ function SavedLink({ n, on = false }) {
   )
 }
 
+// How long a saved person's wave takes to fill their picture. Matches the stylesheet.
+const FILL = 180
+
 function Tile({ profile: p, eager, saved, list, playing }) {
+  // A saved person's color fills up first, so their full page follows from what was there.
+  const [filling, setFilling] = useState(false)
+  const navigate = useNavigate()
+  const waiting = useRef()
+  useEffect(() => () => clearTimeout(waiting.current), [])
   // Only the face being opened or closed is carried across the page change.
   const moving = useViewTransitionState(`/p/${p.slug}`)
 
@@ -46,9 +54,17 @@ function Tile({ profile: p, eager, saved, list, playing }) {
         id={`tile-${p.slug}`}
         to={`/p/${p.slug}`}
         state={{ list }}
-        className={[saved && 'saved', playing && 'now'].filter(Boolean).join(' ') || undefined}
+        className={[saved && 'saved', filling && 'filling', playing && 'now'].filter(Boolean).join(' ') || undefined}
         viewTransition
-        onClick={() => { scrolled[list] = window.scrollY }}
+        onClick={(e) => {
+          scrolled[list] = window.scrollY
+          // A new tab or window opens as usual.
+          if (!saved || stillness() || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          setFilling(true)
+          clearTimeout(waiting.current)
+          waiting.current = setTimeout(() => navigate(`/p/${p.slug}`, { state: { list }, viewTransition: true }), FILL)
+        }}
         style={{ ...backdropStyle(p.backdrop), viewTransitionName: moving ? 'face' : undefined }}
       >
         <Face
