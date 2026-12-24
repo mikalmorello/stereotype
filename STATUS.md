@@ -28,6 +28,7 @@ Nothing right now.
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided
+- Spotify's embedded player may play only 30-second previews, even signed in (seen on the owner's iPad). No log-in banner. Phasing Spotify out later is likely.
 - Photos go to Cloudinary, not Firebase.
 - Services stay on free plans with no card, so they stop at a limit and never bill.
 - Use the current long-term Node release (`.nvmrc`); do not stay on old versions.

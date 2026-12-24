@@ -227,21 +227,6 @@ footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 
 .embed { min-height: 480px; }
 .embed iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
-.spotify-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 4px 4px 4px 14px;
-  border: 1.5px solid var(--ink);
-  border-radius: 14px;
-  font-size: 14px;
-
-  p { flex: 1; }
-  button { width: 44px; height: 44px; flex: none; border-radius: 50%; font-size: 24px; line-height: 1; transition: scale var(--quick); }
-  button:active { scale: 0.95; }
-}
-.dock.mini .spotify-banner { display: none; }
 
 // Slow color drift from the person's photo. Brighter while music plays.
 .ambient {
