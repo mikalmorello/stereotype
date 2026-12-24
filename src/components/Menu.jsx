@@ -27,10 +27,16 @@ export default function Menu() {
 
   return (
     <>
-      <button className="pill" aria-haspopup="dialog" onClick={() => ref.current.showModal()}>Menu</button>
+      <button className="pill iconed bars" aria-haspopup="dialog" onClick={() => ref.current.showModal()}>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12" /><path d="M2 8h12" /><path d="M2 12h12" /></svg>
+        Menu
+      </button>
       {/* A click on the dialog itself is a click on the empty space around the links. */}
       <dialog ref={ref} className="menu" aria-label="Menu" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
-        <button className="pill" onClick={close}>Close</button>
+        <button className="pill iconed cross" onClick={close}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+          Close
+        </button>
         <nav aria-label="Site">
           <ul role="list">
             {links.map(([to, label, isHeading]) => {

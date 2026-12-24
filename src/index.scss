@@ -72,6 +72,19 @@ main:focus { outline: none; }
 .pill:hover { background: var(--ink); color: var(--bg); }
 .pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .masthead p { margin-right: auto; }
+
+// Menu and Close: an icon beside the word, which answers the pointer without blinking.
+.iconed {
+  grid-auto-flow: column;
+  gap: 9px;
+
+  svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+}
+.bars path { transform-origin: 2px; transition: transform var(--standard) ease; }
+.bars:is(:hover, :focus-visible) path:nth-child(2) { transform: scaleX(0.65); }
+.bars:is(:hover, :focus-visible) path:nth-child(3) { transform: scaleX(0.85); }
+.cross svg { transition: rotate var(--standard) ease; }
+.cross:is(:hover, :focus-visible) svg { rotate: 90deg; }
 @media (max-width: 560px) { .masthead p { flex-basis: 100%; } }
 .masthead .pill { align-self: center; }
 
@@ -199,8 +212,10 @@ img.arriving { opacity: 0; }
   @for $i from 2 through 6 { li:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.04}s; } }
   > .pill { align-self: flex-end; }
   nav { margin-block: auto; }
-  a { display: inline-block; padding-block: 6px; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; text-decoration: none; }
-  a:hover, a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  a { display: inline-block; padding-block: 6px; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+  // The underline fades in rather than appearing at once.
+  a { text-decoration: underline 3px transparent; text-underline-offset: 6px; transition: text-decoration-color var(--standard); }
+  a:hover, a:focus-visible, a[aria-current] { text-decoration-color: currentColor; }
 }
 
 .words {
