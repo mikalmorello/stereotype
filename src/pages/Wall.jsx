@@ -11,7 +11,7 @@ import { stillness } from '../lib/motion.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
-// The keepers count last shown, to notice when it has changed.
+// The saved count last shown, to notice when it has changed.
 let counted
 
 function Count({ n }) {
@@ -45,7 +45,7 @@ function Tile({ profile: p, eager, saved, list, playing }) {
           width={600}
           sizes="(max-width: 560px) 50vw, (max-width: 999px) 25vw, 17vw"
           loading={eager ? 'eager' : 'lazy'}
-          note={[saved && '(kept)', playing && '(playing)'].filter(Boolean).join(' ')}
+          note={[saved && '(saved)', playing && '(playing)'].filter(Boolean).join(' ')}
         />
         {playing && <span className="eq" aria-hidden="true"><i /><i /><i /></span>}
       </Link>
@@ -77,15 +77,15 @@ export default function Wall({ savedOnly = false }) {
       <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
         <Pattern name={player?.pattern} />
         <h1>Stereotype</h1>
-        <p>{savedOnly ? 'The people you’re keeping on this device.' : 'A new way to discover music'}</p>
+        <p>{savedOnly ? 'The people you’ve saved on this device.' : 'A new way to discover music'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
-          : <Link className="pill" to="/favorites"><span>Keepers (<Count n={saved.length} />)</span></Link>}
+          : <Link className="pill" to="/favorites"><span>Saved (<Count n={saved.length} />)</span></Link>}
       </header>
       {shown.length === 0 && (
         <div className="band empty">
           <Drawing name="keepers" />
-          <p>No keepers yet. Open a face and press Keep.</p>
+          <p>Nothing saved yet. Open a face and press Save.</p>
         </div>
       )}
       <ul className="grid">
