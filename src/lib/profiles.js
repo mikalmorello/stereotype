@@ -1,9 +1,7 @@
 // The only place profiles are read. They come from the database, with the built-in
 // JSON as the fallback.
 import builtIn from '../data/profiles.json'
-
-// Set to false to take every test user off the site.
-const SHOW_TEST_USERS = true
+import { BETA } from './site.js'
 
 // Public by design: visitors may only read published people (see firestore.rules).
 const DATABASE =
@@ -11,6 +9,8 @@ const DATABASE =
 // The rules refuse any query that could return an unpublished person.
 const PUBLISHED_ONLY = {
   structuredQuery: {
+    // Asked for up front so the rules can refuse anyone asking for more.
+    limit: 200,
     from: [{ collectionId: 'profiles' }],
     where: {
       fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } },
@@ -55,7 +55,7 @@ export async function loadProfiles() {
     console.warn('Using the built-in profiles.', error)
     return builtIn
   })
-  shuffled = all.filter((p) => p.published && (SHOW_TEST_USERS || p.role !== 'test'))
+  shuffled = all.filter((p) => p.published && (BETA || p.role !== 'test'))
   // Shuffled once per page load: a new order each visit, stable while browsing.
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))

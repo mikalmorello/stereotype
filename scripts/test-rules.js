@@ -20,7 +20,7 @@ for (const [path, data] of [
   if (!res.ok) throw new Error(`Setup failed for ${path}: ${res.status}`)
 }
 
-const query = (where) => ({ structuredQuery: { from: [{ collectionId: 'profiles' }], where } })
+const query = (where, limit = 200) => ({ structuredQuery: { from: [{ collectionId: 'profiles' }], where, limit } })
 const onlyPublished = {
   fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } },
 }
@@ -28,6 +28,8 @@ const onlyPublished = {
 const cases = [
   ['read a published profile', 200, '/profiles/shown'],
   ['list published profiles', 200, ':runQuery', 'POST', query(onlyPublished)],
+  ['list published profiles past the limit', 403, ':runQuery', 'POST', query(onlyPublished, 201)],
+  ['list published profiles with no limit', 403, ':runQuery', 'POST', query(onlyPublished, null)],
   ['read an unpublished profile', 403, '/profiles/hidden'],
   ['list every profile', 403, ':runQuery', 'POST', query()],
   ['read a name', 403, '/names/shown'],

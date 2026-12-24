@@ -1,4 +1,5 @@
 // Shown while the database answers: a quiet wall of color where the faces will be.
+import { BETA } from '../lib/site.js'
 import { backdrops, backdropStyle } from '../lib/backdrops.js'
 
 const names = Object.keys(backdrops)
@@ -7,7 +8,7 @@ export default function Loading() {
   return (
     <main className="loading" aria-busy="true">
       <header className="band masthead">
-        <h1>Stereotype</h1>
+        <div className="brand"><h1>Stereotype</h1>{BETA && <span className="beta">Beta</span>}</div>
         <p>A new way to discover music</p>
         <span className="sr-only">Loading</span>
       </header>

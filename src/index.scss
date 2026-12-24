@@ -41,7 +41,6 @@ main:focus { outline: none; }
   gap: 4px 24px;
   padding-block: 20px 18px;
 
-  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.035em; }
 }
 
 .grid {
@@ -164,6 +163,54 @@ img.arriving { opacity: 0; }
 .portrait { touch-action: pan-y pinch-zoom; }
 @keyframes wait { from { opacity: 0.35; } to { opacity: 0.7; } }
 
+// The Beta tag hangs off the name.
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  h1, a { margin: 0; font-size: clamp(34px, 6vw, 52px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; text-decoration: none; }
+}
+.masthead .brand + .pill { margin-left: auto; }
+// The smallest phones: keep the name and the menu on one row.
+@media (max-width: 360px) {
+  .masthead { column-gap: 8px; }
+  .brand :is(h1, a) { font-size: 28px; }
+}
+.beta { margin-top: 0.5em; padding: 1px 8px; border: 1.5px solid currentColor; border-radius: 99px; color: var(--soft); font-size: 12px; line-height: 1.4; }
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 20px max(3vw, 16px);
+  border: 0;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  color: var(--ink);
+
+  &[open] { display: flex; flex-direction: column; animation: fade-in var(--standard) ease both; }
+  > .pill { align-self: flex-end; }
+  nav { margin-block: auto; }
+  a { display: inline-block; padding-block: 6px; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; text-decoration: none; }
+  a:hover, a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+}
+
+.words {
+  max-width: 68ch;
+  padding-block: 24px 40px;
+
+  h1 { margin-bottom: 20px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
+  h2 { margin: 32px 0 8px; font-size: 20px; }
+  p + p { margin-top: 12px; }
+  .points { margin-block: 8px 12px; padding-left: 20px; list-style: disc; }
+  a { text-underline-offset: 3px; }
+}
+
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+footer > a { display: inline-grid; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+footer > a:hover { color: var(--ink); }
+.donate { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 8px 14px; margin-bottom: 8px; color: var(--ink); }
 footer { padding-block: 18px 32px; color: var(--soft); font-size: 14px; }
 footer button { min-height: 44px; padding: 0 4px; margin-left: -4px; text-decoration: underline; text-underline-offset: 3px; }
 footer button:hover { color: var(--ink); }

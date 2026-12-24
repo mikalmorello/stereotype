@@ -4,6 +4,8 @@ import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { backdropStyle } from '../lib/backdrops.js'
+import Brand from '../components/Brand.jsx'
+import Menu from '../components/Menu.jsx'
 import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
@@ -78,11 +80,12 @@ export default function Wall({ savedOnly = false }) {
     <main tabIndex={-1} className={player ? 'wall playing' : 'wall'}>
       <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
         <Pattern name={player?.pattern} />
-        <h1>Stereotype</h1>
+        <Brand heading />
         <p>{savedOnly ? 'The people you’ve saved on this device.' : 'A new way to discover music'}</p>
         {savedOnly
           ? <Link className="pill" to="/">Everyone</Link>
           : <Link className="pill" to="/favorites"><span>Saved (<Count n={saved.length} />)</span></Link>}
+        <Menu />
       </header>
       {shown.length === 0 && (
         <div className="band empty">

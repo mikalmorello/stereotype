@@ -7,13 +7,13 @@ Things still to do are in `TODO.md`, grouped by type.
 ## Waiting on the owner
 Ask for one thing at a time, and confirm it is done before the next.
 
-- On the iMac, run `node scripts/push-profiles.js` to publish nine corrected photo descriptions.
+The list is in `docs/imac-checklist.md`.
 
 
 ## Tasks
 | Task | Status | Next step |
 | --- | --- | --- |
-| User roles (`user`, `admin`, `test`) | Done | `SHOW_TEST_USERS` in `src/lib/profiles.js` hides test users |
+| User roles (`user`, `admin`, `test`) | Done | `BETA` in `src/lib/site.js` hides test users |
 | Test profile tag | Done | |
 | Real photos for test users | Done | |
 | Rule out AI photos | Done | All 40 stock photos are from before August 2022; the build rejects newer ones |
@@ -25,6 +25,10 @@ Ask for one thing at a time, and confirm it is done before the next.
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus `compass-goldfinch` (cropped head). Nine other cropped photos were replaced and cut out on the iMac |
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
 | Accessibility audit and animations switch | Done | Not yet tried with a real screen reader (VoiceOver) |
+| Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
+| Beta switch | Done | `BETA` in `src/lib/site.js` |
+| Donations | Built, hidden | Needs an account and `DONATE_URL` |
+| Database rules that refuse unlimited lists | Written, **not published or tested** | `docs/imac-checklist.md` |
 | Custom domain | Later | Ideas in `docs/domains.md` |
 | Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
@@ -34,6 +38,8 @@ Ask for one thing at a time, and confirm it is done before the next.
 
 ## Decided
 - Spotify's embedded player may play only 30-second previews, even signed in (seen on the owner's iPad). No log-in banner. Phasing Spotify out later is likely.
+- Funded by donations only, no ads.
+- AI may find and describe the site, but not collect the profiles or train on them.
 - Photos go to Cloudinary, not Firebase.
 - Services stay on free plans with no card, so they stop at a limit and never bill.
 - Use the current long-term Node release (`.nvmrc`); do not stay on old versions.
