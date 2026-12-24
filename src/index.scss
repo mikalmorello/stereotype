@@ -7,6 +7,7 @@
   --bold: #c22f5c;
   --tile: #f9c9d3;
   --soft: #6d4a58;
+  --alert: #c22f5c; // red for words
   // One rhythm: presses, then hovers and color, then page changes.
   --quick: 0.15s;
   --standard: 0.3s;
@@ -20,6 +21,7 @@
     --ink: #ffe9ee;
     --tile: #7a2f48;
     --soft: #d3a5b3;
+    --alert: #ff7d9c;
   }
 }
 
@@ -70,7 +72,7 @@ html { scrollbar-gutter: stable; }
 
 .pill:hover { background: var(--ink); color: var(--bg); }
 .pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-.masthead p { margin-right: auto; margin-left: 16px; }
+.masthead p { margin-right: auto; margin-left: 8px; }
 
 // Menu and Close, icons alone, which answers the pointer without blinking.
 .iconed {
@@ -189,6 +191,7 @@ img.arriving { opacity: 0; }
 
 // The Beta tag hangs off the name.
 .brand {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -207,7 +210,8 @@ img.arriving { opacity: 0; }
 @media (max-width: 360px) {
   .brand :is(h1, a) { font-size: 26px; }
 }
-.beta { position: relative; top: 0.2em; padding: 1px 8px; border: 1.5px solid currentColor; border-radius: 99px; color: var(--soft); font-size: 12px; line-height: 1.4; }
+// A quiet note tucked above the last letter, taking no room of its own.
+.beta { position: absolute; top: 2px; right: 0; color: var(--soft); font-size: 9px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; }
 
 .menu {
   width: 100%;
@@ -669,11 +673,12 @@ footer button:hover { color: var(--ink); }
 [data-motion='off']::view-transition-new(*) { animation: none !important; }
 
 // The account page.
-.notice:empty { display: none; }
-.words .notice { margin-bottom: 16px; font-weight: 700; }
+// Kept in the page even when empty, so screen readers hear what arrives in it.
+.words .notice { margin: 0; font-weight: 700; }
+.words .notice:not(:empty) { margin-bottom: 16px; }
 .words > .pill { margin-top: 16px; }
 .solid { background: var(--ink); color: var(--bg); }
-.solid:hover { opacity: 0.85; }
+.solid:hover:not(:disabled) { opacity: 0.85; }
 button:disabled { opacity: 0.4; cursor: default; scale: 1; }
 .account {
   display: grid;
@@ -685,14 +690,14 @@ button:disabled { opacity: 0.4; cursor: default; scale: 1; }
   .label { display: flex; align-items: center; gap: 8px; }
   input, textarea { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 16px; resize: none; transition: border-color var(--standard); }
   input:focus, textarea:focus { border-color: var(--ink); }
-  input[aria-invalid='true'] { border-color: var(--bold); }
+  input[aria-invalid='true'] { border-color: var(--alert); }
   .status { margin-top: 4px; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
-  .wrong { color: var(--bold); font-weight: 700; }
+  .wrong { color: var(--alert); font-weight: 700; }
   .help { width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 50%; font-size: 13px; line-height: 1; }
   .tip { margin-top: 8px; padding: 12px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 14px; animation: rise var(--standard) ease both; }
 }
 .leaving { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
-.quiet { min-height: 44px; color: var(--bold); font-weight: 700; }
+.quiet { min-height: 44px; color: var(--alert); font-weight: 700; }
 .confirm {
   max-width: min(420px, calc(100% - 32px));
   padding: 24px;

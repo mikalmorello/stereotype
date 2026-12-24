@@ -64,6 +64,7 @@ export default function Account() {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   const confirm = useRef(null)
+  const heading = () => document.querySelector('main')?.focus({ preventScroll: true })
 
   useEffect(() => watchUser((next) => { setAccount(undefined); setUser(next) }), [])
   useEffect(() => {
@@ -77,6 +78,8 @@ export default function Account() {
     try {
       await task()
       setNote(done)
+      // The button just used may be gone, so the keyboard is put back at the page.
+      if (task !== signIn) heading()
     } catch (error) {
       if (!quiet.includes(error.code)) setNote('That didn’t work. Please try again.')
     }
@@ -92,17 +95,24 @@ export default function Account() {
           <button className="pill solid" disabled={busy} onClick={() => run(signIn)}>Sign in with Google</button>
         </>
       )}
-      {user && account !== undefined && (
+      {user && (
         <>
-          <p>{account ? 'Saved privately. It doesn’t appear on the site yet.' : 'Both are needed to create your account.'}</p>
-          <Form key={user.uid} user={user} account={account} busy={busy} run={(task) => run(task, 'Saved.')} onSaved={setAccount} />
+          {account === undefined
+            ? !note && <p>Loading your account…</p>
+            : (
+              <>
+                <p>{account ? 'Saved privately. It doesn’t appear on the site yet.' : 'You’re signed in. Both are needed to create your account.'}</p>
+                <Form key={user.uid} user={user} account={account} busy={busy} run={(task) => run(task, 'Saved.')} onSaved={setAccount} />
+              </>
+            )}
+          {/* Always here while signed in, whether or not anything has been saved. */}
           <div className="leaving">
-            <button className="pill" disabled={busy} onClick={() => run(leave)}>{account ? 'Sign out' : 'Cancel and sign out'}</button>
-            {account && <button className="quiet" disabled={busy} onClick={() => confirm.current.showModal()}>Delete account</button>}
+            <button className="pill" disabled={busy} onClick={() => run(leave)}>Sign out</button>
+            <button className="quiet" disabled={busy} onClick={() => confirm.current.showModal()}>Delete account</button>
           </div>
           <dialog ref={confirm} className="confirm" aria-labelledby="confirm-title">
             <h2 id="confirm-title">Delete your account?</h2>
-            <p>Your playlist and bio are removed and you are signed out. This can’t be undone.</p>
+            <p>Your sign-in details and anything you saved here are removed, and you are signed out. This can’t be undone. You can sign in again later.</p>
             <button className="pill solid" onClick={() => { confirm.current.close(); run(() => deleteAccount(user), 'Your account was deleted.') }}>Delete account</button>
             <button className="pill" onClick={() => confirm.current.close()}>Keep it</button>
           </dialog>
