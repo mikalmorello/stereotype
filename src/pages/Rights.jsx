@@ -27,7 +27,7 @@ export default function Rights() {
       <h2>Privacy</h2>
       <p>We don’t sell personal data, show ads, or use your data for anything but running the site.{DONATE_URL && ' Donations go through a separate company, under its own terms.'}</p>
       <p>Who you save and your animation setting stay in your browser. We don’t set cookies or use analytics. Signing in keeps you signed in using your browser’s storage.</p>
-      <p>Other companies help run the site and receive basic details, such as your IP address, when you visit: GitHub (hosting), Google (the database and lettering), Cloudinary (photos){BETA && ', Unsplash (stock photos)'} and Spotify (music). Spotify’s player may set its own cookies, under <a href="https://www.spotify.com/legal/privacy-policy/">its privacy policy</a>.</p>
+      <p>Other companies help run the site and receive basic details, such as your IP address, when you visit: GitHub (hosting), Google (the database and lettering), Cloudinary (photos){BETA && ', Unsplash (stock photos)'}, Spotify (music) and SoundCloud (checks the playlist link on the account page). Spotify’s player may set its own cookies, under <a href="https://www.spotify.com/legal/privacy-policy/">its privacy policy</a>.</p>
 
       <p>Accounts are being tried out. If you sign in with Google, Google’s sign-in service keeps your name, email address and Google picture, and we keep the playlist link and bio you enter. Nothing from an account is shown on the site. Delete your account on the <Link to="/account" viewTransition>account page</Link> to remove all of it.</p>
 

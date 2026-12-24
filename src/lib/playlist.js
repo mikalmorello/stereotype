@@ -4,7 +4,9 @@ const SHAPE = /^https:\/\/(on\.)?soundcloud\.com\/\S+$/
 export const tidyLink = (text) => {
   const link = text.trim()
   if (!link) return ''
-  return /^https?:\/\//i.test(link) ? link.replace(/^http:/i, 'https:') : `https://${link}`
+  const full = /^https?:\/\//i.test(link) ? link.replace(/^http:/i, 'https:') : `https://${link}`
+  // Phone and www addresses are the same pages.
+  return full.replace(/^https:\/\/(www|m)\.soundcloud\.com/i, 'https://soundcloud.com')
 }
 
 export async function checkPlaylist(link, signal) {
