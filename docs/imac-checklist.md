@@ -16,7 +16,7 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 
 ## Google sign-in (Firebase console, project `stereotype-c5a73`)
 - [x] Security > Authentication > Sign-in method: turn on Google, and save
-- [ ] Authentication > Settings > Authorized domains: add `mikalmorello.github.io`
+- [x] Authentication > Settings > Authorized domains: add `mikalmorello.github.io`
 - [ ] Project settings > Your apps: add a web app and give Claude the config it shows. It is not secret
 - [ ] Turn on two-step verification for the Google account that will be admin
 
