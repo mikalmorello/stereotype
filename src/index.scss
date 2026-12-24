@@ -526,11 +526,13 @@ footer button:hover { color: var(--ink); }
     filter: none;
     opacity: 1;
     mask: var(--wave) 0 0 / 200% 12px repeat-x, linear-gradient(#000 0 0) 0 11px / 100% 100% no-repeat;
-    // Still until pointed at: then it flows along one wave and settles.
+    // A small nudge as it arrives, then still until pointed at, when it flows along one wave.
+    animation: settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
     transition: mask-position 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter var(--standard);
   }
   &:hover::before, &:focus-visible::before { filter: brightness(1.12); mask-position: 33.3333% 0, 0 11px; }
 }
+@keyframes settle { from { mask-position: -8% 0, 0 11px; } }
 .eq {
   position: absolute;
   top: 8px;
