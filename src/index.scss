@@ -134,6 +134,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ::view-transition-group(keep) { z-index: 2; }
 .empty { display: grid; justify-items: center; gap: 14px; padding-block: 48px; text-align: center; }
 .test-tag { min-height: 44px; }
+
+// Behind the person: the picture comes later in the page, so it paints over them.
+.hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hearts span { position: absolute; inset: 0; opacity: 0; animation: float ease-in both; }
+.hearts svg { position: absolute; bottom: -32px; fill: #fff; }
+@keyframes float {
+  15% { opacity: 0.75; }
+  50% { translate: var(--sway) -50%; }
+  75% { opacity: 0.55; }
+  100% { opacity: 0; translate: 0 -108%; }
+}
 .drawing { width: 200px; max-width: 70%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .count { display: inline-block; }
 
