@@ -10,7 +10,7 @@ export default function Hearts() {
         const across = ((i * 7) % COUNT) / COUNT
         const size = 16 + ((i * 5) % 4) * 7
         return (
-          <span key={i} style={{ animationDelay: `${i * 0.07}s`, animationDuration: `${1.8 + (i % 3) * 0.3}s`, '--sway': `${i % 2 ? 18 : -18}px` }}>
+          <span key={i} style={{ animationDelay: `${i * 0.07}s`, animationDuration: `${2.2 + (i % 3) * 0.3}s`, '--sway': `${i % 2 ? 18 : -18}px` }}>
             <svg width={size} height={size} viewBox="0 0 24 24" style={{ left: `${4 + across * 88}%` }}>
               <path d={HEART} />
             </svg>
