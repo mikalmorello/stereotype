@@ -6,6 +6,7 @@ import { toggleFavorite, useFavorites } from '../lib/favorites.js'
 import { backdropStyle } from '../lib/backdrops.js'
 import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
+import Hearts from '../components/Hearts.jsx'
 import NotFound from './NotFound.jsx'
 import { stillness } from '../lib/motion.js'
 
@@ -58,6 +59,14 @@ export default function Profile() {
     for (const step of [-1, 1]) preloadFace(getNeighbor(slug, step), 1200)
   }, [slug, profile])
 
+  // Which person was just saved, and a count so each save starts the hearts afresh.
+  const [burst, setBurst] = useState(null)
+  useEffect(() => {
+    if (!burst) return
+    const done = setTimeout(() => setBurst(null), 3600)
+    return () => clearTimeout(done)
+  }, [burst])
+
   // A sideways swipe on the portrait goes to the neighbor; up and down still scrolls.
   const touch = useRef(null)
   const swipeStart = (e) => { touch.current = e.touches.length === 1 ? e.touches[0] : null }
@@ -89,12 +98,14 @@ export default function Profile() {
         onTouchEnd={swipeEnd}
       >
         <Pattern name={profile.pattern} />
+        {burst?.slug === slug && saved && <Hearts key={burst.n} />}
         <Face key={slug} profile={profile} width={1200} />
         {profile.role === 'test' && <TestTag key={`t-${slug}`} />}
         {/* Keeping someone happens on their picture, and floods it with color. */}
         <button key={`k-${slug}`} className="keep" aria-pressed={saved} onClick={(e) => {
           // The heart pops when someone is saved, not each time their page opens.
           if (!saved && !stillness()) e.currentTarget.querySelector('svg').animate({ scale: [1, 1.5, 1] }, { duration: 400, easing: 'ease-out' })
+          if (!saved && !stillness()) setBurst((last) => ({ slug, n: (last?.n ?? 0) + 1 }))
           toggleFavorite(slug)
         }}>
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
