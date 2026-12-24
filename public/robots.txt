@@ -1,0 +1,13 @@
+# Stereotype: find new music through people.
+#
+# Welcome: finding this site, describing it and linking to it.
+# Not allowed: collecting or storing the profiles (photos, bios, playlists, likes),
+# building datasets from them, or training AI on them. Full terms: /rights
+#
+# Crawlers only read this file at the root of a domain, so it takes effect once
+# the site has its own. Until then the same rules are in each page's head.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /p/
+Allow: /

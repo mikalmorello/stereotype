@@ -30,7 +30,7 @@ Add an entry to `src/data/profiles.json`:
 
 `slug` is the link: run `npm run handle` for a new one. It never uses the person's name.
 
-`role` is `user`, `admin` or `test`. To take all test users off the site, set `SHOW_TEST_USERS` to `false` in `src/lib/profiles.js`.
+`role` is `user`, `admin` or `test`. To take all test users off the site, set `BETA` to `false` in `src/lib/site.js`. That also removes the Beta tag.
 
 `pattern` is optional and picks the background shown while music plays; the choices are in `src/lib/patterns.js`.
 

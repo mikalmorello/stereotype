@@ -3,8 +3,9 @@ import { flushSync } from 'react-dom'
 import { Outlet, useLocation, useMatch } from 'react-router-dom'
 import { getProfile } from '../lib/profiles.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
-import { toggleMotion, useStillness } from '../lib/motion.js'
+import { countOpened } from '../lib/visits.js'
 import Dock from './Dock.jsx'
+import Footer from './Footer.jsx'
 import SkipToPlayer from './SkipToPlayer.jsx'
 
 const silent = { slug: null, playing: false, track: 0 }
@@ -48,7 +49,7 @@ export default function Layout() {
     }
   }, [pathname, viewed])
 
-  const still = useStillness()
+  useEffect(() => { if (viewed) countOpened() }, [viewed])
 
   // One player for the person being viewed and one for whoever is playing. Sorted so
   // React never reorders them: moving a Spotify iframe in the page reloads it.
@@ -60,9 +61,7 @@ export default function Layout() {
       {mini && <SkipToPlayer slug={now.slug}>Go to what’s playing</SkipToPlayer>}
       <p className="sr-only" role="status">{spoken}</p>
       <Outlet context={now} />
-      <footer className="band">
-        <button onClick={toggleMotion}>{still ? 'Turn on animations' : 'Turn off animations'}</button>
-      </footer>
+      <Footer />
       {slugs.map((slug) => (
         <Dock
           key={slug}
