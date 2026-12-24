@@ -2,6 +2,18 @@
 
 The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checklist.md`. Bigger ideas, with subtasks, risks and costs: `docs/plans.md`. Add new items here as they come up; pick them up one at a time.
 
+## Questions for the owner
+Left 2026-12-24. Answer any time, one at a time.
+1. Does the new wave look right on your phone (height, shape, movement)?
+2. Can you try signing in at `/account`?
+3. What minimum age for accounts?
+4. Should new profiles wait for your approval? Assumed yes.
+5. Photo uploads need a setup strangers can't abuse. OK to work that out next? It stays free.
+6. Limit the Firebase web key to the site's address? It isn't a secret, but it is good practice. A wrong setting would break sign-in, so it would be tested straight after.
+7. What goes in the space above the wave?
+8. Will you design the fix for the headroom on tall screens?
+9. Should the Close button lose its word too?
+
 ## Design
 - [ ] Favicon: design the real one with the custom branding, replacing the placeholder heart (`public/favicon.svg`)
 - [ ] Create-an-account page: on a first sign-in, photo, playlist link and short bio are required before an account is made. People can also delete their account, which signs them out. First mock-up sent 2026-12-24, awaiting the owner's view. The SoundCloud playlist field needs a hint, a help tip and validation (public playlist, `/sets/` link). Test SoundCloud playback on real devices, signed out, before building: SoundCloud Go tracks play only 30 seconds in embeds.
