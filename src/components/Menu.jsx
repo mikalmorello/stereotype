@@ -6,7 +6,6 @@ import { wasSignedIn } from '../lib/signedIn.js'
 // The third value marks pages whose heading is the word itself.
 const links = [
   ['/', 'Home'],
-  ['/favorites', 'Saved'],
   ['/about', 'About', true],
   ['/contact', 'Contact', true],
 ]
