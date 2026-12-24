@@ -15,7 +15,7 @@ export default function About() {
       <p>We don’t sell it, and we only use it to run the site. <Link to="/rights" viewTransition>Usage rights and privacy</Link></p>
 
       <h2>Who made it</h2>
-      <p>Designed by <a href={DESIGNER.url}>{DESIGNER.name}</a>. The code was generated with an AI coding platform.</p>
+      <p>Designed by hand by <a href={DESIGNER.url}>{DESIGNER.name}</a>, and built with AI-assisted coding.</p>
 
       {DONATE_URL && (
         <>
