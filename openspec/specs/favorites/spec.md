@@ -21,7 +21,7 @@ The site SHALL list everyone saved and SHALL NOT distort any face to mark it.
 - **THEN** only saved profiles appear, or a note that nothing is saved yet
 
 ### Requirement: Saved people are marked by more than color
-On the wall, a saved person's color SHALL reach only partway up behind them with a wavy top, without an icon over the picture, and their description SHALL say they are saved.
+On the wall, a saved person's color SHALL reach about three quarters of the way up behind them with a smooth, even wavy top that moves only briefly, on arrival or when pointed at, without an icon over the picture, and their description SHALL say they are saved.
 
 #### Scenario: Color-blind visitor
 - **WHEN** someone who cannot tell the colors apart looks at the wall
