@@ -650,3 +650,41 @@ footer button:hover { color: var(--ink); }
 [data-motion='off']::view-transition-group(*),
 [data-motion='off']::view-transition-old(*),
 [data-motion='off']::view-transition-new(*) { animation: none !important; }
+
+// The account page.
+.notice:empty { display: none; }
+.words .notice { margin-bottom: 16px; font-weight: 700; }
+.words > .pill { margin-top: 16px; }
+.solid { background: var(--ink); color: var(--bg); }
+.solid:hover { opacity: 0.85; }
+button:disabled { opacity: 0.4; cursor: default; scale: 1; }
+.account {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+  margin-top: 20px;
+
+  label { font-weight: 700; }
+  .label { display: flex; align-items: center; gap: 8px; }
+  input, textarea { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 16px; resize: none; transition: border-color var(--standard); }
+  input:focus, textarea:focus { border-color: var(--ink); }
+  input[aria-invalid='true'] { border-color: var(--bold); }
+  .status { margin-top: 4px; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+  .wrong { color: var(--bold); font-weight: 700; }
+  .help { width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 50%; font-size: 13px; line-height: 1; }
+  .tip { margin-top: 8px; padding: 12px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 14px; animation: rise var(--standard) ease both; }
+}
+.leaving { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.quiet { min-height: 44px; color: var(--bold); font-weight: 700; }
+.confirm {
+  max-width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--bg);
+  color: var(--ink);
+
+  &::backdrop { background: color-mix(in srgb, #2a0d1a 55%, transparent); }
+  &[open] { display: grid; gap: 12px; animation: rise var(--standard) ease both; }
+  h2 { margin: 0; }
+}
