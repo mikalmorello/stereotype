@@ -4,6 +4,7 @@ The running list, grouped by type. Add new items here as they come up; pick them
 
 ## Design
 - [ ] Tall screens: too much space above the person's head, because the picture sits at the bottom of a full-height panel. The owner likes full height. Six mock-ups on 2026-12-24 were all rejected; the owner may design it.
+- [ ] Saved people on the wall are marked by color alone; people who are color-blind may miss it. Needs a design choice.
 
 ## Features
 - [ ] Spoken playlist intro, 5 to 6 seconds (needs accounts): `openspec/changes/add-voice-intro`

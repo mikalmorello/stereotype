@@ -8,20 +8,25 @@ import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Hearts from '../components/Hearts.jsx'
 import NotFound from './NotFound.jsx'
+import SkipToPlayer from '../components/SkipToPlayer.jsx'
 import { stillness } from '../lib/motion.js'
+import { useTitle } from '../lib/title.js'
 
 // Tapping the tag explains it, for screens with no mouse to hover.
 function TestTag() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button className="test-tag" aria-expanded={open} onClick={() => setOpen(!open)} onBlur={() => setOpen(false)}>
+      <button className="test-tag" aria-expanded={open} onClick={() => setOpen(!open)} onBlur={() => setOpen(false)}
+        // Escape closes the note first, before it means "back to the wall".
+        onKeyDown={(e) => { if (open && e.key === 'Escape') { e.stopPropagation(); setOpen(false) } }}>
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9" />
         </svg>
         Test profile
       </button>
-      {open && <p className="test-note" role="status">Not a real member. The bio and music are made up.</p>}
+      {/* Always present, because screen readers only announce changes inside a region they know. */}
+      <div role="status">{open && <p className="test-note">Not a real member. The bio and music are made up.</p>}</div>
     </>
   )
 }
@@ -31,6 +36,7 @@ export default function Profile() {
   const navigate = useNavigate()
   const profile = getProfile(slug)
   const saved = useFavorites().includes(slug)
+  useTitle(profile && (profile.blurb ?? 'Profile'))
   // Where "back" goes: the wall, or their saved people if that is where they came from.
   const list = useLocation().state?.list ?? '/'
 
@@ -88,6 +94,7 @@ export default function Profile() {
 
   return (
     <main
+      tabIndex={-1}
       className={playing ? 'profile playing' : 'profile'}
       style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
     >
@@ -129,6 +136,7 @@ export default function Profile() {
           </Link>
           <Link to={`/p/${getNeighbor(slug, -1).slug}`} state={{ list }} viewTransition aria-label="Previous person">←</Link>
           <Link to={`/p/${getNeighbor(slug, 1).slug}`} state={{ list }} viewTransition aria-label="Next person">→</Link>
+          <SkipToPlayer slug={slug}>Go to the playlist</SkipToPlayer>
         </nav>
         {/* Names are for admin use only and never shown. */}
         <h1 key={`h-${slug}`} className={profile.blurb ? 'blurb' : 'sr-only'}>{profile.blurb ?? 'Profile'}</h1>
@@ -137,7 +145,7 @@ export default function Profile() {
         {likes.length > 0 && (
           <section key={`l-${slug}`} className="likes">
             <h2>They like</h2>
-            <ul>
+            <ul role="list">
               {likes.map((p) => (
                 <li key={p.slug}>
                   <Link to={`/p/${p.slug}`} state={{ list }} viewTransition style={backdropStyle(p.backdrop)}>

@@ -8,6 +8,7 @@ import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
 import { stillness } from '../lib/motion.js'
+import { useTitle } from '../lib/title.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
@@ -61,6 +62,7 @@ export default function Wall({ savedOnly = false }) {
   const shown = savedOnly ? saved : all
   const now = useOutletContext()
   const player = now.playing ? getProfile(now.slug) : null
+  useTitle(savedOnly ? 'Saved people' : '')
 
   // Runs before the transition takes its picture, so the face has somewhere to land.
   useLayoutEffect(() => {
@@ -73,7 +75,7 @@ export default function Wall({ savedOnly = false }) {
   }, [from, savedOnly])
 
   return (
-    <main className={player ? 'wall playing' : 'wall'}>
+    <main tabIndex={-1} className={player ? 'wall playing' : 'wall'}>
       <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
         <Pattern name={player?.pattern} />
         <h1>Stereotype</h1>
@@ -88,18 +90,20 @@ export default function Wall({ savedOnly = false }) {
           <p>Nothing saved yet. Open a face and press Save.</p>
         </div>
       )}
-      <ul className="grid">
-        {shown.map((p, i) => (
-          <Tile
-            key={p.slug}
-            playing={player?.slug === p.slug}
-            profile={p}
-            eager={i < 8}
-            saved={favorites.includes(p.slug)}
-            list={savedOnly ? '/favorites' : '/'}
-          />
-        ))}
-      </ul>
+      {shown.length > 0 && (
+        <ul className="grid" role="list">
+          {shown.map((p, i) => (
+            <Tile
+              key={p.slug}
+              playing={player?.slug === p.slug}
+              profile={p}
+              eager={i < 8}
+              saved={favorites.includes(p.slug)}
+              list={savedOnly ? '/favorites' : '/'}
+            />
+          ))}
+        </ul>
+      )}
     </main>
   )
 }
