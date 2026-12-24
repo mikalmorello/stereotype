@@ -21,7 +21,7 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 - [x] Turn on two-step verification for the Google account that will be admin (the owner confirmed it is on, 2026-12-24)
 
 ## Accessibility
-- [ ] Try the site with VoiceOver, on the iPhone or the Mac (Command-F5)
+- [x] VoiceOver try: skipped by the owner, 2026-12-24
 
 ## Donations
 - [x] Ko-fi account opened (ko-fi.com/mikalmorello)

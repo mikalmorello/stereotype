@@ -24,7 +24,7 @@ The list is in `docs/imac-checklist.md`.
 | Move profiles into Firebase | Done | The site reads from it, with `profiles.json` as fallback. After editing that file, run `node scripts/push-profiles.js` |
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus `compass-goldfinch` (cropped head). Nine other cropped photos were replaced and cut out on the iMac |
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
-| Accessibility audit and animations switch | Done | Not yet tried with a real screen reader (VoiceOver) |
+| Accessibility audit and animations switch | Done | Not tried with a real screen reader; the owner chose to skip that |
 | Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
 | Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |
 | Beta switch | Done | `BETA` in `src/lib/site.js` |
