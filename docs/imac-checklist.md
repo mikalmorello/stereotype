@@ -24,8 +24,9 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 - [ ] Try the site with VoiceOver, on the iPhone or the Mac (Command-F5)
 
 ## Donations
-- [ ] Decide on Ko-fi (or another), and open the account. It needs your own PayPal or Stripe
-- [ ] Give Claude the page link. It goes in `DONATE_URL` in `src/lib/site.js`, and the button and message appear
+- [x] Ko-fi account opened (ko-fi.com/mikalmorello)
+- [ ] Later: connect PayPal or Stripe on Ko-fi, and set tips to the 0% fee option
+- [ ] After payments are connected, put the page link in `DONATE_URL` in `src/lib/site.js`, and the button and message appear
 
 ## Accounts to check
 - [x] GitHub plan is Free (checked 2026-12-24), so the repo must stay public for the site to publish
