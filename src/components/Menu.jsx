@@ -8,7 +8,6 @@ const links = [
   ['/', 'Home'],
   ['/favorites', 'Saved'],
   ['/about', 'About', true],
-  ['/rights', 'Usage rights and privacy', true],
   ['/contact', 'Contact', true],
 ]
 
