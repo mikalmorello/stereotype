@@ -32,7 +32,7 @@ export default function Rights() {
       <p>Accounts are being tried out. If you sign in with Google, Google’s sign-in service keeps your name, email address and Google picture, and we keep the playlist link and bio you enter. Nothing from an account is shown on the site. Delete your account on the <Link to="/account" viewTransition>account page</Link> to remove all of it.</p>
 
       <h2>Taking a profile down</h2>
-      <p>If a profile is yours and you want it gone, <Link to="/about#contact" viewTransition>get in touch</Link> and we’ll remove it.</p>
+      <p>If a profile is yours and you want it gone, <Link to="/contact" viewTransition>get in touch</Link> and we’ll remove it.</p>
     </Page>
   )
 }

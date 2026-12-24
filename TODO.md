@@ -34,7 +34,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Phase two: own domain and hosting, private repo, Cloudflare, AI-drafted photo descriptions, leave beta
 
 ## To check later
-- [ ] Accounts: sign in for real at `/account` on the phone and computer, save, change, delete (then link it from the menu)
+- [ ] Accounts: sign in for real at `/account` on the phone and computer, save, change, delete
 - [ ] Accounts: decide a minimum age before linking the page
 - [ ] SoundCloud playback on real devices, signed out, including paid "Go" songs (30 seconds when embedded)
 - [ ] Hiding a profile when its playlist is made private or deleted (only a made-up link was tried)

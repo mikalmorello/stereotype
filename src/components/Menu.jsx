@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { DONATE_URL } from '../lib/site.js'
+import { wasSignedIn } from '../lib/signedIn.js'
 
 // The third value marks pages whose heading is the word itself.
 const links = [
@@ -8,7 +9,7 @@ const links = [
   ['/favorites', 'Saved'],
   ['/about', 'About', true],
   ['/rights', 'Usage rights and privacy', true],
-  ['/about#contact', 'Contact'],
+  ['/contact', 'Contact', true],
 ]
 
 // A native dialog: the browser keeps focus inside, closes it on Escape and returns focus after.
@@ -37,7 +38,7 @@ export default function Menu() {
         </button>
         <nav aria-label="Site">
           <ul role="list">
-            {links.map(([to, label, isHeading]) => {
+            {[...links, ['/account', wasSignedIn() ? 'Account' : 'Sign in', true]].map(([to, label, isHeading]) => {
               const current = location.pathname + location.hash === to
               return (
                 <li key={to}>

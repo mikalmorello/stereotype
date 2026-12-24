@@ -1,15 +1,8 @@
-import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import Page from '../components/Page.jsx'
-import { BETA, CONTACT_URL, DESIGNER, DONATE_URL } from '../lib/site.js'
+import { BETA, DESIGNER, DONATE_URL } from '../lib/site.js'
 
 export default function About() {
-  const { hash, key } = useLocation()
-  useEffect(() => {
-    if (hash === '#contact') document.getElementById('contact')?.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [hash, key])
-
   return (
     <Page title="About">
       <p>Stereotype is a way to find new music through people. Pick someone by their look, then hear the playlist that represents them.</p>
@@ -23,9 +16,6 @@ export default function About() {
 
       <h2>Who made it</h2>
       <p>Designed by <a href={DESIGNER.url}>{DESIGNER.name}</a>. The code was generated with an AI coding platform.</p>
-
-      <h2 id="contact">Contact</h2>
-      <p>To have a profile removed, or for anything else, <a href={CONTACT_URL}>send a message through GitHub</a>. Messages there are public and need a GitHub account, so please leave out private details. The link to the profile is enough.</p>
 
       {DONATE_URL && (
         <>

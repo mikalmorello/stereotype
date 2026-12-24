@@ -238,7 +238,7 @@ img.arriving { opacity: 0; }
   @starting-style { &[open] { opacity: 0; } }
   // The links arrive one after another, like the details on a profile.
   li { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  @for $i from 2 through 6 { li:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.04}s; } }
+  @for $i from 2 through 7 { li:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.04}s; } }
   > .pill { align-self: flex-end; }
   nav { margin-block: auto; }
   a { display: inline-block; padding-block: 6px; font-weight: 700; }
