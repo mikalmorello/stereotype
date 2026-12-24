@@ -30,6 +30,8 @@ ul, ol { list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 main:focus { outline: none; }
+// Room is always kept for a scrollbar, so nothing shifts sideways between short and long pages.
+html { scrollbar-gutter: stable; }
 
 .band { padding-inline: max(3vw, 16px); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -38,9 +40,8 @@ main:focus { outline: none; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 24px;
+  gap: 4px 8px; // the buttons sit together
   padding-block: 20px 18px;
-
 }
 
 .grid {
@@ -69,7 +70,7 @@ main:focus { outline: none; }
 
 .pill:hover { background: var(--ink); color: var(--bg); }
 .pill[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-.masthead p { margin-right: auto; }
+.masthead p { margin-right: auto; margin-left: 16px; }
 
 // Menu and Close, icons alone, which answers the pointer without blinking.
 .iconed {
@@ -84,7 +85,8 @@ main:focus { outline: none; }
 .bars:is(:hover, :focus-visible) path:nth-child(3) { transform: scaleX(0.85); }
 .cross svg { transition: rotate var(--standard) ease; }
 .cross:is(:hover, :focus-visible) svg { rotate: 90deg; }
-.masthead .pill { align-self: center; }
+// The buttons keep one spot on every page, exactly where Close appears when the menu opens.
+.masthead .pill { align-self: flex-start; }
 
 .test-tag {
   position: absolute;
@@ -182,19 +184,18 @@ img.arriving { opacity: 0; }
   align-items: flex-start;
   gap: 8px;
 
-  h1, a { margin: 0; font-size: clamp(34px, 6vw, 52px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; text-decoration: none; }
+  h1, a { margin: 0; font-size: clamp(34px, 6vw, 52px); font-weight: 700; line-height: 44px; letter-spacing: -0.035em; text-decoration: none; }
 }
 .masthead .brand + .pill { margin-left: auto; }
 // Phones: the name and the buttons share the top row, buttons at the right, the line beneath.
 @media (max-width: 560px) {
-  .masthead { align-items: center; column-gap: 8px; }
+  .masthead { align-items: center; }
   .masthead .brand { margin-right: auto; }
-  .masthead p { order: 1; flex-basis: 100%; margin-top: 4px; }
+  .masthead p { order: 1; flex-basis: 100%; margin: 4px 0 0; }
   .brand :is(h1, a) { font-size: 30px; }
 }
 // The smallest phones: keep the name and the menu on one row.
 @media (max-width: 360px) {
-  .masthead { column-gap: 8px; }
   .brand :is(h1, a) { font-size: 26px; }
 }
 .beta { margin-top: 0.5em; padding: 1px 8px; border: 1.5px solid currentColor; border-radius: 99px; color: var(--soft); font-size: 12px; line-height: 1.4; }
