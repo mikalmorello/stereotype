@@ -25,6 +25,7 @@ Nothing right now.
 | Custom domain | Later | Ideas in `docs/domains.md` |
 | Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
+| Voice intro for a playlist (5 to 6 seconds) | Later, needs accounts | `openspec/changes/add-voice-intro` |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided

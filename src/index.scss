@@ -138,11 +138,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 // Behind the person: the picture comes later in the page, so it paints over them.
 .hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hearts span { position: absolute; inset: 0; opacity: 0; animation: float ease-in both; }
-.hearts svg { position: absolute; bottom: -32px; fill: #fff; }
+.hearts svg { position: absolute; bottom: -32px; fill: color-mix(in srgb, var(--bold) 65%, #000); }
 @keyframes float {
-  15% { opacity: 0.75; }
+  15% { opacity: 0.9; }
   50% { translate: var(--sway) -50%; }
-  75% { opacity: 0.55; }
+  75% { opacity: 0.7; }
   100% { opacity: 0; translate: 0 -108%; }
 }
 .drawing { width: 200px; max-width: 70%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
