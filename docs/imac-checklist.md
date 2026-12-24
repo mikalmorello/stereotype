@@ -15,7 +15,7 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 - [x] In the Firebase console, confirm the plan still says Spark (free, no card)
 
 ## Google sign-in (Firebase console, project `stereotype-c5a73`)
-- [ ] Security > Authentication > Sign-in method: turn on Google, and save
+- [x] Security > Authentication > Sign-in method: turn on Google, and save
 - [ ] Authentication > Settings > Authorized domains: add `mikalmorello.github.io`
 - [ ] Project settings > Your apps: add a web app and give Claude the config it shows. It is not secret
 - [ ] Turn on two-step verification for the Google account that will be admin
