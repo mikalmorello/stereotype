@@ -158,6 +158,8 @@ html { scrollbar-gutter: stable; }
   transition: scale var(--quick), background-color var(--standard), color var(--standard);
 
   path { fill: transparent; stroke: currentColor; stroke-width: 2; transition: fill 0.3s; }
+  // Room for the longer word, so the heart does not shift when "Save" becomes "Saved".
+  span { min-width: 3.1em; text-align: left; }
   &:hover { scale: 1.05; }
   &:active { scale: 0.96; }
   &[aria-pressed='true'] { background: #2a0d1a; color: #fff; }
@@ -656,8 +658,9 @@ footer button:hover { color: var(--ink); }
 // A quick swap, so two sizes of the same word are not seen on top of each other.
 ::view-transition-old(heading) { animation: fade-out 0.12s ease both; }
 ::view-transition-new(heading) { animation: fade-in 0.12s ease both; }
-::view-transition-old(root) { animation: fade-out 0.2s ease both; }
-::view-transition-new(root) { animation: fade-in 0.3s 0.06s ease both; }
+// The old page is nearly gone before the new one shows, so their words never pile up.
+::view-transition-old(root) { animation: fade-out 0.12s ease both; }
+::view-transition-new(root) { animation: fade-in 0.26s 0.1s ease both; }
 
 // The details arrive one after another, just behind the face.
 .info > :not(nav, .ambient, .pattern) { animation: rise var(--slow) var(--ease) 0.12s both; }
