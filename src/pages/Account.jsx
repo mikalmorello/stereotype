@@ -93,7 +93,7 @@ export default function Account() {
       {user === null && (
         <>
           <p>To sign in or create an account, you need an existing Google account. The first time, you’ll add a playlist and a short bio to finish.</p>
-          <p>Your page won’t appear on the site yet: photos and approval come first.</p>
+          <p>We’re in beta: accounts are reviewed before going live. Photos come later.</p>
           <button className="pill solid" disabled={busy} onClick={() => run(signIn)}>Sign in with Google</button>
         </>
       )}
@@ -103,7 +103,7 @@ export default function Account() {
             ? !note && <p>Loading your account…</p>
             : (
               <>
-                <p>{account ? 'Saved privately. It doesn’t appear on the site yet.' : 'You’re signed in. Both are needed to create your account.'}</p>
+                <p>{account ? 'Saved privately. We’re in beta, so it’s reviewed before going live.' : 'You’re signed in. Both are needed to create your account.'}</p>
                 <Form key={user.uid} user={user} account={account} busy={busy} run={(task) => run(task, 'Saved.')} onSaved={setAccount} />
               </>
             )}
