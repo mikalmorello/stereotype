@@ -8,7 +8,7 @@ export default function About() {
       <p>Stereotype is a way to find new music through people. Pick someone by their look, then hear the playlist that represents them.</p>
 
       <h2>Made by humans, for humans</h2>
-      <p>We want real people, real photos and playlists someone actually put together. AI-generated profiles, pictures and playlists aren’t welcome, and we do our best to keep them out.</p>
+      <p>We want real people, real photos and playlists someone actually put together. AI-generated profiles, pictures and playlists aren’t welcome, and we do our best to keep them out. Choose a picture of yourself that goes with your playlist.</p>
       {BETA && <p>The site is still in beta, so most people here are test profiles, with stock photos and made-up bios and music. Each one is labeled.</p>}
 
       <h2>Your data</h2>
