@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useOutletContext, useViewTransitionState } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
 import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
@@ -10,22 +10,13 @@ import SavedLink from '../components/SavedLink.jsx'
 import Face from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
-import { stillness } from '../lib/motion.js'
 import { useTitle } from '../lib/title.js'
 import { wasSignedIn } from '../lib/signedIn.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
 
-// When to open a saved person's page: their wave is nearly at the top by then.
-const FILL = 350
-
 function Tile({ profile: p, eager, saved, list, playing }) {
-  // A saved person's color fills up first, so their full page follows from what was there.
-  const [filling, setFilling] = useState(false)
-  const navigate = useNavigate()
-  const waiting = useRef()
-  useEffect(() => () => clearTimeout(waiting.current), [])
   // Only the face being opened or closed is carried across the page change.
   const moving = useViewTransitionState(`/p/${p.slug}`)
 
@@ -35,17 +26,9 @@ function Tile({ profile: p, eager, saved, list, playing }) {
         id={`tile-${p.slug}`}
         to={`/p/${p.slug}`}
         state={{ list }}
-        className={[saved && 'saved', filling && 'filling', playing && 'now', moving && 'moving'].filter(Boolean).join(' ') || undefined}
+        className={[saved && 'saved', playing && 'now', moving && 'moving'].filter(Boolean).join(' ') || undefined}
         viewTransition
-        onClick={(e) => {
-          scrolled[list] = window.scrollY
-          // A new tab or window opens as usual.
-          if (!saved || stillness() || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-          e.preventDefault()
-          setFilling(true)
-          clearTimeout(waiting.current)
-          waiting.current = setTimeout(() => navigate(`/p/${p.slug}`, { state: { list }, viewTransition: true }), FILL)
-        }}
+        onClick={() => { scrolled[list] = window.scrollY }}
         style={{ ...backdropStyle(p.backdrop), viewTransitionName: moving ? 'face' : undefined }}
       >
         <Face

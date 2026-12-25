@@ -564,8 +564,6 @@ footer button:hover { color: var(--ink); }
     // The rise matches the color that floods a picture on saving: same speed, same curve.
     transition: translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter var(--standard);
   }
-  // On the way to their page: the wave rises out of the top.
-  &.filling::before { translate: 0 calc(-21.667% - 12px); } // 26% of the picture
   &:hover::before, &:focus-visible::before { filter: brightness(1.12); }
 }
 .eq {
@@ -661,6 +659,11 @@ footer button:hover { color: var(--ink); }
 // The old page is nearly gone before the new one shows, so their words never pile up.
 ::view-transition-old(root) { animation: fade-out 0.12s ease both; }
 ::view-transition-new(root) { animation: fade-in 0.26s 0.1s ease both; }
+
+// Opening someone saved: their color shoots to the top while the tile grows, adding no wait.
+:root:has(.portrait.saved)::view-transition-old(face) { animation: none; }
+:root:has(.portrait.saved)::view-transition-new(face) { animation: flood 0.18s var(--ease) both; mix-blend-mode: normal; }
+@keyframes flood { from { clip-path: inset(74% 0 0); } to { clip-path: inset(0); } }
 
 // The details arrive one after another, just behind the face.
 .info > :not(nav, .ambient, .pattern) { animation: rise var(--slow) var(--ease) 0.12s both; }
