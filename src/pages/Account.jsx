@@ -3,6 +3,7 @@ import Page from '../components/Page.jsx'
 import { deleteAccount, leave, readAccount, saveAccount, signIn, watchUser } from '../lib/account.js'
 import { checkPlaylist, tidyLink } from '../lib/playlist.js'
 import { rememberSignIn, wasSignedIn } from '../lib/signedIn.js'
+import { BETA } from '../lib/site.js'
 
 const BIO = 100
 // Closing the sign-in window is a choice, not a fault.
@@ -93,7 +94,7 @@ export default function Account() {
       {user === null && (
         <>
           <p>To sign in or create an account, you need an existing Google account. The first time, you’ll add a playlist and a short bio to finish.</p>
-          <p>We’re in beta: accounts are reviewed before going live. Photos come later.</p>
+          {BETA && <p>We’re in beta: accounts are reviewed before going live. Photos come later.</p>}
           <button className="pill solid" disabled={busy} onClick={() => run(signIn)}>Sign in with Google</button>
         </>
       )}
@@ -103,7 +104,7 @@ export default function Account() {
             ? !note && <p>Loading your account…</p>
             : (
               <>
-                <p>{account ? 'Saved privately. We’re in beta, so it’s reviewed before going live.' : 'You’re signed in. Both are needed to create your account.'}</p>
+                <p>{account ? (BETA ? 'Saved privately. We’re in beta, so it’s reviewed before going live.' : 'Saved.') : 'You’re signed in. Both are needed to create your account.'}</p>
                 <Form key={user.uid} user={user} account={account} busy={busy} run={(task) => run(task, 'Saved.')} onSaved={setAccount} />
               </>
             )}
