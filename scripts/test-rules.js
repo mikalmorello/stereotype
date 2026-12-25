@@ -68,6 +68,27 @@ cases.push(
   ['delete my account', 200, '/accounts/me', 'DELETE', undefined, as('me')],
 )
 
+const entry = (bytes, more = {}) => doc({
+  link: { stringValue: 'https://soundcloud.com/a/sets/b' },
+  image: { bytesValue: Buffer.alloc(bytes, 1).toString('base64') },
+  ...more,
+})
+const mine = '/accounts/me/playlists/default'
+cases.push(
+  ['add my playlist and photo', 200, mine, 'PATCH', entry(1000), as('me')],
+  ['read it', 200, mine, 'GET', undefined, as('me')],
+  ['read another person’s', 403, mine, 'GET', undefined, as('you')],
+  ['read one signed out', 403, mine],
+  ['write another person’s', 403, mine, 'PATCH', entry(10), as('you')],
+  ['a second playlist, not yet', 403, '/accounts/me/playlists/two', 'PATCH', entry(10), as('me')],
+  ['a photo that is too big', 403, mine, 'PATCH', entry(307201), as('me')],
+  ['extra fields', 403, mine, 'PATCH', entry(10, { role: { stringValue: 'admin' } }), as('me')],
+  ['words in place of a photo', 403, mine, 'PATCH', entry(10, { image: { stringValue: 'x' } }), as('me')],
+  ['another kind of link', 403, mine, 'PATCH', entry(10, { link: { stringValue: 'https://example.com/x' } }), as('me')],
+  ['delete another person’s', 403, mine, 'DELETE', undefined, as('you')],
+  ['delete mine', 200, mine, 'DELETE', undefined, as('me')],
+)
+
 let failed = 0
 for (const [label, expected, path, method, body, headers] of cases) {
   const { status } = await call(path, method, body, headers)

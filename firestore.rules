@@ -24,6 +24,22 @@ service cloud.firestore {
         && request.resource.data.bio.size() > 0
         && request.resource.data.bio.size() <= 100;
     }
+    // A playlist with the picture that goes with it. One for now, "default". The site shrinks
+    // the picture before sending it: at most 300 KB, private until someone has looked at it.
+    match /accounts/{uid}/playlists/{id} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine() && id == 'default'
+        && request.resource.data.keys().hasOnly(['link', 'image'])
+        && request.resource.data.link is string
+        && request.resource.data.link.size() <= 300
+        && request.resource.data.link.matches('https://(on[.])?soundcloud[.]com/.+')
+        && request.resource.data.image is bytes
+        && request.resource.data.image.size() <= 307200;
+    }
     // Everything else stays closed, including `names`, which is for admins only.
   }
 }
