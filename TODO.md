@@ -54,6 +54,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Curated holiday characters, such as Santa Claus, with music for that time of year. To decide: how their picture is made (no AI images), how they are labeled, and when they show
 
 ## Services and setup
+- [ ] **On the Mac:** publish the new database rule to turn on photo upload (`docs/imac-checklist.md`, "Turn on photo upload")
 - [ ] Donations: connect PayPal or Stripe on Ko-fi, set tips to 0%, style the page, then set `DONATE_URL`
 - [ ] Before launch, consider swapping the Google sign-in support email for one without your name (Firebase, Authentication)
 - [ ] Phase out Spotify (SoundCloud is a candidate, mentioned for account playlists): its embed may play only previews. Test a replacement on real devices first
