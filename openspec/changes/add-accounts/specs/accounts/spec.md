@@ -20,3 +20,17 @@ A person SHALL be able to delete their account after confirming, which removes t
 #### Scenario: Deleting
 - **WHEN** the person confirms
 - **THEN** they are signed out and told the account was deleted
+
+### Requirement: A private photo
+With photo upload on, a new account SHALL need a photo for its playlist. The site SHALL shrink it before sending, and it SHALL be at most 300 KB, kept with the default playlist it goes with (one playlist for now), readable only by its owner until review exists, and removed with the account.
+
+#### Scenario: Someone else's photo
+- **WHEN** anyone else asks for it
+- **THEN** the database refuses
+
+### Requirement: The active playlist's picture
+Wherever a person is shown, their picture SHALL be the one that goes with their active playlist. With one playlist, that is the default.
+
+#### Scenario: On the wall
+- **WHEN** an approved person appears on the wall
+- **THEN** their default playlist's picture is shown

@@ -1,19 +1,60 @@
 import { useEffect, useRef, useState } from 'react'
 import Page from '../components/Page.jsx'
-import { deleteAccount, leave, readAccount, saveAccount, signIn, watchUser } from '../lib/account.js'
+import { deleteAccount, leave, readAccount, readPhoto, saveAccount, savePlaylist, signIn, watchUser } from '../lib/account.js'
 import { checkPlaylist, tidyLink } from '../lib/playlist.js'
 import { rememberSignIn, wasSignedIn } from '../lib/signedIn.js'
-import { BETA } from '../lib/site.js'
+import { shrinkPhoto } from '../lib/photo.js'
+import { BETA, PHOTO_UPLOAD } from '../lib/site.js'
 
 const BIO = 100
 // Closing the sign-in window is a choice, not a fault.
 const quiet = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request']
+
+// The picture that goes with the playlist. A new choice is shrunk at once and sent on save.
+function Photo({ shown, onChoose }) {
+  const [url, setUrl] = useState(null)
+  const [wrong, setWrong] = useState('')
+
+  useEffect(() => {
+    if (!shown) return setUrl(null)
+    const next = URL.createObjectURL(new Blob([shown], { type: 'image/jpeg' }))
+    setUrl(next)
+    return () => URL.revokeObjectURL(next)
+  }, [shown])
+
+  return (
+    <div>
+      <label htmlFor="photo">Your photo</label>
+      {url && <img className="preview" src={url} alt="Your chosen photo" />}
+      <input
+        id="photo"
+        type="file"
+        accept="image/*"
+        aria-describedby="photo-status"
+        onChange={(e) => {
+          const file = e.target.files[0]
+          if (!file) return
+          setWrong('')
+          shrinkPhoto(file).then(onChoose, () => setWrong('That file could not be used. Try a JPEG or PNG photo.'))
+        }}
+      />
+      <p id="photo-status" className={wrong ? 'status wrong' : 'status'} aria-live="polite">
+        {wrong || 'A picture of you that goes with your playlist, with your whole head in frame.'}
+      </p>
+    </div>
+  )
+}
 
 function Form({ user, account, onSaved, run, busy }) {
   const [text, setText] = useState(account?.playlist ?? '')
   const [bio, setBio] = useState(account?.bio ?? '')
   const [help, setHelp] = useState(false)
   const [checked, setChecked] = useState({})
+  // The photo already saved, or a new choice.
+  const [image, setImage] = useState(null)
+  useEffect(() => {
+    if (PHOTO_UPLOAD && account) readPhoto(user).then((saved) => setImage((now) => now ?? saved), () => {})
+  }, [user, account])
   const link = tidyLink(text)
   const result = checked.link === link ? checked : {}
 
@@ -27,7 +68,8 @@ function Form({ user, account, onSaved, run, busy }) {
     return () => { clearTimeout(wait); stop.abort() }
   }, [link])
 
-  const ready = result.title !== undefined && bio.trim() !== ''
+  // A new account needs a photo. One made before photos can still be edited without.
+  const ready = result.title !== undefined && bio.trim() !== '' && (!PHOTO_UPLOAD || Boolean(image || account))
 
   return (
     <form
@@ -36,9 +78,14 @@ function Form({ user, account, onSaved, run, busy }) {
         e.preventDefault()
         if (!ready) return
         const next = { playlist: link, bio: bio.trim() }
-        run(async () => { await saveAccount(user, next); onSaved(next) })
+        run(async () => {
+          if (image) await savePlaylist(user, link, image)
+          await saveAccount(user, next)
+          onSaved(next)
+        })
       }}
     >
+      {PHOTO_UPLOAD && <Photo shown={image} onChoose={setImage} />}
       <div>
         <div className="label">
           <label htmlFor="playlist">SoundCloud playlist link</label>
@@ -93,8 +140,8 @@ export default function Account() {
       <p className="notice" role="status">{note}</p>
       {user === null && (
         <>
-          <p>To sign in or create an account, you need an existing Google account. The first time, you’ll add a playlist and a short bio to finish.</p>
-          {BETA && <p>We’re in beta: accounts are reviewed before going live. Photos come later.</p>}
+          <p>To sign in or create an account, you need an existing Google account. The first time, you’ll add {PHOTO_UPLOAD ? 'a photo, ' : ''}a playlist and a short bio to finish.</p>
+          {BETA && <p>We’re in beta: accounts are reviewed before going live.{PHOTO_UPLOAD ? '' : ' Photos come later.'}</p>}
           <button className="pill solid" disabled={busy} onClick={() => run(signIn)}>Sign in with Google</button>
         </>
       )}
@@ -104,7 +151,7 @@ export default function Account() {
             ? !note && <p>Loading your account…</p>
             : (
               <>
-                <p>{account ? (BETA ? 'Saved privately. We’re in beta, so it’s reviewed before going live.' : 'Saved.') : 'You’re signed in. Both are needed to create your account.'}</p>
+                <p>{account ? (BETA ? 'Saved privately. We’re in beta, so it’s reviewed before going live.' : 'Saved.') : `You’re signed in. ${PHOTO_UPLOAD ? 'All three' : 'Both'} are needed to create your account.`}</p>
                 <Form key={user.uid} user={user} account={account} busy={busy} run={(task) => run(task, 'Saved.')} onSaved={setAccount} />
               </>
             )}

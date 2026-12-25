@@ -4,6 +4,9 @@
 // Off: the tag goes, and only real people are shown or shipped.
 export const BETA = true
 
+// Photos on new accounts. Turn on only once the `photos` rule in firestore.rules is published.
+export const PHOTO_UPLOAD = false
+
 // Where donations go, such as 'https://ko-fi.com/...'. Empty hides every trace of donating.
 export const DONATE_URL = ''
 // How many people a visitor opens before the footer mentions donating.
