@@ -92,7 +92,8 @@ export default function Account() {
       <p className="notice" role="status">{note}</p>
       {user === null && (
         <>
-          <p>Browsing needs no account. Sign in to make your own page. It won’t appear on the site yet: photos and approval come first.</p>
+          <p>To sign in or create an account, you need an existing Google account. The first time you sign in, you create your account.</p>
+          <p>Your page won’t appear on the site yet: photos and approval come first.</p>
           <button className="pill solid" disabled={busy} onClick={() => run(signIn)}>Sign in with Google</button>
         </>
       )}
