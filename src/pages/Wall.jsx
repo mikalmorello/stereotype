@@ -35,7 +35,7 @@ function Tile({ profile: p, eager, saved, list, playing }) {
         id={`tile-${p.slug}`}
         to={`/p/${p.slug}`}
         state={{ list }}
-        className={[saved && 'saved', filling && 'filling', playing && 'now'].filter(Boolean).join(' ') || undefined}
+        className={[saved && 'saved', filling && 'filling', playing && 'now', moving && 'moving'].filter(Boolean).join(' ') || undefined}
         viewTransition
         onClick={(e) => {
           scrolled[list] = window.scrollY
