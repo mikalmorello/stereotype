@@ -51,6 +51,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] A "why this song" line per track
 - [ ] A visitor counter or guestbook per person
 - [ ] Playlists that change look with the season or time of day
+- [ ] Curated holiday characters, such as Santa Claus, with music for that time of year. To decide: how their picture is made (no AI images), how they are labeled, and when they show
 
 ## Services and setup
 - [ ] Donations: connect PayPal or Stripe on Ko-fi, set tips to 0%, style the page, then set `DONATE_URL`
