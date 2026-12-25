@@ -10,8 +10,10 @@ Someone's music changes with the time of year.
 - A saved entry is a person and one playlist, because the visitor chose that music. If that playlist is deleted, it opens the default
 - Nothing is built yet
 
-## Open questions
-- Swapped by hand, automatically by date, or both
+## Decided
+- Keep it simple: create an account, add a playlist, done. Playlists are swapped by hand, with no scheduling by date (decided 2026-12-25)
+
+## Questions still open
 - Whether visitors see only the current playlist or can open the others
 - How many playlists each person can keep
 - Whether a visitor can save more than one playlist from the same person
