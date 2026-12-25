@@ -12,6 +12,8 @@
   --quick: 0.15s;
   --standard: 0.3s;
   --slow: 0.45s;
+  // The curve things travel on.
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --heading-size: clamp(28px, 6vw, 48px);
   font: 500 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
 }
@@ -161,7 +163,6 @@ html { scrollbar-gutter: stable; }
   &[aria-pressed='true'] { background: #2a0d1a; color: #fff; }
   &[aria-pressed='true'] path { fill: #fff; stroke: #fff; }
 }
-::view-transition-group(keep) { z-index: 2; }
 .empty { display: grid; justify-items: center; gap: 14px; padding-block: 48px; text-align: center; }
 .test-tag { min-height: 44px; }
 
@@ -263,7 +264,7 @@ img.arriving { opacity: 0; }
 
 // With the menu open, its own word is the one that travels; a name may be used only once.
 main:has(.menu[open]) .words h1 { view-transition-name: none; }
-.words > :not(h1) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+.words > :not(h1) { animation: rise var(--slow) var(--ease) 0.12s both; }
 
 // Short pages still put the footer at the bottom of the screen.
 .shell { display: flex; flex-direction: column; min-height: 100dvh; }
@@ -592,16 +593,18 @@ footer button:hover { color: var(--ink); }
   // A photograph fills the whole panel; drawn faces and cutouts stand on the backdrop.
   .portrait img:not([src$='.svg'], .cutout) { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
-// A cutout always spans the panel, so its flat sides never float inside the box.
-// Where the panel is too short, the crop comes off the bottom, never the head.
-.portrait img.cutout { height: auto; aspect-ratio: 5 / 6; max-height: 96vh; object-fit: cover; object-position: top; }
+// A cutout always spans the panel, so its flat sides never float inside the box. It stands on
+// the bottom; where the panel is too short it runs out below, never off the top. The picture
+// is not cropped inside itself, so it matches its tile exactly during a page change.
+.portrait img.cutout { flex: none; height: auto; aspect-ratio: 5 / 6; max-height: none; margin-top: auto; }
 
 @media (max-width: 640px), (max-width: 1000px) and (orientation: portrait) {
   .profile { display: block; }
   .portrait img { height: 46vh; }
   // Centered, so the crop never takes the top of a photographed face.
   .portrait img:not([src$='.svg'], .cutout) { object-position: center; }
-  .portrait img.cutout { height: auto; max-height: 70vh; }
+  .portrait { max-height: 70vh; }
+  .portrait img.cutout { height: auto; }
   // Just the heart, in the upper corner, so it stays off the picture.
   .keep {
     top: 12px;
@@ -621,23 +624,34 @@ footer button:hover { color: var(--ink); }
 
 
 // Page change: the tile grows into the portrait while the rest hands over softly.
-::view-transition-group(face) {
+// The person and the color behind them travel separately, so the two pages' framing
+// never shows the face twice.
+.portrait img,
+.grid a.moving img { view-transition-name: person; }
+// What sits on the picture stays above the person while they travel.
+.test-tag { view-transition-name: test-tag; }
+.grid a.moving .eq { view-transition-name: eq; }
+::view-transition-group(face),
+::view-transition-group(person),
+::view-transition-group(heading) {
   animation-duration: var(--slow);
-  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
-  z-index: 1;
+  animation-timing-function: var(--ease);
 }
-// Both pictures of the face are fitted to the box width and pinned to its bottom,
-// which is how each page frames it, so they overlap exactly instead of ghosting.
-::view-transition-group(face) { overflow: hidden; }
+::view-transition-group(face) { z-index: 1; }
+::view-transition-group(person) { z-index: 2; }
+::view-transition-group(test-tag),
+::view-transition-group(eq),
+::view-transition-group(keep) { z-index: 3; }
 ::view-transition-old(face),
-::view-transition-new(face) {
-  top: auto;
-  bottom: 0;
+::view-transition-new(face),
+::view-transition-old(person),
+::view-transition-new(person) {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
 }
 // The word and the heading differ in size, so keep both to the box's height while they swap.
-::view-transition-group(heading) { animation-duration: var(--slow); animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1); }
 ::view-transition-old(heading), ::view-transition-new(heading) { width: auto; height: 100%; }
 // A quick swap, so two sizes of the same word are not seen on top of each other.
 ::view-transition-old(heading) { animation: fade-out 0.12s ease both; }
@@ -646,9 +660,9 @@ footer button:hover { color: var(--ink); }
 ::view-transition-new(root) { animation: fade-in 0.3s 0.06s ease both; }
 
 // The details arrive one after another, just behind the face.
-.info > :not(nav, .ambient, .pattern) { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
-.dock.inline { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.34s both; }
-.info > .likes { animation-delay: 0.42s; }
+.info > :not(nav, .ambient, .pattern) { animation: rise var(--slow) var(--ease) 0.12s both; }
+.dock.inline { animation: rise var(--slow) var(--ease) 0.18s both; }
+.info > .likes { animation-delay: 0.24s; }
 
 @keyframes slide-up { from { opacity: 0; translate: 0 40px; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
