@@ -23,6 +23,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Hide (not delete) a profile while its playlist no longer works, and show it again when it does. A regular free check can ask SoundCloud or Spotify whether the link still resolves; how often, and telling the person, still to decide
 - [ ] Spoken playlist intro, 5 to 6 seconds (needs accounts): `openspec/changes/add-voice-intro`
 - [ ] Country outline on profiles, phase two: `openspec/changes/add-country-outline`
+- [ ] Several playlists per person, swapped by time of year, phase two: `openspec/changes/add-seasonal-playlists`
 
 ## Planned (details in `docs/plans.md`)
 - [ ] Lock down the profile data
