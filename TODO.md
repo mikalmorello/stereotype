@@ -24,6 +24,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Spoken playlist intro, 5 to 6 seconds (needs accounts): `openspec/changes/add-voice-intro`
 - [ ] Country outline on profiles, phase two: `openspec/changes/add-country-outline`
 - [ ] Several playlists per person, swapped by time of year, phase two: `openspec/changes/add-seasonal-playlists`
+- [ ] Phase two idea: when a playlist ends, suggest the next one, with an option to play it automatically. To check: whether the player says when it ends, and whether phones let the next one start by itself
 
 ## Planned (details in `docs/plans.md`)
 - [ ] Lock down the profile data
