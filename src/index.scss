@@ -747,6 +747,8 @@ button:disabled { opacity: 0.4; cursor: default; scale: 1; }
 }
 
 // Below the wall, for anyone not signed in.
+.more { display: flex; justify-content: center; padding-top: 32px; }
+
 .join {
   display: grid;
   justify-items: center;
