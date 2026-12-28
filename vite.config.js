@@ -20,7 +20,7 @@ function githubPagesFiles() {
       // Pages serves 404.html for unknown paths, which lets direct links open.
       copyFileSync(join(outDir, 'index.html'), join(outDir, '404.html'))
       // Real files, so search engines are not told these pages are missing.
-      for (const page of ['about', 'rights']) {
+      for (const page of ['about', 'rights', 'contact', 'favorites', 'account']) {
         mkdirSync(join(outDir, page), { recursive: true })
         copyFileSync(join(outDir, 'index.html'), join(outDir, page, 'index.html'))
       }

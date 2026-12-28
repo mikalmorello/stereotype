@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Outlet, useLocation, useMatch } from 'react-router-dom'
-import { getProfile } from '../lib/profiles.js'
+import { getProfile, useProfiles } from '../lib/profiles.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { countOpened } from '../lib/visits.js'
 import Dock from './Dock.jsx'
@@ -19,6 +19,7 @@ export default function Layout() {
   const [now, setNow] = useState(silent)
   const viewed = useMatch('/p/:slug')?.params.slug
   const { pathname } = useLocation()
+  useProfiles()
 
   // `started` is true only when a player goes from quiet to playing: that one takes over.
   const onPlayback = useCallback((slug, playing, track, started) => {

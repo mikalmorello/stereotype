@@ -1,7 +1,7 @@
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
-import { getProfile, listProfiles } from '../lib/profiles.js'
+import { PAGE, ensureProfiles, getProfile, hasMore, listProfiles, loadMore, useProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { backdropStyle } from '../lib/backdrops.js'
@@ -18,8 +18,6 @@ import { wasSignedIn } from '../lib/signedIn.js'
 const scrolled = {}
 // How many faces each list had open, kept for the same reason.
 const opened = {}
-// Fills whole rows at every width: 2, 4 or 6 across.
-const PAGE = 24
 
 function Tile({ profile: p, eager, saved, list, playing }) {
   // Only the face being opened or closed is carried across the page change.
@@ -52,8 +50,11 @@ function Tile({ profile: p, eager, saved, list, playing }) {
 export default function Wall({ savedOnly = false }) {
   const from = useLocation().state?.from
   const favorites = useFavorites()
+  useProfiles()
   const all = listProfiles()
-  const saved = all.filter((p) => favorites.includes(p.slug))
+  const saved = favorites.map(getProfile).filter(Boolean)
+  // Saves made in another tab may be people not read yet.
+  useEffect(() => { ensureProfiles(favorites) }, [favorites])
   const shown = savedOnly ? saved : all
   const list = savedOnly ? '/favorites' : '/'
   // Coming back from someone further down (by way of previous and next) opens up to them.
@@ -76,11 +77,19 @@ export default function Wall({ savedOnly = false }) {
     tile.focus({ preventScroll: true })
   }, [from, savedOnly])
 
-  const loadMore = () => {
-    const next = shown[count]
-    flushSync(() => setCount(count + PAGE))
+  // The list can grow behind the page, as people are stepped through on profiles.
+  const more = shown.length > count || (!savedOnly && hasMore())
+  const [busy, setBusy] = useState(false)
+  const showMore = async () => {
+    setBusy(true)
+    if (!savedOnly && shown.length < count + PAGE) await loadMore()
+    const next = (savedOnly ? shown : listProfiles())[count]
+    flushSync(() => {
+      setCount(count + PAGE)
+      setBusy(false)
+    })
     // The button may be gone now, so carry on from the first new face.
-    document.getElementById(`tile-${next.slug}`)?.focus({ preventScroll: true })
+    if (next) document.getElementById(`tile-${next.slug}`)?.focus({ preventScroll: true })
   }
 
   return (
@@ -112,9 +121,9 @@ export default function Wall({ savedOnly = false }) {
           ))}
         </ul>
       )}
-      {shown.length > count && (
+      {more && (
         <div className="band more">
-          <button type="button" className="pill" onClick={loadMore}>Load more</button>
+          <button type="button" className="pill" onClick={showMore} disabled={busy}>{busy ? 'Loading…' : 'Load more'}</button>
         </div>
       )}
       {/* An invitation after the last face, for anyone not signed in here. */}
