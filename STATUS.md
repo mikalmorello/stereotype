@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-24. This carries context between sessions: read it first, update it when things change.
+Updated 2026-12-28. This carries context between sessions: read it first, update it when things change.
 
 Things still to do are in `TODO.md`, grouped by type.
 
@@ -37,6 +37,10 @@ The list is in `docs/imac-checklist.md`.
 | Icon-only menu and saved buttons, wavy saved backdrop | Live | Owner to try on a phone |
 | Voice intro for a playlist (5 to 6 seconds) | Later, needs accounts | `openspec/changes/add-voice-intro` |
 | Phase out Spotify | Later | Its embed may play only previews. Test any replacement on real devices before building |
+| Load more on the wall and saved list | Done | 24 at a time |
+| Read people in batches | Done | The `<= 24` limit in `firestore.rules` still needs publishing from the iMac |
+| Live site check, 2026-12-28 | Done | No errors found; loads with the database blocked. Cloudinary photos could not be checked from the cloud |
+| Hide broken playlists | Planned | `openspec/changes/add-playlist-check`, waiting on three answers |
 | Country outline on profiles (where someone is from) | Phase two | `openspec/changes/add-country-outline`: has open questions |
 
 ## Decided
