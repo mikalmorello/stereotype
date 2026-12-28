@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
-import { getLikes, getNeighbor, getProfile } from '../lib/profiles.js'
+import { ensureProfiles, getLikes, getNeighbor, getProfile, isMissing, useProfiles } from '../lib/profiles.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
 import { backdropStyle } from '../lib/backdrops.js'
@@ -8,6 +8,7 @@ import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Hearts from '../components/Hearts.jsx'
 import NotFound from './NotFound.jsx'
+import Loading from '../components/Loading.jsx'
 import SkipToPlayer from '../components/SkipToPlayer.jsx'
 import { stillness } from '../lib/motion.js'
 import { useTitle } from '../lib/title.js'
@@ -34,7 +35,10 @@ function TestTag() {
 export default function Profile() {
   const { slug } = useParams()
   const navigate = useNavigate()
+  const version = useProfiles()
   const profile = getProfile(slug)
+  // This person, then whomever they like, if the wall has not reached them.
+  useEffect(() => { ensureProfiles([slug, ...(profile?.likes ?? [])]) }, [slug, profile])
   const saved = useFavorites().includes(slug)
   useTitle(profile && (profile.blurb ?? 'Profile'))
   // Where "back" goes: the wall, or their saved people if that is where they came from.
@@ -63,7 +67,7 @@ export default function Profile() {
   useEffect(() => {
     if (!profile || DRAWN_FACES) return
     for (const step of [-1, 1]) preloadFace(getNeighbor(slug, step), 1200)
-  }, [slug, profile])
+  }, [slug, profile, version])
 
   // Which person was just saved, and a count so each save starts the hearts afresh.
   const [burst, setBurst] = useState(null)
@@ -85,7 +89,7 @@ export default function Profile() {
     navigate(`/p/${getNeighbor(slug, x < 0 ? 1 : -1).slug}`, { state: { list }, viewTransition: true })
   }
 
-  if (!profile) return <NotFound />
+  if (!profile) return isMissing(slug) ? <NotFound /> : <Loading />
 
   const likes = getLikes(slug)
   const [first, second = first] = pictureOf(profile, DRAWN_FACES).colors

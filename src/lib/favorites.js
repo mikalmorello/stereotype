@@ -15,6 +15,8 @@ function read() {
 
 let current = read()
 
+export const savedSlugs = () => current
+
 function emit(next) {
   current = next
   listeners.forEach((notify) => notify())
