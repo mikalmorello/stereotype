@@ -1,4 +1,5 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
 import { getProfile, listProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
@@ -15,6 +16,10 @@ import { wasSignedIn } from '../lib/signedIn.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
+// How many faces each list had open, kept for the same reason.
+const opened = {}
+// Fills whole rows at every width: 2, 4 or 6 across.
+const PAGE = 24
 
 function Tile({ profile: p, eager, saved, list, playing }) {
   // Only the face being opened or closed is carried across the page change.
@@ -50,6 +55,13 @@ export default function Wall({ savedOnly = false }) {
   const all = listProfiles()
   const saved = all.filter((p) => favorites.includes(p.slug))
   const shown = savedOnly ? saved : all
+  const list = savedOnly ? '/favorites' : '/'
+  // Coming back from someone further down (by way of previous and next) opens up to them.
+  const [count, setCount] = useState(() => {
+    const at = shown.findIndex((p) => p.slug === from)
+    return Math.max(opened[list] ?? PAGE, Math.ceil((at + 1) / PAGE) * PAGE)
+  })
+  opened[list] = count
   const now = useOutletContext()
   const player = now.playing ? getProfile(now.slug) : null
   useTitle(savedOnly ? 'Saved people' : '')
@@ -63,6 +75,13 @@ export default function Wall({ savedOnly = false }) {
     if (top < 0 || bottom > window.innerHeight) tile.scrollIntoView({ block: 'center' })
     tile.focus({ preventScroll: true })
   }, [from, savedOnly])
+
+  const loadMore = () => {
+    const next = shown[count]
+    flushSync(() => setCount(count + PAGE))
+    // The button may be gone now, so carry on from the first new face.
+    document.getElementById(`tile-${next.slug}`)?.focus({ preventScroll: true })
+  }
 
   return (
     <main tabIndex={-1} className={player ? 'wall playing' : 'wall'}>
@@ -81,17 +100,22 @@ export default function Wall({ savedOnly = false }) {
       )}
       {shown.length > 0 && (
         <ul className="grid" role="list">
-          {shown.map((p, i) => (
+          {shown.slice(0, count).map((p, i) => (
             <Tile
               key={p.slug}
               playing={player?.slug === p.slug}
               profile={p}
               eager={i < 8}
               saved={favorites.includes(p.slug)}
-              list={savedOnly ? '/favorites' : '/'}
+              list={list}
             />
           ))}
         </ul>
+      )}
+      {shown.length > count && (
+        <div className="band more">
+          <button type="button" className="pill" onClick={loadMore}>Load more</button>
+        </div>
       )}
       {/* An invitation after the last face, for anyone not signed in here. */}
       {!savedOnly && !wasSignedIn() && (
