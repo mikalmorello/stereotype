@@ -15,6 +15,8 @@ Do these in order. Why, and the limits: `docs/plans.md`.
 - [x] In the Firebase console, confirm the plan still says Spark (free, no card)
 
 ## Turn on photo upload
+The same step also publishes the lower read limit (24 people per request).
+
 - [ ] In the project folder: `git pull`, then `npx firebase-tools@14 deploy --only firestore:rules --project stereotype-c5a73`
 - [ ] Tell Claude it is published, so `PHOTO_UPLOAD` in `src/lib/site.js` can be turned on
 

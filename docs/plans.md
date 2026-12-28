@@ -12,7 +12,8 @@ Bigger ideas, with what each needs and what could go wrong. Limits were checked 
 - [x] Write rules that refuse unlimited lists (200 at most)
 - [ ] Publish those rules: `docs/imac-checklist.md`
 - [x] Load people in small pages rather than all at once
-- [ ] Lower the rules' limit to match (needs publishing from the Mac)
+- [x] Lower the rules' limit to match
+- [ ] Publish that limit: `docs/imac-checklist.md`
 - [ ] Turn on Firebase App Check, so only the real site can ask for data. The site must first send its token; watch the numbers before enforcing
 - [ ] Move real people out of `src/data/profiles.json` before adding any: it is public, names included, and stays in the history
 

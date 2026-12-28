@@ -3,10 +3,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Visitors read published people and change nothing. Asking for a list without a
-    // limit is refused; the site asks for 200 (src/lib/profiles.js).
+    // limit is refused; the site asks for 24 (PAGE in src/lib/profiles.js).
     match /profiles/{slug} {
       allow get: if resource.data.published == true;
-      allow list: if resource.data.published == true && request.query.limit <= 200;
+      allow list: if resource.data.published == true && request.query.limit <= 24;
     }
     // A person's own account: theirs alone, and only these two fields. Nothing here is public.
     match /accounts/{uid} {
