@@ -1,9 +1,9 @@
 # Animation rules
 
-Proposed, waiting on the owner's review. Full list of current animations, sources and the walk-through:
+Applied; the owner is still reviewing the feel. Full list of current animations, sources and the walk-through:
 https://claude.ai/artifact/7D3LGwAQNVc7JG981aMrpp
 
-## Follow now
+## Rules
 - One thing travels on a page change. Text fades. Buttons, tags and glows come after it lands.
 - Nothing replays on arrival: saved color, hearts and patterns animate only on the person's own action.
 - What flies must match what lands: same crop, same shape, nothing trimmed at the end.
@@ -12,6 +12,9 @@ https://claude.ai/artifact/7D3LGwAQNVc7JG981aMrpp
 - Respect reduced motion (`[data-motion='off']`).
 - Check by filming slowed down (desktop and phone sizes), then on a real phone. Say what is unverified.
 
-## Proposed, not yet applied
-Quick 150 ms, standard 300 ms, leave 200 ms, travel 400 ms.
-Arrive `cubic-bezier(0, 0, 0.2, 1)`, leave `cubic-bezier(0.4, 0, 1, 1)`, move `cubic-bezier(0.4, 0, 0.2, 1)`.
+## Shared timing
+Defined at the top of `src/index.scss`; use these, not new numbers.
+- `--quick` 150 ms (presses, small fades), `--leave` 200 ms (going away, crossfades), `--standard` 300 ms (arriving), `--travel` 400 ms (crossing the screen).
+- `--ease` arrive `cubic-bezier(0, 0, 0.2, 1)`, `--exit` `cubic-bezier(0.4, 0, 1, 1)`, `--move` `cubic-bezier(0.4, 0, 0.2, 1)`.
+
+Deliberate exceptions: saving someone (700 ms flood and wave, floating hearts), playing loops, loading tiles.
