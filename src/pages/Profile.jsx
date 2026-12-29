@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
-import { ensureProfiles, getLikes, getNeighbor, getProfile, isMissing, useProfiles } from '../lib/profiles.js'
+import { ensureProfiles, getLikes, getNeighbor, getProfile, isMissing, likesToRead, useProfiles } from '../lib/profiles.js'
 import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { toggleFavorite, useFavorites } from '../lib/favorites.js'
 import { backdropStyle } from '../lib/backdrops.js'
@@ -38,7 +38,7 @@ export default function Profile() {
   const version = useProfiles()
   const profile = getProfile(slug)
   // This person, then whomever they like, if the wall has not reached them.
-  useEffect(() => { ensureProfiles([slug, ...(profile?.likes ?? [])]) }, [slug, profile])
+  useEffect(() => { ensureProfiles([slug, ...likesToRead(profile)]) }, [slug, profile])
   const saved = useFavorites().includes(slug)
   useTitle(profile && (profile.blurb ?? 'Profile'))
   // Where "back" goes: the wall, or their saved people if that is where they came from.

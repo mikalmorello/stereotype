@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { BETA } from './src/lib/site.js'
 
@@ -20,7 +20,11 @@ function githubPagesFiles() {
       // Pages serves 404.html for unknown paths, which lets direct links open.
       copyFileSync(join(outDir, 'index.html'), join(outDir, '404.html'))
       // Real files, so search engines are not told these pages are missing.
-      for (const page of ['about', 'rights', 'contact', 'favorites', 'account']) {
+      // Each person too, so opening or reloading their link is not logged as an error.
+      const people = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
+        .filter((p) => p.published && (BETA || p.role !== 'test'))
+        .map((p) => `p/${p.slug}`)
+      for (const page of ['about', 'rights', 'contact', 'favorites', 'account', ...people]) {
         mkdirSync(join(outDir, page), { recursive: true })
         copyFileSync(join(outDir, 'index.html'), join(outDir, page, 'index.html'))
       }
