@@ -698,13 +698,15 @@ footer button:hover { color: var(--ink); }
 // The old page is nearly gone before the new one shows, so their words never pile up.
 ::view-transition-old(root) { animation: fade-out var(--quick) var(--exit) both; }
 ::view-transition-new(root) { animation: fade-in 0.25s 0.1s var(--ease) both; }
-// From one person to the next nothing moves: the picture and its color fade across.
+// From one person to the next nothing moves: one fades almost away, then the next fades in.
 :root:has(.profile.stepped)::view-transition-group(face),
 :root:has(.profile.stepped)::view-transition-group(person) { animation: none; }
+:root:has(.profile.stepped)::view-transition-old(root),
 :root:has(.profile.stepped)::view-transition-old(face),
-:root:has(.profile.stepped)::view-transition-old(person) { display: block; animation: fade-out var(--leave) linear both; mix-blend-mode: plus-lighter; }
+:root:has(.profile.stepped)::view-transition-old(person) { display: block; animation: fade-out var(--leave) var(--exit) both; mix-blend-mode: normal; }
+:root:has(.profile.stepped)::view-transition-new(root),
 :root:has(.profile.stepped)::view-transition-new(face),
-:root:has(.profile.stepped)::view-transition-new(person) { animation: fade-in var(--leave) linear both; mix-blend-mode: plus-lighter; }
+:root:has(.profile.stepped)::view-transition-new(person) { animation: fade-in var(--standard) 0.16s var(--ease) both; mix-blend-mode: normal; }
 
 // The details come in with the page fade alone, so only the picture moves.
 @keyframes slide-up { from { opacity: 0; translate: 0 40px; } }
