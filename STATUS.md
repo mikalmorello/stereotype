@@ -24,7 +24,7 @@ The list is in `docs/imac-checklist.md`.
 | Move profiles into Firebase | Done | The site reads from it, with `profiles.json` as fallback. After editing that file, run `node scripts/push-profiles.js` |
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus `compass-goldfinch` (cropped head). Nine other cropped photos were replaced and cut out on the iMac |
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
-| Opening a person (desktop) | Simplified 2026-12-28 | One picture travels, eased; Spotify loads after it lands. No long stalls in one timed run. The owner still has to judge how it looks; screenshots cannot capture it mid-way |
+| Opening a person, and back | Smoothed 2026-12-28 | Return travels as one card; glow arrives after the picture; menu close no longer jumps. Filmed frame by frame in Chrome. A short pause still shows on some first opens (3 of 10 in a headless test); owner still has to judge the feel, and a real phone is untried |
 | Accessibility audit and animations switch | Done | Not tried with a real screen reader; the owner chose to skip that |
 | Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
 | Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |
