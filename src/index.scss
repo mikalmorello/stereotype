@@ -657,7 +657,13 @@ footer button:hover { color: var(--ink); }
 // shimmers, and a saved tile's wave would be stretched across the screen.
 ::view-transition-old(person) { display: none; }
 ::view-transition-new(person) { animation: none; mix-blend-mode: normal; }
-// Opening only: going back, a saved tile's wave still fades in over the plain color.
+// Going back, the portrait's color shrinks behind the person as one solid card. Blending it
+// into the tile on the way showed as a frame around them. The tile takes over on landing.
+:root:has(.grid a.moving)::view-transition-old(face) { animation: none; mix-blend-mode: normal; }
+:root:has(.grid a.moving)::view-transition-new(face) { animation: fade-in 0.15s var(--travel) ease both; }
+// The tag and button wait for the picture to land, so nothing floats about on its own.
+::view-transition-old(test-tag), ::view-transition-old(keep) { display: none; }
+::view-transition-new(test-tag), ::view-transition-new(keep) { animation: fade-in 0.15s var(--travel) ease both; }
 :root:has(.portrait)::view-transition-old(face) { display: none; }
 :root:has(.portrait)::view-transition-new(face) { animation: none; mix-blend-mode: normal; }
 // The word and the heading differ in size, so keep both to the box's height while they swap.

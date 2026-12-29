@@ -162,6 +162,11 @@ export async function ensureProfiles(slugs) {
   changed()
 }
 
+// Liked people who are not published are never asked for: the database refuses, and the
+// browser logs that as an error.
+const shown = new Set(builtIn.map((p) => p.slug))
+export const likesToRead = (profile) => (profile?.likes ?? []).filter((slug) => shown.has(slug))
+
 // Call once, before the first render, with anyone the first page needs.
 export async function loadProfiles(needed = []) {
   await loadMore()
