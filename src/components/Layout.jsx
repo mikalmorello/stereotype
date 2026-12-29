@@ -6,6 +6,7 @@ import { DRAWN_FACES, pictureOf } from '../lib/look.js'
 import { countOpened } from '../lib/visits.js'
 import Dock from './Dock.jsx'
 import Footer from './Footer.jsx'
+import Pattern from './Pattern.jsx'
 import SkipToPlayer from './SkipToPlayer.jsx'
 
 const silent = { slug: null, playing: false, track: 0 }
@@ -56,11 +57,18 @@ export default function Layout() {
   // React never reorders them: moving a Spotify iframe in the page reloads it.
   const slugs = [...new Set([viewed, now.slug])].filter((s) => s && getProfile(s)).sort()
   const mini = now.slug && now.slug !== viewed
+  // Whoever is playing lends their pattern to the whole page, except their own, which has it already.
+  const behind = mini && now.playing ? getProfile(now.slug) : null
 
   return (
     <div className={mini ? 'shell with-mini' : 'shell'}>
       {mini && <SkipToPlayer slug={now.slug}>Go to what’s playing</SkipToPlayer>}
       <p className="sr-only" role="status">{spoken}</p>
+      {behind && (
+        <div className="everywhere" style={{ '--glow-a': pictureOf(behind, DRAWN_FACES).colors[0] }}>
+          <Pattern name={behind.pattern} />
+        </div>
+      )}
       <Outlet context={now} />
       <Footer />
       {slugs.map((slug) => (

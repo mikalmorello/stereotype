@@ -3,13 +3,12 @@ import { flushSync } from 'react-dom'
 import { Link, useLocation, useOutletContext, useViewTransitionState } from 'react-router-dom'
 import { PAGE, ensureProfiles, getProfile, hasMore, listProfiles, loadMore, useProfiles } from '../lib/profiles.js'
 import { useFavorites } from '../lib/favorites.js'
-import { DRAWN_FACES, pictureOf } from '../lib/look.js'
+import { DRAWN_FACES } from '../lib/look.js'
 import { backdropStyle } from '../lib/backdrops.js'
 import Brand from '../components/Brand.jsx'
 import Menu from '../components/Menu.jsx'
 import SavedLink from '../components/SavedLink.jsx'
 import Face, { preloadFace } from '../components/Face.jsx'
-import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
 import { useTitle } from '../lib/title.js'
 import { wasSignedIn } from '../lib/signedIn.js'
@@ -98,8 +97,7 @@ export default function Wall({ savedOnly = false }) {
 
   return (
     <main tabIndex={-1} className={['wall', player && 'playing', shelf && 'shelf'].filter(Boolean).join(' ')}>
-      <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
-        <Pattern name={player?.pattern} />
+      <header className="band masthead">
         <Brand heading />
         <p>{savedOnly ? 'People you’ve saved' : 'A new way to discover music'}</p>
         <SavedLink n={saved.length} on={savedOnly} />
