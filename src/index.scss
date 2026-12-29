@@ -383,6 +383,8 @@ footer button:hover { color: var(--ink); }
 }
 .playing .ambient { opacity: 0.4; }
 @keyframes glow-in { from { opacity: 0; visibility: hidden; } }
+// Preview (?try=light): the playlist and likes also wait for the picture to land.
+:root[data-try='light'] :is(.likes, .player, .embed, .info > .pattern) { animation: glow-in 0.35s var(--travel) backwards; }
 
 // Repeating pattern behind the person and the player, only while music plays.
 .pattern {

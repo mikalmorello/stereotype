@@ -13,7 +13,7 @@ export function preloadFace(profile, width) {
 
 // A person's picture. Shows a size that is already loaded until the wanted one is
 // ready, so a face never blinks out between pages. Falls back to their drawn face when the photo cannot load.
-export default function Face({ profile, width, sizes, alt, note, ...rest }) {
+export default function Face({ profile, width, sizes, alt, note, hold = 0, ...rest }) {
   const [broken, setBroken] = useState(null)
   const [ready, setReady] = useState(null)
   const picture = pictureOf(profile, DRAWN_FACES || broken === profile.slug)
@@ -23,11 +23,14 @@ export default function Face({ profile, width, sizes, alt, note, ...rest }) {
   useEffect(() => {
     if (src === wanted) return
     let current = true
-    const image = new Image()
-    image.src = wanted
-    image.decode().then(() => { if (current) setReady(wanted) }, () => {})
-    return () => { current = false }
-  }, [src, wanted])
+    // `hold` leaves the small picture in place while it is travelling.
+    const start = setTimeout(() => {
+      const image = new Image()
+      image.src = wanted
+      image.decode().then(() => { if (current) setReady(wanted) }, () => {})
+    }, hold)
+    return () => { current = false; clearTimeout(start) }
+  }, [src, wanted, hold])
 
   // A photo that has to be fetched fades in. One already here shows at once, so page
   // changes are not left with an empty frame.
