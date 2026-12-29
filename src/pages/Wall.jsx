@@ -13,6 +13,7 @@ import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
 import { useTitle } from '../lib/title.js'
 import { wasSignedIn } from '../lib/signedIn.js'
+import { SHELF } from '../lib/preview.js'
 
 // Where each list was scrolled to, so going back lands where you were.
 const scrolled = {}
@@ -66,6 +67,7 @@ export default function Wall({ savedOnly = false }) {
   })
   opened[list] = count
   const now = useOutletContext()
+  const shelf = SHELF && savedOnly
   const player = now.playing ? getProfile(now.slug) : null
   useTitle(savedOnly ? 'Saved people' : '')
 
@@ -95,7 +97,7 @@ export default function Wall({ savedOnly = false }) {
   }
 
   return (
-    <main tabIndex={-1} className={player ? 'wall playing' : 'wall'}>
+    <main tabIndex={-1} className={['wall', player && 'playing', shelf && 'shelf'].filter(Boolean).join(' ')}>
       <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
         <Pattern name={player?.pattern} />
         <Brand heading />
@@ -103,6 +105,13 @@ export default function Wall({ savedOnly = false }) {
         <SavedLink n={saved.length} on={savedOnly} />
         <Menu />
       </header>
+      {shelf && shown.length > 0 && (
+        <div className="band side">
+          <h2><b>{shown.length}</b> saved</h2>
+          <p>Open a face to hear what they play.</p>
+          <Drawing name="keepers" />
+        </div>
+      )}
       {shown.length === 0 && (
         <div className="band empty">
           <Drawing name="keepers" />

@@ -3,3 +3,5 @@
 // of the profile arrive after it lands.
 export const LIGHT = new URLSearchParams(window.location.search).get('try') === 'light'
 if (LIGHT) document.documentElement.dataset.try = 'light'
+// "saved": the Saved page gets its own layout, a side column with the portraits beside it.
+export const SHELF = new URLSearchParams(window.location.search).get('try') === 'saved'
