@@ -31,7 +31,7 @@ The same step also publishes the lower read limit (24 people per request).
 
 ## Donations
 - [x] Ko-fi account opened (ko-fi.com/mikalmorello)
-- [ ] Later: connect PayPal or Stripe on Ko-fi, and set tips to the 0% fee option
+- [ ] Phase two: connect PayPal or Stripe on Ko-fi, and set tips to the 0% fee option
 - [ ] After payments are connected, put the page link in `DONATE_URL` in `src/lib/site.js`, and the button and message appear
 
 ## Accounts to check

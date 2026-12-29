@@ -28,7 +28,7 @@ The list is in `docs/imac-checklist.md`.
 | Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
 | Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |
 | Beta switch | Done | `BETA` in `src/lib/site.js` |
-| Donations | Built, hidden | Needs an account and `DONATE_URL` |
+| Donations | Built, hidden; phase two | Needs an account and `DONATE_URL` |
 | Database rules that refuse unlimited lists | Done | 24 checks passed; published 2026-12-24. Spark plan confirmed |
 | Custom domain | Later | Ideas in `docs/domains.md` |
 | Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |

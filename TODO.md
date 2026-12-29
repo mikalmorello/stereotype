@@ -25,7 +25,7 @@ Left 2026-12-24. Answer any time, one at a time.
 
 ## Planned (details in `docs/plans.md`)
 - [ ] Lock down the profile data
-- [ ] Donations
+- [ ] Donations (phase two)
 - [ ] Private contact form
 - [ ] Accounts with Google sign-in (chosen over Spotify login)
 - [ ] Admin account (the owner's own Google account): one button per person, opening details, hide, show and delete
@@ -54,7 +54,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Curated holiday characters, such as Santa Claus, with music for that time of year. To decide: how their picture is made (no AI images), how they are labeled, and when they show
 
 ## Services and setup
-- [ ] Donations: connect PayPal or Stripe on Ko-fi, set tips to 0%, style the page, then set `DONATE_URL`
+- [ ] Phase two: donations. Connect PayPal or Stripe on Ko-fi, set tips to 0%, style the page, then set `DONATE_URL`
 - [ ] Before launch, consider swapping the Google sign-in support email for one without your name (Firebase, Authentication)
 - [ ] Phase out Spotify (SoundCloud is a candidate, mentioned for account playlists): its embed may play only previews. Test a replacement on real devices first
 - [ ] Custom domain (costs money, ask first): `docs/domains.md`
