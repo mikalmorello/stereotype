@@ -25,6 +25,7 @@ The list is in `docs/imac-checklist.md`.
 | Remove photo backgrounds | Done | All shown profiles are cut out, the two portraits without flowers; `kite-turtle`, `satellite-firefly` and `puddle-crane` are unpublished, plus `compass-goldfinch` (cropped head). Nine other cropped photos were replaced and cut out on the iMac |
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
 | Opening a person, and back | Smoothed 2026-12-28 | Return travels as one card; glow arrives after the picture; menu close no longer jumps. Filmed frame by frame in Chrome. A short pause still shows on some first opens (3 of 10 in a headless test); owner still has to judge the feel, and a real phone is untried |
+| Preview: move first, fill in after | Waiting on owner | Only with `?try=light` on the address; normal visits unchanged. Keep or remove (`src/lib/preview.js`) once decided. No clear speed gain in headless timing; judge by eye |
 | Accessibility audit and animations switch | Done | Not tried with a real screen reader; the owner chose to skip that |
 | Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
 | Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |

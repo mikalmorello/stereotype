@@ -11,6 +11,7 @@ import NotFound from './NotFound.jsx'
 import Loading from '../components/Loading.jsx'
 import SkipToPlayer from '../components/SkipToPlayer.jsx'
 import { stillness } from '../lib/motion.js'
+import { LIGHT } from '../lib/preview.js'
 import { useTitle } from '../lib/title.js'
 
 // Tapping the tag explains it, for screens with no mouse to hover.
@@ -110,7 +111,7 @@ export default function Profile() {
       >
         <Pattern name={profile.pattern} />
         {burst?.slug === slug && saved && <Hearts key={burst.n} />}
-        <Face key={slug} profile={profile} width={1200} />
+        <Face key={slug} profile={profile} width={1200} hold={LIGHT ? 450 : 0} />
         {profile.role === 'test' && <TestTag key={`t-${slug}`} />}
         {/* Keeping someone happens on their picture, and floods it with color. */}
         <button key={`k-${slug}`} className="keep" aria-pressed={saved} onClick={(e) => {
