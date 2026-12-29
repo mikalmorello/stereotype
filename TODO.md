@@ -6,11 +6,10 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 Left 2026-12-24. Answer any time, one at a time.
 1. Does the new wave look right on your phone (height, shape, movement)?
 2. Can you try signing in at `/account`?
-3. What minimum age for accounts?
 4. Decided 2026-12-25: during the beta, new accounts are reviewed before going live. With `BETA` off they go live automatically (to build with accounts), and every beta message and element goes.
-5. Photo uploads need a setup strangers can't abuse. OK to work that out next? It stays free.
-6. What goes in the space above the wave?
-7. Will you design the fix for the headroom on tall screens?
+4. Photo uploads need a setup strangers can't abuse. OK to work that out next? It stays free.
+5. What goes in the space above the wave?
+6. Will you design the fix for the headroom on tall screens?
 
 ## Design
 - [ ] Favicon: design the real one with the custom branding, replacing the placeholder heart (`public/favicon.svg`)
@@ -38,7 +37,7 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Accounts: sign in for real at `/account` on the phone (computer checked 2026-12-28)
 - [ ] Accounts: saving a new account with a photo failed once on 2026-12-28 ("That didn’t work", Firestore network error) and worked on retry. Watch for it
 - [ ] Accounts: once, after deleting, the Sign in button did nothing until the page was reloaded. Not yet reproduced by hand
-- [ ] Accounts: decide a minimum age before linking the page
+- [ ] Phase two: age verification and a minimum age for accounts (owner, 2026-12-28)
 - [ ] SoundCloud playback on real devices, signed out, including paid "Go" songs (30 seconds when embedded)
 - [ ] Hiding a profile when its playlist is made private or deleted (only a made-up link was tried)
 - [ ] One profile per sign-in, when accounts are built
