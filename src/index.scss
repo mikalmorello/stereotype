@@ -547,8 +547,16 @@ footer button:hover { color: var(--ink); }
 // While music plays, everyone holds still; the background of whoever it belongs to
 // slowly swells into their bold color and back.
 .wall .masthead { position: relative; isolation: isolate; }
-.masthead > .pattern { z-index: -1; }
-.playing .masthead > .pattern { opacity: 0.22; }
+// The playing person's pattern, behind everything from the top of the screen to the footer.
+.everywhere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  .pattern { opacity: 0.2; animation: glow-in 1.2s backwards; }
+  .pattern span { animation-play-state: running; }
+}
 .grid a.now {
   position: relative;
   isolation: isolate;
