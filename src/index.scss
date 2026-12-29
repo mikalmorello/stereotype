@@ -770,6 +770,34 @@ button:disabled { opacity: 0.4; cursor: default; scale: 1; }
 // Below the wall, for anyone not signed in.
 .more { display: flex; justify-content: center; padding-top: 32px; }
 
+// Preview (?try=saved): the Saved page as its own place, a side column and larger portraits.
+.side {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-block: 24px;
+
+  h2 { font-size: 20px; }
+  b { display: block; font-size: var(--heading-size); line-height: 1; letter-spacing: -0.025em; }
+  .drawing { margin-top: 18px; }
+  // On a phone the column sits on top, so it stays short.
+  @media (max-width: 799px) { padding-block: 8px 16px; .drawing { display: none; } }
+}
+.shelf .grid { --across: 2; justify-content: flex-start; align-content: flex-start; }
+@media (min-width: 1100px) { .shelf .grid { --across: 3; } }
+@media (min-width: 800px) {
+  .wall.shelf {
+    display: grid;
+    grid-template-columns: minmax(220px, 26%) 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+
+    > .masthead, > .empty { grid-column: 1 / -1; }
+    > .side { grid-column: 1; grid-row: 2 / -1; position: sticky; top: 0; }
+    > .grid, > .more { grid-column: 2; }
+  }
+}
+
 .join {
   display: grid;
   justify-items: center;
