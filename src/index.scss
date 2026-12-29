@@ -370,7 +370,7 @@ footer button:hover { color: var(--ink); }
     filter: blur(70px);
     top: -10%;
     right: -15%;
-    animation: drift 22s ease-in-out infinite alternate;
+    animation: ambient 22s ease-in-out infinite alternate;
     transition: background-color 1.5s;
   }
   span + span { top: auto; right: auto; bottom: -5%; left: -15%; background: var(--glow-b); animation-duration: 31s; animation-direction: alternate-reverse; }
@@ -400,7 +400,7 @@ footer button:hover { color: var(--ink); }
 
 @keyframes travel { to { transform: translate(var(--drift-x), var(--drift-y)); } }
 
-@keyframes drift {
+@keyframes ambient {
   to { transform: translate(-22%, 18%) scale(1.25); }
 }
 
