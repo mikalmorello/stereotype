@@ -5,11 +5,10 @@ The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checkli
 ## Questions for the owner
 Left 2026-12-24. Answer any time, one at a time.
 1. Does the new wave look right on your phone (height, shape, movement)?
-2. Can you try signing in at `/account`?
-4. Decided 2026-12-25: during the beta, new accounts are reviewed before going live. With `BETA` off they go live automatically (to build with accounts), and every beta message and element goes.
-4. Photo uploads need a setup strangers can't abuse. OK to work that out next? It stays free.
-5. What goes in the space above the wave?
-6. Will you design the fix for the headroom on tall screens?
+2. Can you try signing in at `/account` on your phone?
+- Decided 2026-12-25: during the beta, new accounts are reviewed before going live. With `BETA` off they go live automatically (to build with accounts), and every beta message and element goes.
+3. What goes in the space above the wave?
+4. Will you design the fix for the headroom on tall screens?
 
 ## Design
 - [ ] Favicon: design the real one with the custom branding, replacing the placeholder heart (`public/favicon.svg`)
