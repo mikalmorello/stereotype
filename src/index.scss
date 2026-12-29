@@ -577,18 +577,16 @@ footer button:hover { color: var(--ink); }
 }
 .eq {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 16px;
+  right: 16px;
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  width: 31px;
-  height: 28px;
-  padding: 6px;
-  border-radius: 8px;
-  background: #2a0d1a;
+  height: 20px;
+  // White straight on the picture; the soft shadow keeps it readable on pale ones.
+  filter: drop-shadow(0 1px 3px rgb(42 13 26 / 0.55));
 
-  i { width: 4px; height: 100%; background: #ffe9ee; transform-origin: bottom; animation: bounce 0.9s ease-in-out infinite alternate; }
+  i { width: 4px; height: 100%; border-radius: 2px; background: #fff; transform-origin: bottom; animation: bounce 0.9s ease-in-out infinite alternate; }
   i:nth-child(2) { animation-delay: -0.5s; }
   i:nth-child(3) { animation-delay: -0.2s; }
 }
