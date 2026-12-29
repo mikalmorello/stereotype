@@ -24,7 +24,9 @@ export default function SpotifyPlayer({ id, backdrop, onPlayback }) {
     let track = 0
     let uri
 
-    loadApi().then((api) => {
+    // Setting up Spotify stalls the page, so it waits until the picture has finished travelling.
+    const settled = new Promise((done) => setTimeout(done, 450))
+    Promise.all([loadApi(), settled]).then(([api]) => {
       if (gone) return
       // Spotify replaces this element, so React must not own it.
       const slot = document.createElement('div')
