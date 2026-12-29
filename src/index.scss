@@ -236,9 +236,11 @@ img.arriving { opacity: 0; }
   color: var(--ink);
 
   opacity: 0;
-  transition: opacity var(--standard), display var(--standard) allow-discrete, overlay var(--standard) allow-discrete;
+  transition: opacity var(--slow) ease-in-out, display var(--slow) allow-discrete, overlay var(--slow) allow-discrete;
 
-  &[open] { display: flex; flex-direction: column; opacity: 1; }
+  // Kept while closing too, or the Close icon jumps to a corner as the menu fades.
+  flex-direction: column;
+  &[open] { display: flex; opacity: 1; }
   @starting-style { &[open] { opacity: 0; } }
   // The links arrive one after another, like the details on a profile.
   li { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -361,22 +363,26 @@ footer button:hover { color: var(--ink); }
   pointer-events: none;
   opacity: 0.16;
   transition: opacity 1.2s;
+  // Arrives after the picture has landed: drawing it at the same time paused the opening.
+  animation: glow-in 0.8s var(--travel) backwards;
 
   span {
     position: absolute;
-    width: 70%;
+    width: 90%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--glow-a);
-    filter: blur(70px);
-    top: -10%;
-    right: -15%;
+    // Softened by a mask: a blur filter this large paused the page as it opened.
+    mask-image: radial-gradient(closest-side, #000 20%, transparent);
+    top: -20%;
+    right: -25%;
     animation: ambient 22s ease-in-out infinite alternate;
     transition: background-color 1.5s;
   }
-  span + span { top: auto; right: auto; bottom: -5%; left: -15%; background: var(--glow-b); animation-duration: 31s; animation-direction: alternate-reverse; }
+  span + span { top: auto; right: auto; bottom: -15%; left: -25%; background: var(--glow-b); animation-duration: 31s; animation-direction: alternate-reverse; }
 }
 .playing .ambient { opacity: 0.4; }
+@keyframes glow-in { from { opacity: 0; visibility: hidden; } }
 
 // Repeating pattern behind the person and the player, only while music plays.
 .pattern {
@@ -662,8 +668,9 @@ footer button:hover { color: var(--ink); }
 :root:has(.grid a.moving)::view-transition-old(face) { animation: none; mix-blend-mode: normal; }
 :root:has(.grid a.moving)::view-transition-new(face) { animation: fade-in 0.15s var(--travel) ease both; }
 // The tag and button wait for the picture to land, so nothing floats about on its own.
-::view-transition-old(test-tag), ::view-transition-old(keep) { display: none; }
-::view-transition-new(test-tag), ::view-transition-new(keep) { animation: fade-in 0.15s var(--travel) ease both; }
+// Only when opening or leaving: from one person to the next they stay where they are.
+::view-transition-old(test-tag):only-child, ::view-transition-old(keep):only-child { display: none; }
+::view-transition-new(test-tag):only-child, ::view-transition-new(keep):only-child { animation: fade-in 0.15s var(--travel) ease both; }
 :root:has(.portrait)::view-transition-old(face) { display: none; }
 :root:has(.portrait)::view-transition-new(face) { animation: none; mix-blend-mode: normal; }
 // The word and the heading differ in size, so keep both to the box's height while they swap.
