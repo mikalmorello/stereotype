@@ -58,3 +58,6 @@ Left 2026-12-24. Answer any time, one at a time.
 - [ ] Before launch, consider swapping the Google sign-in support email for one without your name (Firebase, Authentication)
 - [ ] Phase out Spotify (SoundCloud is a candidate, mentioned for account playlists): its embed may play only previews. Test a replacement on real devices first
 - [ ] Custom domain (costs money, ask first): `docs/domains.md`
+
+## Later idea: your taste on the Saved page
+The Saved page stays its own page. At some point it could look at what the saved people play and say what you're trending towards. Not designed. First check where song data could come from: the Spotify player on the site does not hand us the song list.
