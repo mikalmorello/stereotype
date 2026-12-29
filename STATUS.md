@@ -34,6 +34,7 @@ The list is in `docs/imac-checklist.md`.
 | Host photos on Cloudinary | Done | Free plan, no card shown (checked 2026-12-23). Folder `stereotype`, public ID is the file name. Upload a new cutout there before publishing it |
 | Spotify playlists for Clementine and Juniper | Done | Linked, two example songs each. Songs added in Spotify show up on the site by themselves |
 | Accounts, first slice | Live at `/account`; sign in, create with photo, change, delete and sign out checked on the iMac 2026-12-28 (one create failed once, worked on retry); phone not tried | `openspec/changes/add-accounts` |
+| Firebase web key limited to the site | Done 2026-12-28 | Allows `mikalmorello.github.io`, the `firebaseapp.com` sign-in address and `localhost:5173`. Add any new domain in Google Cloud, Credentials, or sign-in breaks |
 | Icon-only menu and saved buttons, wavy saved backdrop | Live | Owner to try on a phone |
 | Voice intro for a playlist (5 to 6 seconds) | Later, needs accounts | `openspec/changes/add-voice-intro` |
 | Phase out Spotify | Later | Its embed may play only previews. Test any replacement on real devices before building |

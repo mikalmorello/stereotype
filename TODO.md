@@ -9,9 +9,8 @@ Left 2026-12-24. Answer any time, one at a time.
 3. What minimum age for accounts?
 4. Decided 2026-12-25: during the beta, new accounts are reviewed before going live. With `BETA` off they go live automatically (to build with accounts), and every beta message and element goes.
 5. Photo uploads need a setup strangers can't abuse. OK to work that out next? It stays free.
-6. Limit the Firebase web key to the site's address? It isn't a secret, but it is good practice. A wrong setting would break sign-in, so it would be tested straight after.
-7. What goes in the space above the wave?
-8. Will you design the fix for the headroom on tall screens?
+6. What goes in the space above the wave?
+7. Will you design the fix for the headroom on tall screens?
 
 ## Design
 - [ ] Favicon: design the real one with the custom branding, replacing the placeholder heart (`public/favicon.svg`)
