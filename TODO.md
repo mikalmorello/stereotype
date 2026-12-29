@@ -61,3 +61,6 @@ Left 2026-12-24. Answer any time, one at a time.
 
 ## Later idea: your taste on the Saved page
 The Saved page stays its own page. At some point it could look at what the saved people play and say what you're trending towards. Not designed. First check where song data could come from: the Spotify player on the site does not hand us the song list.
+
+## Saved icon (owner design work pending)
+Replace or add to the heart with a song-style icon that reads as "your playlist". The wave line image the owner sent is a look to follow. Wait for the owner's design direction before changing the site.
