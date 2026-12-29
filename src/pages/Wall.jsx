@@ -8,7 +8,7 @@ import { backdropStyle } from '../lib/backdrops.js'
 import Brand from '../components/Brand.jsx'
 import Menu from '../components/Menu.jsx'
 import SavedLink from '../components/SavedLink.jsx'
-import Face from '../components/Face.jsx'
+import Face, { preloadFace } from '../components/Face.jsx'
 import Pattern from '../components/Pattern.jsx'
 import Drawing from '../components/Drawing.jsx'
 import { useTitle } from '../lib/title.js'
@@ -31,6 +31,8 @@ function Tile({ profile: p, eager, saved, list, playing }) {
         state={{ list }}
         className={[saved && 'saved', playing && 'now', moving && 'moving'].filter(Boolean).join(' ') || undefined}
         viewTransition
+        // The large photo is asked for early, so it is sharp as it grows.
+        onPointerDown={() => preloadFace(p, 1200)}
         onClick={() => { scrolled[list] = window.scrollY }}
         style={{ ...backdropStyle(p.backdrop), viewTransitionName: moving ? 'face' : undefined }}
       >
