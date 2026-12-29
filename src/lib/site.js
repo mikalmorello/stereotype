@@ -4,8 +4,8 @@
 // Off: the tag goes, and only real people are shown or shipped.
 export const BETA = true
 
-// Photos on new accounts. Turn on only once the `photos` rule in firestore.rules is published.
-export const PHOTO_UPLOAD = false
+// Photos on new accounts. Needs the playlist photo rule in firestore.rules published (done 2026-12-28).
+export const PHOTO_UPLOAD = true
 
 // Where donations go, such as 'https://ko-fi.com/...'. Empty hides every trace of donating.
 export const DONATE_URL = ''
