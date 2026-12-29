@@ -1,11 +1,30 @@
-// Shown while the database answers: a quiet wall of color where the faces will be.
+// Shown while the database answers, in the shape of the page that is coming: a quiet wall of
+// color for the wall, one large panel and its column for a person, the header for a text page.
+import builtIn from '../data/profiles.json'
 import { BETA } from '../lib/site.js'
 import { backdrops, backdropStyle } from '../lib/backdrops.js'
 
 const names = Object.keys(backdrops)
 
 export default function Loading() {
-  if (/\/account\/?$/.test(window.location.pathname)) {
+  const slug = window.location.pathname.match(/\/p\/([^/]+)\/?$/)?.[1]
+  if (slug) {
+    const person = builtIn.find((p) => p.slug === slug)
+    const backdrop = person?.backdrop ?? names[0]
+    return (
+      <main className="loading profile" aria-busy="true" style={backdropStyle(backdrop)}>
+        <span className="sr-only">Loading</span>
+        <div className={person?.cutout ? 'portrait tall' : 'portrait'} aria-hidden="true" />
+        <div className="info band" aria-hidden="true">
+          <nav><i /><i /><i /></nav>
+          <i className="title" />
+          <i className="title short" />
+          <i className="list" />
+        </div>
+      </main>
+    )
+  }
+  if (/\/(account|about|contact|rights)\/?$/.test(window.location.pathname)) {
     return (
       <main className="loading" aria-busy="true">
         <header className="band masthead">

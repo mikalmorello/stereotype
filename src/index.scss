@@ -201,6 +201,20 @@ img.arriving { opacity: 0; }
 // Placeholders breathe in place while something is on its way.
 .loading .grid li { aspect-ratio: 5 / 6; background: var(--backdrop); animation: wait 1.6s ease-in-out var(--wait) infinite alternate; }
 .embed.waiting { border-radius: 14px; background: var(--backdrop, var(--tile)); }
+.loading.profile {
+  .portrait { min-height: 46vh; }
+  i { display: block; border-radius: 14px; background: var(--backdrop); animation: wait 1.6s ease-in-out infinite alternate; }
+  nav i { width: 44px; height: 44px; border-radius: 99px; }
+  nav i:first-child { width: 160px; }
+  nav i + i:nth-child(2) { margin-left: auto; }
+  .title { height: calc(var(--heading-size) * 0.8); margin-bottom: 12px; }
+  .title.short { width: 55%; margin-bottom: 24px; }
+  .list { height: 420px; }
+}
+// The same height the cutout will take on a phone, so the column does not jump.
+@media (max-width: 640px) {
+  .loading .portrait.tall { aspect-ratio: 5 / 6; max-height: none; }
+}
 .portrait { touch-action: pan-y pinch-zoom; }
 @keyframes wait { from { opacity: 0.35; } to { opacity: 0.7; } }
 
