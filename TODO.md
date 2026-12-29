@@ -37,6 +37,8 @@ Left 2026-12-24. Answer any time, one at a time.
 
 ## To check later
 - [ ] Accounts: sign in for real at `/account` on the phone (computer checked 2026-12-28)
+- [ ] Accounts: saving a new account with a photo failed once on 2026-12-28 ("That didn’t work", Firestore network error) and worked on retry. Watch for it
+- [ ] Accounts: once, after deleting, the Sign in button did nothing until the page was reloaded. Not yet reproduced by hand
 - [ ] Accounts: decide a minimum age before linking the page
 - [ ] SoundCloud playback on real devices, signed out, including paid "Go" songs (30 seconds when embedded)
 - [ ] Hiding a profile when its playlist is made private or deleted (only a made-up link was tried)
