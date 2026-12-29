@@ -165,7 +165,9 @@ export async function ensureProfiles(slugs) {
 // Liked people who are not published are never asked for: the database refuses, and the
 // browser logs that as an error.
 const shown = new Set(builtIn.map((p) => p.slug))
-export const likesToRead = (profile) => (profile?.likes ?? []).filter((slug) => shown.has(slug))
+// A profile shows a few of the people someone likes, never the whole list.
+const LIKES_SHOWN = 6
+export const likesToRead = (profile) => (profile?.likes ?? []).filter((slug) => shown.has(slug)).slice(0, LIKES_SHOWN)
 
 // Call once, before the first render, with anyone the first page needs.
 export async function loadProfiles(needed = []) {
@@ -179,7 +181,7 @@ export const getProfile = (slug) => known.get(slug)
 export const isMissing = (slug) => missing.has(slug)
 
 // Whom this person likes. Curated by hand until accounts exist.
-export const getLikes = (slug) => (getProfile(slug)?.likes ?? []).map(getProfile).filter(Boolean)
+export const getLikes = (slug) => likesToRead(getProfile(slug)).map(getProfile).filter(Boolean)
 
 // Steps along the wall's list, fetching the next batch before the end is reached.
 export function getNeighbor(slug, step) {

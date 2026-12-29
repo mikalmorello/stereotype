@@ -10,6 +10,7 @@ OpenSpec is the source of truth for behavior. Read `STATUS.md` before starting: 
 - Publish a person only if their whole head, hair and hat included, is in the frame.
 - A portrait must reach both sides of its box at phone, tablet and wide sizes, with no flat photo edge floating inside it.
 - Keep explanations short.
+- Every list needs a plan for none and for many: an empty state or a hidden section, and a cap or Load more. The wall and saved view load 24 at a time; "They like" shows 6.
 - No secrets in the repository, which is public: keep tokens and private keys in GitHub Actions secrets or another store, never in code. The Firebase web settings are public by design and are not secrets; `firestore.rules` protects the data.
 - Where a design or illustration is needed, draw on sound: waves, rising and falling level bars and the like. Well made and subtle, never cheesy. Simplicity first: enhancements are built into the clean UI, not added on top. The owner likes: smooth, even sine lines; rounded vertical level bars of varied height; thin line waveforms. Round ends throughout.
 - Now and then, check the live site's console for errors and warnings and fix them without asking the owner. Costs still need approval.
