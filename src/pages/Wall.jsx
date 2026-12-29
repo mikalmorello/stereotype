@@ -99,7 +99,7 @@ export default function Wall({ savedOnly = false }) {
       <header className="band masthead" style={{ '--glow-a': player && pictureOf(player, DRAWN_FACES).colors[0] }}>
         <Pattern name={player?.pattern} />
         <Brand heading />
-        <p>{savedOnly ? 'The people you’ve saved on this device.' : 'A new way to discover music'}</p>
+        <p>{savedOnly ? 'People you’ve saved' : 'A new way to discover music'}</p>
         <SavedLink n={saved.length} on={savedOnly} />
         <Menu />
       </header>
