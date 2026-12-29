@@ -17,4 +17,6 @@ Defined at the top of `src/index.scss`; use these, not new numbers.
 - `--quick` 150 ms (presses, small fades), `--leave` 200 ms (going away, crossfades), `--standard` 300 ms (arriving), `--travel` 400 ms (crossing the screen).
 - `--ease` arrive `cubic-bezier(0, 0, 0.2, 1)`, `--exit` `cubic-bezier(0.4, 0, 1, 1)`, `--move` `cubic-bezier(0.4, 0, 0.2, 1)`.
 
+Between people: fade out (`--leave`), then fade in (`--standard`, after 160 ms). Opacity only, nothing moves.
+
 Deliberate exceptions: saving someone (700 ms flood and wave, floating hearts), playing loops, loading tiles.
