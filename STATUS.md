@@ -26,6 +26,7 @@ The list is in `docs/imac-checklist.md`.
 | Polish interactions | Done | Swipe was only checked with simulated touches; try it on a phone |
 | Opening a person, and back | Smoothed 2026-12-28 | Return travels as one card; glow arrives after the picture; menu close no longer jumps. Filmed frame by frame in Chrome. A short pause still shows on some first opens (3 of 10 in a headless test); owner still has to judge the feel, and a real phone is untried |
 | Preview: move first, fill in after | Waiting on owner | Only with `?try=light` on the address; normal visits unchanged. Keep or remove (`src/lib/preview.js`) once decided. No clear speed gain in headless timing; judge by eye |
+| Animation rules | Waiting on owner | [Proposed rules and walk-through](https://claude.ai/artifact/7D3LGwAQNVc7JG981aMrpp), to review 2026-12-29. Also fixed 2026-12-28: phones show the whole picture, and saved color no longer replays between people |
 | Accessibility audit and animations switch | Done | Not tried with a real screen reader; the owner chose to skip that |
 | Menu, About, usage rights and privacy | Done | `/rights` is a plain-language draft, not checked by a lawyer |
 | Menu page transitions, heart on saved people | Done | First pass; the owner may restyle |
