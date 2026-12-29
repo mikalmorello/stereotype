@@ -45,6 +45,14 @@ export default function Profile() {
   // Where "back" goes: the wall, or their saved people if that is where they came from.
   const list = useLocation().state?.list ?? '/'
 
+  // Moved here from another person, which fades across rather than growing out of the wall.
+  const last = useRef(slug)
+  const stepped = useRef(false)
+  if (last.current !== slug) {
+    last.current = slug
+    stepped.current = true
+  }
+
   // What is playing drives the background, only on that person's page.
   const now = useOutletContext()
   const playing = now.slug === slug && now.playing
@@ -100,7 +108,7 @@ export default function Profile() {
   return (
     <main
       tabIndex={-1}
-      className={playing ? 'profile playing' : 'profile'}
+      className={['profile', playing && 'playing', stepped.current && 'stepped'].filter(Boolean).join(' ')}
       style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
     >
       {/* A new panel for each person, so their saved color and pattern are simply there:
