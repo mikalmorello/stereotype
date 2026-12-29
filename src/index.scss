@@ -632,6 +632,12 @@ footer button:hover { color: var(--ink); }
 }
 
 
+// On a phone the panel is as tall as the cutout. A shorter one cut chins off, and showed
+// as white sliding over the picture: it travels whole and was only trimmed on landing.
+@media (max-width: 640px) {
+  .portrait:has(img.cutout) { max-height: none; }
+}
+
 // Page change: the tile grows into the portrait while the rest hands over softly.
 // The person and the color behind them travel separately, so the two pages' framing
 // never shows the face twice.

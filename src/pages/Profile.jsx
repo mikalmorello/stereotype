@@ -103,7 +103,10 @@ export default function Profile() {
       className={playing ? 'profile playing' : 'profile'}
       style={{ '--glow-a': swap ? second : first, '--glow-b': swap ? first : second }}
     >
+      {/* A new panel for each person, so their saved color and pattern are simply there:
+          the flood and the fades play only when something changes on the same person. */}
       <div
+        key={slug}
         className={saved ? 'portrait saved' : 'portrait'}
         style={backdropStyle(profile.backdrop)}
         onTouchStart={swipeStart}
@@ -128,7 +131,7 @@ export default function Profile() {
       </div>
       <div className="info band">
         <div className="ambient" aria-hidden="true"><span /><span /></div>
-        <Pattern name={profile.pattern} />
+        <Pattern key={`i-${slug}`} name={profile.pattern} />
         <nav>
           <Link className="back" to={list} state={{ from: slug }} viewTransition>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
