@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "handle": "node scripts/new-handle.js",
     "cutouts": "node scripts/cut-out-people.js",
-    "test:rules": "npx -y firebase-tools@14 emulators:exec --only firestore --project demo-stereotype \"node scripts/test-rules.js\""
+    "test:rules": "npx -y firebase-tools@14 emulators:exec --only firestore --project demo-stereotype \"node scripts/test-rules.js\"",
+    "postbuild": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.1",
