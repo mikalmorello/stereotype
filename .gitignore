@@ -7,3 +7,5 @@ dist
 !.env.example
 *.local
 playground
+# Large design files (Illustrator and the like) stay on the computer, never in the repo.
+/design/
