@@ -23,10 +23,10 @@ The same step also publishes the lower read limit (24 people per request).
 ## Turn on account review
 In order, before the pull request for `/review` is merged:
 
-- [ ] On its branch, publish the rules: `npx firebase-tools@14 deploy --only firestore:rules --project stereotype-c5a73`
-- [ ] Sign in once at `/account` with the Google account that will be admin
-- [ ] Make it the admin: `node scripts/make-admin.js <its email>` (needs `gcloud auth application-default login`)
-- [ ] Merge, then open `/review`
+- [x] On its branch, publish the rules: `npx firebase-tools@14 deploy --only firestore:rules --project stereotype-c5a73`
+- [x] Sign in once at `/account` with the Google account that will be admin
+- [x] Make it the admin: `node scripts/make-admin.js <its email>` (needs `gcloud auth application-default login`)
+- [x] Merge, then open `/review`
 
 ## Google sign-in (Firebase console, project `stereotype-c5a73`)
 - [x] Security > Authentication > Sign-in method: turn on Google, and save
