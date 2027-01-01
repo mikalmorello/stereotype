@@ -20,6 +20,7 @@ export const routes = [
       { path: '/rights', element: <Rights /> },
       // Loaded only when opened, so browsing carries no sign-in code.
       { path: '/account', lazy: () => import('./pages/Account.jsx').then((m) => ({ Component: m.default })), HydrateFallback: Loading },
+      { path: '/review', lazy: () => import('./pages/Review.jsx').then((m) => ({ Component: m.default })), HydrateFallback: Loading },
       { path: '*', element: <NotFound /> },
     ],
   },

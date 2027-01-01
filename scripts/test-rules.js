@@ -15,6 +15,7 @@ for (const [path, data] of [
   ['/profiles/shown', published(true)],
   ['/profiles/hidden', published(false)],
   ['/names/shown', doc({ name: { stringValue: 'Test' } })],
+  ['/admins/boss', doc({})],
 ]) {
   const res = await call(path, 'PATCH', data, admin)
   if (!res.ok) throw new Error(`Setup failed for ${path}: ${res.status}`)
@@ -87,6 +88,47 @@ cases.push(
   ['another kind of link', 403, mine, 'PATCH', entry(10, { link: { stringValue: 'https://example.com/x' } }), as('me')],
   ['delete another person’s', 403, mine, 'DELETE', undefined, as('you')],
   ['delete mine', 200, mine, 'DELETE', undefined, as('me')],
+)
+
+const review = (more = {}) => ({
+  writes: [{
+    update: {
+      name: 'projects/demo-stereotype/databases/(default)/documents/reviews/them',
+      fields: {
+        state: { stringValue: 'approved' },
+        playlist: { stringValue: 'https://soundcloud.com/a/sets/b' },
+        bio: { stringValue: 'Hello' },
+        photo: { stringValue: 'a'.repeat(64) },
+        ...more,
+      },
+    },
+    updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }],
+  }],
+})
+const accounts = (limit) => ({ structuredQuery: { from: [{ collectionId: 'accounts' }], limit } })
+const theirs = '/accounts/them/playlists/default'
+cases.push(
+  ['someone makes an account', 200, '/accounts/them', 'PATCH', account(), as('them')],
+  ['with a photo', 200, theirs, 'PATCH', entry(1000), as('them')],
+  ['admin lists accounts', 200, ':runQuery', 'POST', accounts(24), as('boss')],
+  ['admin lists too many', 403, ':runQuery', 'POST', accounts(25), as('boss')],
+  ['anyone else lists accounts', 403, ':runQuery', 'POST', accounts(24), as('me')],
+  ['admin signed in some other way', 403, ':runQuery', 'POST', accounts(24), as('boss', 'password')],
+  ['admin sees a photo', 200, theirs, 'GET', undefined, as('boss')],
+  ['admin changes someone’s words', 403, '/accounts/them', 'PATCH', account(), as('boss')],
+  ['admin approves', 200, ':commit', 'POST', review(), as('boss')],
+  ['admin makes up a state', 403, ':commit', 'POST', review({ state: { stringValue: 'x' } }), as('boss')],
+  ['approve myself', 403, ':commit', 'POST', review(), as('them')],
+  ['admin reads a review', 200, '/reviews/them', 'GET', undefined, as('boss')],
+  ['read my review', 403, '/reviews/them', 'GET', undefined, as('them')],
+  ['see that I am an admin', 200, '/admins/boss', 'GET', undefined, as('boss')],
+  ['see who else is', 403, '/admins/boss', 'GET', undefined, as('me')],
+  ['make myself an admin', 403, '/admins/me', 'PATCH', doc({}), as('me')],
+  ['admin makes another admin', 403, '/admins/me', 'PATCH', doc({}), as('boss')],
+  ['remove another person’s review', 403, '/reviews/them', 'DELETE', undefined, as('me')],
+  ['remove my review', 200, '/reviews/them', 'DELETE', undefined, as('them')],
+  ['admin removes a photo', 200, theirs, 'DELETE', undefined, as('boss')],
+  ['admin removes an account', 200, '/accounts/them', 'DELETE', undefined, as('boss')],
 )
 
 let failed = 0
