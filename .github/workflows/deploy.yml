@@ -1,3 +1,4 @@
+# The same in every project (standards repo, templates/workflows). Only the lines marked "This project" may differ.
 name: Deploy to GitHub Pages
 
 on:
@@ -7,16 +8,20 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# A deploy that has started finishes; the newest one waiting goes next.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
   build:
+    # Only main deploys, and free GitHub Pages needs a public repo.
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,9 +31,11 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      - run: npm test --if-present
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # This project: picture settings, kept in the repo's Actions variables.
           VITE_CLOUDINARY_CLOUD_NAME: ${{ vars.VITE_CLOUDINARY_CLOUD_NAME }}
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -37,6 +44,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
