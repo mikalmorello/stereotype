@@ -2,26 +2,26 @@
 
 The one list of open work for Stereotype. Repo manager pulls from this file.
 Priority order within each phase (top first). Tick when done and move to Done with the date.
-Who: **You**, **Claude**, **Together**. `#n` is the number in Repo manager.
+Line format: `- [ ] **Who**: task (#n, notes)`. Who is **You**, **Claude** or **Together**. `#n` is the number in Repo manager.
 
 ## Phase 1
-- [ ] Answer the open design questions (You, #3, `docs/task-notes.md`)
-- [ ] Design the real favicon (You)
-- [ ] Review the create-an-account mock-up (You)
-- [ ] Solve the extra space on tall screens (Together)
-- [ ] Lock down the profile data (Claude, `docs/plans.md`)
-- [ ] Accounts with Google sign-in, approval and admin view (Together, `docs/plans.md`)
-- [ ] Check sign-in, layout and wave on a real phone, before launch (Together, #49)
-- [ ] Package updates and checks, in this site's tune-up week (Claude, `openspec/changes/site-reviews/`)
+- [ ] **You**: Answer the open design questions (#3, `docs/task-notes.md`)
+- [ ] **You**: Design the real favicon (#57)
+- [ ] **You**: Review the create-an-account mock-up (#58)
+- [ ] **Together**: Solve the extra space on tall screens (#59)
+- [ ] **Claude**: Lock down the profile data (#60, `docs/plans.md`)
+- [ ] **Together**: Accounts with Google sign-in, approval and admin view (#61, `docs/plans.md`)
+- [ ] **Together**: Check sign-in, layout and wave on a real phone, before launch (#49)
+- [ ] **Claude**: Package updates and checks, in this site's tune-up week (`openspec/changes/site-reviews/`)
 
 ## Phase 2
-- [ ] Hide profiles with broken playlists; 3 questions to answer (You, #4)
-- [ ] Spoken playlist intro (Claude, `openspec/changes/add-voice-intro`)
-- [ ] Country outline on profiles (Claude)
-- [ ] Several playlists per person by season (Claude)
-- [ ] Suggest the next playlist when one ends (Claude, #7)
-- [ ] Donations through Ko-fi; involves money (You, #6)
-- [ ] Age check for accounts (Together)
+- [ ] **You**: Hide profiles with broken playlists; 3 questions to answer (#4)
+- [ ] **Claude**: Spoken playlist intro (#62, `openspec/changes/add-voice-intro`)
+- [ ] **Claude**: Country outline on profiles (#63)
+- [ ] **Claude**: Several playlists per person by season (#64)
+- [ ] **Claude**: Suggest the next playlist when one ends (#7)
+- [ ] **You**: Donations through Ko-fi; involves money (#6)
+- [ ] **Together**: Age check for accounts (#65)
 
 ## Standards check
 Last checked: 2027-01-01 against `CHECKLIST.md` in standards (files and workflows only).
