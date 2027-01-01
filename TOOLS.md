@@ -9,6 +9,7 @@ What this project runs on. Update it whenever a tool or service is added, droppe
 | Node.js 26 (`.nvmrc`) | Runs the build and scripts, here and in GitHub Actions | In use | Free |
 | OpenSpec | Specs and planned changes, in `openspec/` | In use | Free |
 | Spotify embed | Playlists and the player on profiles. No login or key | In use | Free |
+| Google Analytics | Counting visits, from `public/analytics.js` | In use | Free |
 | Google Fonts | Familjen Grotesk | In use | Free |
 | Unsplash | Stock photos for test users only | Until photos move to Cloudinary | Free |
 | macOS Vision | Removing photo backgrounds, on the Mac (`npm run cutouts`) | In use | Free |
