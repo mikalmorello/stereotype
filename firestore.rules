@@ -5,8 +5,46 @@ service cloud.firestore {
     // Visitors read published people and change nothing. Asking for a list without a
     // limit is refused; the site asks for 24 (PAGE in src/lib/profiles.js).
     match /profiles/{slug} {
-      allow get: if resource.data.published == true;
+      allow get: if resource.data.published == true || admin();
       allow list: if resource.data.published == true && request.query.limit <= 24;
+      // Approving someone at /review puts them here. The test people cannot be changed from the site.
+      allow create, update: if admin()
+        && (resource == null || resource.data.role == 'user')
+        && request.resource.data.keys().hasOnly(['role', 'published', 'playlist', 'blurb', 'alt', 'cutout', 'backdrop', 'pattern'])
+        && request.resource.data.role == 'user'
+        && request.resource.data.published == true
+        && request.resource.data.playlist is string && request.resource.data.playlist.size() <= 300
+        && request.resource.data.playlist.matches('https://api[.]soundcloud[.]com/playlists/.+')
+        && request.resource.data.blurb is string && request.resource.data.blurb.size() <= 100
+        && request.resource.data.alt is string && request.resource.data.alt.size() <= 100
+        && request.resource.data.cutout == 'pictures/' + slug
+        && request.resource.data.backdrop is string && request.resource.data.backdrop.size() <= 20
+        && request.resource.data.pattern is string && request.resource.data.pattern.size() <= 20;
+      allow delete: if (admin() && (resource == null || resource.data.role == 'user')) || isMe(slug);
+    }
+    // The cut-out picture of an approved person, kept apart so that lists stay small.
+    match /pictures/{slug} {
+      allow get: if true;
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['image'])
+        && request.resource.data.image is bytes
+        && request.resource.data.image.size() <= 307200;
+      allow delete: if admin() || isMe(slug);
+    }
+    // Which public page belongs to which account. Only that person and an admin can see it.
+    match /shown/{uid} {
+      allow get: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow delete: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['slug'])
+        && request.resource.data.slug is string
+        && request.resource.data.slug.matches('[a-z]+-[a-z]+(-[0-9]+)?');
+    }
+    // So people can take their own page down with their account.
+    function isMe(slug) {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && get(/databases/$(database)/documents/shown/$(request.auth.uid)).data.slug == slug;
     }
     // The owner reviews accounts. Who is an admin is set by scripts/make-admin.js, never from the site.
     function admin() {

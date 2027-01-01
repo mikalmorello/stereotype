@@ -28,6 +28,10 @@ In order, before the pull request for `/review` is merged:
 - [x] Make it the admin: `node scripts/make-admin.js <its email>` (needs `gcloud auth application-default login`)
 - [x] Merge, then open `/review`
 
+## Show approved people on the wall
+- [ ] On its branch, publish the rules: `npx firebase-tools@14 deploy --only firestore:rules --project stereotype-c5a73`
+- [ ] Merge, then approve an account at `/review` and play its playlist from the wall
+
 ## Google sign-in (Firebase console, project `stereotype-c5a73`)
 - [x] Security > Authentication > Sign-in method: turn on Google, and save
 - [x] Authentication > Settings > Authorized domains: add `mikalmorello.github.io`

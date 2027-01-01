@@ -4,29 +4,56 @@ import Page from '../components/Page.jsx'
 import Loading from '../components/Loading.jsx'
 import NotFound from './NotFound.jsx'
 import { watchUser } from '../lib/account.js'
-import { decide, isAdmin, readPeople, removePerson } from '../lib/review.js'
+import { backdropStyle } from '../lib/backdrops.js'
+import { approve, hide, isAdmin, readPeople, removePerson } from '../lib/review.js'
 
 const groups = [['waiting', 'Waiting'], ['approved', 'Approved'], ['hidden', 'Hidden']]
 
-function Person({ person, busy, onDecide, onDelete }) {
+function usePicture(bytes) {
   const [url, setUrl] = useState(null)
   useEffect(() => {
-    if (!person.image) return setUrl(null)
-    const next = URL.createObjectURL(new Blob([person.image], { type: 'image/jpeg' }))
+    if (!bytes) return setUrl(null)
+    const next = URL.createObjectURL(new Blob([bytes]))
     setUrl(next)
     return () => URL.revokeObjectURL(next)
-  }, [person.image])
+  }, [bytes])
+  return url
+}
+
+// The person without their background, made here so it can be seen before it is approved.
+function useCutout({ image, state }) {
+  const [cutout, setCutout] = useState(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (!image || state === 'approved') return
+    let current = true
+    import('../lib/cutout.js').then(({ cutOut }) => cutOut(image)).then(
+      (made) => { if (current) setCutout(made) },
+      (error) => { console.warn('No cutout.', error); if (current) setFailed(true) },
+    )
+    return () => { current = false }
+  }, [image, state])
+  return { cutout, failed }
+}
+
+function Person({ person, busy, onApprove, onHide, onDelete }) {
+  const url = usePicture(person.image)
+  const { cutout, failed } = useCutout(person)
+  const onWall = usePicture(cutout)
 
   const { bio, playlist } = person.seen
   return (
     <li>
       {url ? <img src={url} alt={`Photo sent with “${bio}”`} /> : <p className="none">No photo</p>}
+      {url && person.state !== 'approved' && (onWall
+        ? <img className="on-wall" style={backdropStyle(person.backdrop)} src={onWall} alt="The same photo with the background cut out" />
+        : <p className="none">{failed ? 'Could not cut out' : 'Cutting out…'}</p>)}
       <div>
         <p className="bio">{bio}</p>
         <p><a href={playlist} target="_blank" rel="noopener noreferrer">Open playlist</a></p>
         <div className="choices">
-          {person.state !== 'approved' && <button className="pill solid" disabled={busy} onClick={() => onDecide('approved')}>Approve</button>}
-          {person.state !== 'hidden' && <button className="pill" disabled={busy} onClick={() => onDecide('hidden')}>Hide</button>}
+          {person.state !== 'approved' && <button className="pill solid" disabled={busy || !cutout} onClick={() => onApprove(cutout)}>Approve</button>}
+          {person.state !== 'hidden' && <button className="pill" disabled={busy} onClick={onHide}>Hide</button>}
           <button className="quiet" disabled={busy} onClick={onDelete}>Delete</button>
         </div>
       </div>
@@ -50,11 +77,15 @@ function People() {
       setNote(done)
       // The button just used may be gone, so the keyboard is put back at the page.
       if (done) document.querySelector('main')?.focus({ preventScroll: true })
-    } catch {
-      setNote('That didn’t work. Please try again.')
+    } catch (error) {
+      setNote(error.plain ? error.message : 'That didn’t work. Please try again.')
     }
     setBusy(false)
   }
+  const decide = (person, to, task) => run(async () => {
+    await task()
+    setPeople((now) => now.map((p) => (p.uid === person.uid ? { ...p, state: to } : p)))
+  }, to === 'approved' ? 'Approved.' : 'Hidden.')
   const load = (after) => run(async () => {
     const found = await readPeople(after)
     setPeople((now) => [...(after ? now : []), ...found.people])
@@ -78,10 +109,8 @@ function People() {
                   key={person.uid}
                   person={person}
                   busy={busy}
-                  onDecide={(to) => run(async () => {
-                    await decide(person, to)
-                    setPeople((now) => now.map((p) => (p.uid === person.uid ? { ...p, state: to } : p)))
-                  }, to === 'approved' ? 'Approved.' : 'Hidden.')}
+                  onApprove={(cutout) => decide(person, 'approved', () => approve(person, cutout))}
+                  onHide={() => decide(person, 'hidden', () => hide(person))}
                   onDelete={() => { setLeaving(person); confirm.current.showModal() }}
                 />
               ))}
