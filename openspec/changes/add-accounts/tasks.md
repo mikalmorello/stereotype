@@ -13,6 +13,6 @@
   - [ ] Owner tries it
 - [ ] 2.3 Show approved profiles, with the SoundCloud player
   - [x] Cutouts, public pages, SoundCloud player, rules and rule tests (built and tested on local copies, 2026-12-31)
-  - [ ] Owner approves the new wording on the wall and `/rights`, and the rules are published
+  - [x] Owner approved the new wording on the wall and `/rights`, and the rules are published (2027-01-01)
   - [ ] Merge, then approve one account and play its playlist from the wall
 - [ ] 2.4 Keep saved people in the account
