@@ -139,7 +139,7 @@ export default function Wall({ savedOnly = false }) {
       {!savedOnly && !wasSignedIn() && (
         <section className="band join" aria-labelledby="join-title">
           <h2 id="join-title">Add your playlist</h2>
-          <p>Create an account to save it. It won’t show here yet.</p>
+          <p>Create an account to save it. It shows here once it’s approved.</p>
           <Link className="pill solid" to="/account" viewTransition>Create account</Link>
         </section>
       )}

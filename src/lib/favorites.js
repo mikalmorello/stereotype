@@ -1,6 +1,7 @@
 // The only place favorites are read or written, so accounts can replace browser storage later.
 import { useSyncExternalStore } from 'react'
 import builtIn from '../data/profiles.json'
+import { isHandle } from './handles.js'
 
 const KEY = 'stereotype:favorites'
 const listeners = new Set()
@@ -17,15 +18,16 @@ function read() {
 let current = read()
 
 // Saved links that lead to nobody, such as those from before the links were renamed, are
-// left in storage but not shown or asked for. Revisit when people can exist only in the database.
+// left in storage but not shown or asked for.
 const shown = new Set(builtIn.map((p) => p.slug))
-let listed = current.filter((s) => shown.has(s))
+const real = (slug) => shown.has(slug) || isHandle(slug)
+let listed = current.filter(real)
 
 export const savedSlugs = () => listed
 
 function emit(next) {
   current = next
-  listed = next.filter((s) => shown.has(s))
+  listed = next.filter(real)
   listeners.forEach((notify) => notify())
 }
 

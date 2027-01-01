@@ -14,6 +14,7 @@ const published = (value) => doc({ published: { booleanValue: value } })
 for (const [path, data] of [
   ['/profiles/shown', published(true)],
   ['/profiles/hidden', published(false)],
+  ['/profiles/test-person', doc({ published: { booleanValue: true }, role: { stringValue: 'test' } })],
   ['/names/shown', doc({ name: { stringValue: 'Test' } })],
   ['/admins/boss', doc({})],
 ]) {
@@ -105,6 +106,19 @@ const review = (more = {}) => ({
     updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }],
   }],
 })
+const shownPage = (more = {}) => doc({
+  role: { stringValue: 'user' },
+  published: { booleanValue: true },
+  playlist: { stringValue: 'https://api.soundcloud.com/playlists/1' },
+  blurb: { stringValue: 'Hello' },
+  alt: { stringValue: 'Hello' },
+  cutout: { stringValue: 'pictures/acorn-otter' },
+  backdrop: { stringValue: 'teal' },
+  pattern: { stringValue: 'waves' },
+  ...more,
+})
+const picture = (bytes) => doc({ image: { bytesValue: Buffer.alloc(bytes, 1).toString('base64') } })
+const slugOf = (slug) => doc({ slug: { stringValue: slug } })
 const accounts = (limit) => ({ structuredQuery: { from: [{ collectionId: 'accounts' }], limit } })
 const theirs = '/accounts/them/playlists/default'
 cases.push(
@@ -125,6 +139,30 @@ cases.push(
   ['see who else is', 403, '/admins/boss', 'GET', undefined, as('me')],
   ['make myself an admin', 403, '/admins/me', 'PATCH', doc({}), as('me')],
   ['admin makes another admin', 403, '/admins/me', 'PATCH', doc({}), as('boss')],
+  ['admin shows someone', 200, '/profiles/acorn-otter', 'PATCH', shownPage(), as('boss')],
+  ['and their picture', 200, '/pictures/acorn-otter', 'PATCH', picture(1000), as('boss')],
+  ['and whose it is', 200, '/shown/them', 'PATCH', slugOf('acorn-otter'), as('boss')],
+  ['a visitor sees the page', 200, '/profiles/acorn-otter'],
+  ['a visitor sees the picture', 200, '/pictures/acorn-otter'],
+  ['a visitor lists pictures', 403, '/pictures'],
+  ['a visitor asks whose page it is', 403, '/shown/them'],
+  ['someone else asks whose page it is', 403, '/shown/them', 'GET', undefined, as('me')],
+  ['they see which page is theirs', 200, '/shown/them', 'GET', undefined, as('them')],
+  ['they change their page', 403, '/profiles/acorn-otter', 'PATCH', shownPage(), as('them')],
+  ['they change their picture', 403, '/pictures/acorn-otter', 'PATCH', picture(10), as('them')],
+  ['someone claims a page', 403, '/shown/me', 'PATCH', slugOf('acorn-otter'), as('me')],
+  ['someone else takes a page down', 403, '/profiles/acorn-otter', 'DELETE', undefined, as('me')],
+  ['someone else takes a picture down', 403, '/pictures/acorn-otter', 'DELETE', undefined, as('me')],
+  ['admin adds a page with extra fields', 403, '/profiles/acorn-owl', 'PATCH', shownPage({ cutout: { stringValue: 'pictures/acorn-owl' }, name: { stringValue: 'x' } }), as('boss')],
+  ['admin makes a test person', 403, '/profiles/acorn-owl', 'PATCH', shownPage({ cutout: { stringValue: 'pictures/acorn-owl' }, role: { stringValue: 'test' } }), as('boss')],
+  ['admin changes a test person', 403, '/profiles/test-person', 'PATCH', shownPage({ cutout: { stringValue: 'pictures/test-person' } }), as('boss')],
+  ['admin deletes a test person', 403, '/profiles/test-person', 'DELETE', undefined, as('boss')],
+  ['a picture that is too big', 403, '/pictures/acorn-otter', 'PATCH', picture(307201), as('boss')],
+  ['admin looks for a free link', 404, '/profiles/acorn-wren', 'GET', undefined, as('boss')],
+  ['they take their page down', 200, '/profiles/acorn-otter', 'DELETE', undefined, as('them')],
+  ['they take their picture down', 200, '/pictures/acorn-otter', 'DELETE', undefined, as('them')],
+  ['they drop the link to it', 200, '/shown/them', 'DELETE', undefined, as('them')],
+  ['admin takes a picture down', 200, '/pictures/acorn-otter', 'DELETE', undefined, as('boss')],
   ['remove another person’s review', 403, '/reviews/them', 'DELETE', undefined, as('me')],
   ['remove my review', 200, '/reviews/them', 'DELETE', undefined, as('them')],
   ['admin removes a photo', 200, theirs, 'DELETE', undefined, as('boss')],
