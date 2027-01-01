@@ -1,3 +1,5 @@
+**Phase two** (owner, 2026-12-31). Not to be built before then.
+
 ## Why
 A playlist that is deleted or made private leaves a profile with a player that does not work.
 
@@ -6,7 +8,7 @@ A playlist that is deleted or made private leaves a profile with a player that d
 - After several failed checks in a row, the profile is marked hidden; it returns when the link works again
 - Nothing is ever deleted. An error or timeout from the service counts as unknown, not broken
 
-## Open questions for the owner
+## Open questions for the owner, to ask in phase two
 1. How often: daily (suggested) or weekly?
 2. How many failures before hiding: 3 in a row (suggested)?
 3. Tell the person? Suggested: not yet; show a note on their account page once accounts are live
