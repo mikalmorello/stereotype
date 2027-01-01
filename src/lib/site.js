@@ -13,7 +13,3 @@ export const DONATE_URL = ''
 export const DONATE_AFTER = 10
 
 export const DESIGNER = { name: 'Mikal Morello', url: 'https://github.com/mikalmorello' }
-
-// No email address on the site, so there is none to harvest. Public, and needs a GitHub account:
-// a stopgap until the private form in docs/plans.md.
-export const CONTACT_URL = 'https://github.com/mikalmorello/stereotype/issues/new?title=Message%20from%20the%20site'
