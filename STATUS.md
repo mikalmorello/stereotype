@@ -2,7 +2,7 @@
 
 Updated 2026-12-28. This carries context between sessions: read it first, update it when things change.
 
-Things still to do are in `TODO.md`, grouped by type.
+Things still to do are in `TASKS.md`, grouped by type.
 
 ## Waiting on the owner
 Ask for one thing at a time, and confirm it is done before the next.

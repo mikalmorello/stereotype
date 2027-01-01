@@ -1,3 +1,5 @@
+> Background detail. Open work is tracked in `TASKS.md`.
+
 # To-do
 
 The running list, grouped by type. Steps for the owner's Mac: `docs/imac-checklist.md`. Bigger ideas, with subtasks, risks and costs: `docs/plans.md`. Add new items here as they come up; pick them up one at a time.
