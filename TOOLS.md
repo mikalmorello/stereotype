@@ -10,6 +10,7 @@ What this project runs on. Update it whenever a tool or service is added, droppe
 | OpenSpec | Specs and planned changes, in `openspec/` | In use | Free |
 | Spotify embed | Playlists and the player on profiles. No login or key | In use | Free |
 | Google Analytics | Counting visits, from `public/analytics.js` | In use | Free |
+| Formspree | Contact form messages, through the shared `public/contact-form.js` | In use | Free plan, 50 messages a month across all sites |
 | Google Fonts | Familjen Grotesk | In use | Free |
 | Unsplash | Stock photos for test users only | Until photos move to Cloudinary | Free |
 | macOS Vision | Removing photo backgrounds, on the Mac (`npm run cutouts`) | In use | Free |

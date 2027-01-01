@@ -842,3 +842,5 @@ button:disabled { opacity: 0.4; cursor: default; scale: 1; }
   .pill { margin-top: 8px; }
 }
 .join p { text-wrap: balance; }
+
+contact-form { margin-top: 1.5rem; --contact-accent: var(--ink); --contact-on-accent: var(--bg); }

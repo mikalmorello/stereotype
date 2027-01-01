@@ -26,7 +26,7 @@ Left 2026-12-24. Answer any time, one at a time.
 ## Planned (details in `docs/plans.md`)
 - [ ] Lock down the profile data
 - [ ] Donations (phase two)
-- [ ] Private contact form
+- [x] Private contact form (Formspree, 2026-12-31)
 - [ ] Accounts with Google sign-in (chosen over Spotify login)
 - [ ] Admin account (the owner's own Google account): one button per person, opening details, hide, show and delete
 - [ ] Checks for inappropriate content
