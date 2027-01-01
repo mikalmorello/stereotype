@@ -1,4 +1,4 @@
-// The only place accounts are signed in, read or written. Loaded only on /account.
+// Where people sign in and keep their own account. Loaded only on /account and /review.
 import { initializeApp } from 'firebase/app'
 import {
   GoogleAuthProvider, deleteUser, getAuth, onAuthStateChanged, reauthenticateWithPopup, signInWithPopup, signOut,
@@ -13,11 +13,12 @@ const app = initializeApp({
   appId: '1:143426178011:web:ce9131fd0c71810137b5fe',
 })
 const auth = getAuth(app)
-const record = (user) => doc(getFirestore(app), 'accounts', user.uid)
+export const database = getFirestore(app)
+const record = (user) => doc(database, 'accounts', user.uid)
 
 // A playlist and the picture that goes with it, kept together so that more can be added and
 // swapped later. For now there is one, "default". Only its owner can reach it.
-const playlist = (user) => doc(getFirestore(app), 'accounts', user.uid, 'playlists', 'default')
+const playlist = (user) => doc(database, 'accounts', user.uid, 'playlists', 'default')
 
 export const watchUser = (listener) => onAuthStateChanged(auth, listener)
 export const signIn = () => signInWithPopup(auth, new GoogleAuthProvider())
@@ -31,8 +32,10 @@ export const savePlaylist = (user, link, image) => setDoc(playlist(user), { link
 export async function deleteAccount(user) {
   // Google asks for a fresh sign-in before an account can go, so ask before removing anything.
   await reauthenticateWithPopup(user, new GoogleAuthProvider())
-  // Refused only while the photo rule is not published, when there can be no photo.
-  await deleteDoc(playlist(user)).catch((error) => { if (error.code !== 'permission-denied') throw error })
+  // Refused only while the rule for it is not published, when there can be nothing to remove.
+  const unlessRefused = (error) => { if (error.code !== 'permission-denied') throw error }
+  await deleteDoc(playlist(user)).catch(unlessRefused)
+  await deleteDoc(doc(database, 'reviews', user.uid)).catch(unlessRefused)
   await deleteDoc(record(user))
   await deleteUser(user)
 }

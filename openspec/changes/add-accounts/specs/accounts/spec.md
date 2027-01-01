@@ -34,3 +34,22 @@ Wherever a person is shown, their picture SHALL be the one that goes with their 
 #### Scenario: On the wall
 - **WHEN** an approved person appears on the wall
 - **THEN** their default playlist's picture is shown
+
+### Requirement: Review by an admin
+An admin SHALL be able to see every account's photo, playlist and bio at `/review`, and approve, hide or delete each. Nobody else SHALL see that page or the list. An admin SHALL NOT be able to change what someone wrote, and nobody can become an admin from the site.
+
+#### Scenario: Approving
+- **WHEN** the admin approves an account
+- **THEN** the decision is kept with exactly what was looked at, and nothing shows on the wall until approved people are added there (task 2.3)
+
+#### Scenario: Edited after approval
+- **WHEN** a person changes their photo, playlist or bio after a decision
+- **THEN** their account is waiting again
+
+#### Scenario: Deleting
+- **WHEN** the admin deletes an account after confirming
+- **THEN** its photo, playlist, bio and decision are removed; the Google sign-in itself stays until removed in the Firebase console
+
+#### Scenario: Anyone else
+- **WHEN** someone who is not an admin opens `/review`
+- **THEN** they see the missing page, and the database refuses the list

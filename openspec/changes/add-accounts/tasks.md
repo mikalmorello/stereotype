@@ -7,5 +7,9 @@
 ## 2. Later
 - [x] 2.1 Photo upload, safely: on since 2026-12-28
 - [ ] 2.2 Approval and the admin view
+  - [x] `/review`, rules and rule tests (built and tested on local copies of the database, 2026-12-31)
+  - [x] Owner publishes the rules, then makes their account the admin (`docs/imac-checklist.md`)
+  - [x] Merge (2026-12-31)
+  - [ ] Owner tries it
 - [ ] 2.3 Show approved profiles, with the SoundCloud player
 - [ ] 2.4 Keep saved people in the account

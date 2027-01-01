@@ -24,7 +24,7 @@ function githubPagesFiles() {
       const people = JSON.parse(readFileSync('src/data/profiles.json', 'utf8'))
         .filter((p) => p.published && (BETA || p.role !== 'test'))
         .map((p) => `p/${p.slug}`)
-      for (const page of ['about', 'rights', 'contact', 'favorites', 'account', ...people]) {
+      for (const page of ['about', 'rights', 'contact', 'favorites', 'account', 'review', ...people]) {
         mkdirSync(join(outDir, page), { recursive: true })
         copyFileSync(join(outDir, 'index.html'), join(outDir, page, 'index.html'))
       }

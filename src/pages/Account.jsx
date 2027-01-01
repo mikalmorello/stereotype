@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Page from '../components/Page.jsx'
 import { deleteAccount, leave, readAccount, readPhoto, saveAccount, savePlaylist, signIn, watchUser } from '../lib/account.js'
+import { isAdmin } from '../lib/review.js'
 import { checkPlaylist, tidyLink } from '../lib/playlist.js'
 import { rememberSignIn, wasSignedIn } from '../lib/signedIn.js'
 import { shrinkPhoto } from '../lib/photo.js'
@@ -110,6 +112,7 @@ function Form({ user, account, onSaved, run, busy }) {
 export default function Account() {
   const [user, setUser] = useState(undefined)
   const [account, setAccount] = useState(undefined)
+  const [admin, setAdmin] = useState(false)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   const confirm = useRef(null)
@@ -119,6 +122,11 @@ export default function Account() {
   useEffect(() => {
     if (!user) return
     readAccount(user).then(setAccount, () => setNote('Your account could not be loaded. Reload to try again.'))
+  }, [user])
+
+  useEffect(() => {
+    setAdmin(false)
+    if (user) isAdmin(user).then(setAdmin, () => {})
   }, [user])
 
   const run = async (task, done = '') => {
@@ -155,6 +163,7 @@ export default function Account() {
                 <Form key={user.uid} user={user} account={account} busy={busy} run={(task) => run(task, 'Saved.')} onSaved={setAccount} />
               </>
             )}
+          {admin && <p><Link to="/review">Review accounts</Link></p>}
           {/* Always here while signed in, whether or not anything has been saved. */}
           <div className="leaving">
             <button className="pill" disabled={busy} onClick={() => run(leave)}>Sign out</button>
